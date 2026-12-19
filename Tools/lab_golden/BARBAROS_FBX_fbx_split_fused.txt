@@ -1,0 +1,23 @@
+# golden captured=2026-12-09T10:24 editor=0cd083b in.recipe=a5d70005eb17b71f in.source=975ba75de5021075 sum=a199ec4933c0a2d4
+VEHICLE flatten: 2036 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE BODY 'Fused_D_Barbaros_Part_066': 2383 -> 2976 verts (welded from 4009 raw; dial -25% = target 2978; vertices added)
+VEHICLE BODY: 1 part(s) smoothed, 2383 -> 2976 verts total (25% added)
+VEHICLE TURRET 'Fused_T_Barbaros_Part_733': 1722 -> 2542 verts (welded from 3813 raw; dial -50% = target 2583; vertices added)
+VEHICLE TURRET: 1 part(s) smoothed, 1722 -> 2542 verts total (48% added)
+VEHICLE GUN 'Fused_Y_Barbaros_Part_1000': 600 -> 870 verts (welded from 1464 raw; dial -50% = target 900; vertices added)
+VEHICLE GUN: 1 part(s) smoothed, 600 -> 870 verts total (45% added)
+VEHICLE wheel centre: Wheel_00 at its surface centroid (4.779,-61.401,2.332), 0.487 from the box centre
+VEHICLE wheel centre: Wheel_01 at its surface centroid (-6.858,-61.245,2.332), 0.488 from the box centre
+VEHICLE gun pivot 0.50 -> head=(-1.10, -3.20, 20.20) (breech (-1.20, 51.96, 22.40) .. muzzle (-1.00, -58.36, 18.00))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): 0.097, -55.158, -2.201
+VEHICLE GUNSPAN bone=Gun breech=-0.096802,55.158264,2.201067 muzzle=0.096802,-55.158260,-2.201065 extent=110.406571
+VEHICLE TWO-SIDED: 3 part(s) — a face whose back shows is doubled at export, every other face left
+VEHICLE join: 6 mesh(es), one per bone
+VEHICLE purged leftover source clip 'Barbaros|Take 001|BaseLayer' (only 'Spin'/'Deploy'/'Recoil'/'Furl' are authored here)
+VEHICLE turret floor 'Mesh___two__Fused_T_Barbaros_Part_733': 3 of 3 open underside(s) closed with 168 face(s) at 24, 24, 24% of the shell's height; 10 open ring(s); 2542 -> 2716 verts
+VEHICLE two-sided 'Mesh___two__Fused_F_Barbaros_Part_787': 2206 face(s) doubled (the back shows), 9394 left; 0 authored twin(s) kept; 17304 -> 21403 verts
+VEHICLE two-sided 'Mesh___two__Fused_T_Barbaros_Part_733': 1067 face(s) doubled (the back shows), 3979 left; 0 authored twin(s) kept; 2716 -> 3711 verts
+VEHICLE two-sided 'Mesh___two__Fused_Y_Barbaros_Part_1000': 649 face(s) doubled (the back shows), 931 left; 0 authored twin(s) kept; 870 -> 1421 verts
+VEHICLE export totals: 231811 verts, 190681 tris across 6 mesh(es)
+VEHICLE RIG DONE: 2 wheel part(s) clustered into 2 wheel(s) {'Wheel_00': (0.0, 1.0, 0.0), 'Wheel_01': (0.0, 1.0, 0.0)}, 1 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone (child of Turret), 0 track loop(s) on own static bones, Spin 0..15 360 deg, exported 231811 verts / 190681 tris
+GLB skins=1 joints=5 meshes=6 meshNodes=6 rigged=6

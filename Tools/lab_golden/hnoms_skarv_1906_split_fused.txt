@@ -1,0 +1,23 @@
+# golden captured=2026-12-09T10:26 editor=0cd083b in.recipe=54306dbdcfb250e5 in.source=0f8aaced5426d47e sum=9f35df84e9e64c80
+VEHICLE flatten: 100 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE DEFAULT 'Fused_E_Material2_11_Part_002': 1134 -> 472 verts (welded from 2166 raw; dial 60% = target 453)
+VEHICLE DEFAULT 'Fused_F_Material2_6': 1904 -> 807 verts (welded from 2599 raw; dial 60% = target 761)
+VEHICLE DEFAULT 'Fused_J_Material2_10': 386 -> 154 verts (welded from 800 raw; dial 60% = target 154)
+VEHICLE DEFAULT 'Fused_M_Material2_2_Part_009': 1407 -> 548 verts (welded from 2238 raw; dial 60% = target 562)
+VEHICLE DEFAULT 'Fused_R_Material2_2_Part_003': 3034 -> 1292 verts (welded from 4612 raw; dial 60% = target 1213)
+VEHICLE DEFAULT 'Fused_W_Material2': 397 -> 176 verts (welded from 853 raw; dial 60% = target 158)
+VEHICLE DEFAULT: 6 part(s) reduced, 8262 -> 3449 verts total (58% cut)
+VEHICLE WHEEL 'Fused_P_Material2_11_Part_001': 188 -> 81 verts (welded from 641 raw; dial 50% = target 94)
+VEHICLE WHEEL: 1 part(s) reduced, 188 -> 81 verts total (57% cut)
+VEHICLE TURRET 'Fused_T_Material2_4_Part_019': 1280 -> 984 verts (welded from 2787 raw; dial 20% = target 1024)
+VEHICLE TURRET: 1 part(s) reduced, 1280 -> 984 verts total (23% cut)
+VEHICLE GUN 'Fused_G_Material3': 3940 -> 2094 verts (welded from 8378 raw; dial 40% = target 2364)
+VEHICLE GUN: 1 part(s) reduced, 3940 -> 2094 verts total (47% cut)
+VEHICLE gun pivot 0.50 -> head=(153.07, 912.65, 122.54) (breech (36.72, 912.36, 122.24) .. muzzle (269.41, 912.95, 122.84))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): 116.346, 0.295, 0.299
+VEHICLE GUNSPAN bone=Gun breech=-116.345627,-0.295349,-0.299072 muzzle=116.345612,0.295410,0.299072 extent=232.695251
+VEHICLE PRESERVE: 1 part(s) — no winding fix, no doubling; shipped byte-identical (reduce dial 0)
+VEHICLE join: 5 mesh(es), one per bone
+VEHICLE export totals: 22792 verts, 28958 tris across 5 mesh(es)
+VEHICLE RIG DONE: 1 wheel part(s) clustered into 1 wheel(s) {'Wheel_00': (0.0, 1.0, 0.0)}, 1 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone (child of Turret), 0 track loop(s) on own static bones, Spin 0..10 -360 deg, exported 22792 verts / 28958 tris
+GLB skins=1 joints=4 meshes=5 meshNodes=5 rigged=5

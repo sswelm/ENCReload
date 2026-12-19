@@ -881,6 +881,16 @@ oar_blade_roll = float(argv[47]) if len(argv) > 47 and argv[47].strip() else 0.0
 # the bone below the hull so `Spin[0..0]` (the Idle stance) shows no canvas; frames 1..N hold it raised. Configure
 # Movement = Spin[1..N] and Keep bone translations ON downstream.
 sail_names = namelist(argv[48]) if len(argv) > 48 and argv[48].strip() else []
+# THE REDUCE DIALS' RANGE (2026-12-02): a WELD tier reads -100..95 - a NEGATIVE dial ADDS vertices and rounds the part (the ADD
+# pass, above the tier loop); the four rope tiers (RIGGING, SHROUD, RAILING, CHAIN) read 0..95, a welded surface is what the ADD
+# pass rounds and a rope has none. Not a number = 0, as min/max made of it before (max(-100.0, nan) would be -100).
+# The floor is -100, at most twice the vertices (user, after trying the Barbaros: "considering the effect of -25 is huge, I
+# think -100 should be the max smoothing setting"; it was -300 for an afternoon).
+def _reduce_dial(pct, lo=-100.0):
+    """A reduce dial as its tier reads it: lo..95 (lo = -100 where a negative dial adds vertices, 0 on a rope tier); nan = 0."""
+    if pct != pct:
+        return 0.0
+    return min(95.0, max(lo, pct))
 # RIGGING parts (argv[49..50]): marked rope/line geometry — dense tube meshes that are barely visible at game
 # distance (the Khalandion's rigging alone is 65k verts). Decimated by a user-dialed PERCENTAGE right here at the
 # source, before any rigging-dependent step, so the clustering, skinning, winding fix, previews and the bake all
@@ -891,12 +901,12 @@ rigging_reduce = min(95.0, max(0.0, float(argv[50]))) if len(argv) > 50 and argv
 # bow figure: another 65k verts each on the Khalandion) that is more visible than rigging, so it gets its own,
 # usually gentler, percentage dial. Same dissolve+collapse treatment, separate knob.
 structure_names = namelist(argv[51]) if len(argv) > 51 and argv[51].strip() else []
-structure_reduce = min(95.0, max(0.0, float(argv[52]))) if len(argv) > 52 and argv[52].strip() else 0.0
+structure_reduce = _reduce_dial(float(argv[52])) if len(argv) > 52 and argv[52].strip() else 0.0
 # BODY reduction (argv[53..54]): the third tier — parts explicitly marked Body. Default 0 (untouched): the hull is
 # the model's face and usually deserves the Factory's smarter global Reduce instead; this dial exists for sources
 # whose reviewed body geometry is itself needlessly dense.
 body_names = namelist(argv[53]) if len(argv) > 53 and argv[53].strip() else []
-body_reduce = min(95.0, max(0.0, float(argv[54]))) if len(argv) > 54 and argv[54].strip() else 0.0
+body_reduce = _reduce_dial(float(argv[54])) if len(argv) > 54 and argv[54].strip() else 0.0
 # FLAG parts (argv[55]): banners/pennants — the OPPOSITE of sails (2026-09-05): they fly AT ANCHOR and are struck
 # while the ship moves. One Flag bone, held flipped below the keel THROUGH the Spin clip (movement = hidden); the
 # idle stance shows them at rest. Double-sided at export, artist winding kept.
@@ -908,8 +918,8 @@ rudder_names = namelist(argv[60]) if len(argv) > 60 and argv[60].strip() else []
 # three merged meshes holding all ~64 oars). Same dissolve+collapse tier as rigging/structure/body, and it runs in
 # the same pre-armature pass — clustering, bone placement and skinning all land on the slim mesh. Islands survive
 # decimation (collapse never bridges disconnected components), so the per-oar recovery is unaffected.
-oar_reduce = min(95.0, max(0.0, float(argv[61]))) if len(argv) > 61 and argv[61].strip() else 0.0
-sail_reduce = min(95.0, max(0.0, float(argv[62]))) if len(argv) > 62 and argv[62].strip() else 0.0
+oar_reduce = _reduce_dial(float(argv[61])) if len(argv) > 61 and argv[61].strip() else 0.0
+sail_reduce = _reduce_dial(float(argv[62])) if len(argv) > 62 and argv[62].strip() else 0.0
 # PRESERVE parts (argv[63], 2026-09-06): shipped as authored — only their OWN reduce dial (argv[68], default 0
 # = byte-identical) reaches them, the inside-out
 # flip skips them, and NEITHER double-siding path touches them (global switch included). They weld to the body
@@ -917,11 +927,11 @@ sail_reduce = min(95.0, max(0.0, float(argv[62]))) if len(argv) > 62 and argv[62
 preserve_names = namelist(argv[63]) if len(argv) > 63 and argv[63].strip() else []
 # RUDDER reduction (argv[64], 2026-09-06): the sixth tier — rudders are double-sided at export (every kept vertex
 # ships twice), so a dense one pays double. Same dissolve+collapse pass, before doubling. 0 = untouched.
-rudder_reduce = min(95.0, max(0.0, float(argv[64]))) if len(argv) > 64 and argv[64].strip() else 0.0
+rudder_reduce = _reduce_dial(float(argv[64])) if len(argv) > 64 and argv[64].strip() else 0.0
 # WHEEL reduction (argv[65], 2026-09-06): the seventh tier — CAD-style wheels (bolted rims, spoked hubs) can be
 # absurdly dense for something that mostly reads as a spinning disc. Runs in the same pre-armature pass, so the
 # proximity clustering and the axle inference (thinnest bbox extent — bbox survives decimation) see the slim mesh.
-wheel_reduce = min(95.0, max(0.0, float(argv[65]))) if len(argv) > 65 and argv[65].strip() else 0.0
+wheel_reduce = _reduce_dial(float(argv[65])) if len(argv) > 65 and argv[65].strip() else 0.0
 # FLIP parts (argv[66..67], 2026-09-08, the Triconter deck/aft-underside): winding reversed ONCE at export,
 # applied ON TOP of the inside-out fix — pure XOR by user design ("a part that flips due to inside-out would
 # not flip if it's also marked Flip"): the fix's wrong flip and the marked flip cancel back to the authored
@@ -929,15 +939,15 @@ wheel_reduce = min(95.0, max(0.0, float(argv[65]))) if len(argv) > 65 and argv[6
 # inside-out. Reduced like Body by their own dial; global double-siding applies (doubling makes winding moot).
 # Own mesh through the join so the post-pass can find them by name.
 flip_names = namelist(argv[66]) if len(argv) > 66 and argv[66].strip() else []
-flip_reduce = min(95.0, max(0.0, float(argv[67]))) if len(argv) > 67 and argv[67].strip() else 0.0
+flip_reduce = _reduce_dial(float(argv[67])) if len(argv) > 67 and argv[67].strip() else 0.0
 # PRESERVE reduction (argv[68], 2026-09-08): Preserve's byte-identical promise gains ONE opt-in mutation — its
 # own reduce dial, 0 by default (and for every recipe saved before the dial existed). Every other exemption
 # (no winding fix, no doubling) is unconditional as before.
-preserve_reduce = min(95.0, max(0.0, float(argv[68]))) if len(argv) > 68 and argv[68].strip() else 0.0
+preserve_reduce = _reduce_dial(float(argv[68])) if len(argv) > 68 and argv[68].strip() else 0.0
 # DETAIL parts (argv[69..70], 2026-09-08): a plain reduction tier of its own — ornament/trim geometry that
 # wants a dial between Structure and Body. Welds to the hull like Body; no exemptions, no special handling.
 detail_names = namelist(argv[69]) if len(argv) > 69 and argv[69].strip() else []
-detail_reduce = min(95.0, max(0.0, float(argv[70]))) if len(argv) > 70 and argv[70].strip() else 0.0
+detail_reduce = _reduce_dial(float(argv[70])) if len(argv) > 70 and argv[70].strip() else 0.0
 # DEFAULT REDUCE (tagged arg, 2026-09-19, user: "add Default reduce"): the catch-all tier — every part still
 # marked Default (nothing chosen for it) cut by one dial, like Body. Tagged, not positional: the positional block
 # ends at argv[75] and a tag keeps an older Lab and a newer script (and the reverse) working unchanged. Parsed
@@ -953,7 +963,7 @@ if _dfarg:
     try:
         _dfnames, _dfpct = _dfarg[len("defaultreduce="):].rsplit("|", 1)
         default_names = namelist(_dfnames) if _dfnames.strip() else []
-        default_reduce = min(95.0, max(0.0, float(_dfpct)))
+        default_reduce = _reduce_dial(float(_dfpct))
     except Exception as _e:
         print("VEHICLE ERROR: malformed defaultreduce argument: %s (%s)" % (_dfarg, _e)); sys.exit(1)
 # SHROUD (2026-09-21, user request): the STANDING rigging - shrouds, stays, ratlines - as a tier of its own. Same
@@ -980,7 +990,7 @@ if _sharg:
 # dial is 0; malformed = hard error, like the other tags.
 #   gunreduce=<percent>
 def _tagged_reduce_pct(argv, tag):
-    """The percent of a percent-only reduce tag ("<tag>=<percent>"), clamped to 0..95; 0.0 when the tag is absent.
+    """The percent of a percent-only reduce tag ("<tag>=<percent>"), clamped to -100..95 (_reduce_dial); 0.0 when the tag is absent.
     Raises ValueError for a value that is not a finite number (the caller makes that a VEHICLE ERROR)."""
     _arg = next((a for a in argv if a.startswith(tag + "=")), None)
     if _arg is None:
@@ -988,7 +998,7 @@ def _tagged_reduce_pct(argv, tag):
     _pct = float(_arg[len(tag) + 1:])
     if _pct != _pct or _pct in (float("inf"), float("-inf")):
         raise ValueError("not a finite percent: %r" % _arg)
-    return min(95.0, max(0.0, _pct))
+    return _reduce_dial(_pct)
 try:
     gun_reduce = _tagged_reduce_pct(argv, "gunreduce")
 except Exception as _e:
@@ -1007,7 +1017,8 @@ except Exception as _e:
 # an empty list let the artifact purge delete a marked Icosphere-named pane). Malformed = hard error, like the other tags.
 #   windowreduce=@<names file>|<percent>
 def _tagged_names_pct(argv, tag):
-    """A "<tag>=<names>|<percent>" reduce tag: (names text, percent clamped 0..95), or ("", 0.0) when the tag is absent.
+    """A "<tag>=<names>|<percent>" reduce tag: (names text, percent clamped -100..95 by _reduce_dial - a rope tier's caller
+    lifts it to 0), or ("", 0.0) when the tag is absent.
     The names text is what precedes the LAST '|' (a part name may hold one), for the caller's namelist(). Raises
     ValueError when the '|' is missing or the percent is not a finite number (the caller makes that a VEHICLE ERROR)."""
     _arg = next((a for a in argv if a.startswith(tag + "=")), None)
@@ -1020,7 +1031,7 @@ def _tagged_names_pct(argv, tag):
     _pct = float(_pct_text)
     if _pct != _pct or _pct in (float("inf"), float("-inf")):
         raise ValueError("not a finite percent: %r" % _arg)
-    return _names, min(95.0, max(0.0, _pct))
+    return _names, _reduce_dial(_pct)
 try:
     _wnames, window_reduce = _tagged_names_pct(argv, "windowreduce")
     window_names = namelist(_wnames) if _wnames.strip() else []
@@ -1033,9 +1044,44 @@ except Exception as _e:
 #   railingreduce=@<names file>|<percent>
 try:
     _rlnames, railing_reduce = _tagged_names_pct(argv, "railingreduce")
+    railing_reduce = max(0.0, railing_reduce)   # a rope tier: no ADD pass
     railing_names = namelist(_rlnames) if _rlnames.strip() else []
 except Exception as _e:
     print("VEHICLE ERROR: malformed railingreduce argument: %s" % _e); sys.exit(1)
+# CHAIN (2026-11-25, user: "add an additional Reduce group called Chains"): anchor chains and chain cables - links by
+# the hundred, each its own tiny closed island, which read as one thin line at game distance. A SOUP tier like RIGGING,
+# SHROUD and RAILING (a welded link bottoms out at its minimum topology; the soup pass thins it to the dial), with its
+# own percentage, right after RAILING. Never on the Sail bone. The tag carries the names file and is sent only when a
+# part is marked, like twosided= below, so an unmarked recipe's argument line is unchanged.
+#   chainreduce=@<names file>|<percent>
+try:
+    _chnames, chain_reduce = _tagged_names_pct(argv, "chainreduce")
+    chain_reduce = max(0.0, chain_reduce)   # a rope tier: no ADD pass
+    chain_names = namelist(_chnames) if _chnames.strip() else []
+except Exception as _e:
+    print("VEHICLE ERROR: malformed chainreduce argument: %s" % _e); sys.exit(1)
+# DECK (2026-11-27, user: "could you add one additional Reduce group called Deck"): the decks - a few large flat faces
+# the eye reads at once. A WELD tier like BODY (weld within each material, then the collapse) with its own percentage,
+# right after BODY, so a deck keeps its big faces while the hull takes a harder cut (the Saleg's Revenge: at BODY 65 %
+# its deck lost a wedge once the Model Fuser had left out the deck part's hidden faces). The tag carries the names
+# file and is sent only when a part is marked, like chainreduce= above, so an unmarked recipe's argument line is unchanged.
+#   deckreduce=@<names file>|<percent>
+try:
+    _dknames, deck_reduce = _tagged_names_pct(argv, "deckreduce")
+    deck_names = namelist(_dknames) if _dknames.strip() else []
+except Exception as _e:
+    print("VEHICLE ERROR: malformed deckreduce argument: %s" % _e); sys.exit(1)
+# SECONDARIES (2026-12-03, user: "create an extra reduce group called secondaries"): the secondary armament - casemate
+# guns, small mounts and their shields, dense solid geometry that reads as a few shapes at game distance. A WELD tier
+# like TURRET and GUN (weld within each material, then the collapse) with its own percentage, right after GUN. The
+# parts stay rigid with the hull: no bone of their own. The tag carries the names file and is sent only when a part is
+# marked, like deckreduce= above, so an unmarked recipe's argument line is unchanged.
+#   secondariesreduce=@<names file>|<percent>
+try:
+    _scnames, secondaries_reduce = _tagged_names_pct(argv, "secondariesreduce")
+    secondaries_names = namelist(_scnames) if _scnames.strip() else []
+except Exception as _e:
+    print("VEHICLE ERROR: malformed secondariesreduce argument: %s" % _e); sys.exit(1)
 # TWO-SIDED (tagged, 2026-11-14, user: "the double walling should be applied discriminately"): parts that mix closed
 # solids with single sheets in ONE welded mesh (a conning tower: thick walls, periscope tubes, and a wall that is one
 # sheet). Sail/Flag/Rudder double EVERY face and inset the copy by a fraction of the whole model, which fattens or
@@ -1045,6 +1091,49 @@ except Exception as _e:
 #   twosided=@<names file>
 _tsarg = next((a for a in argv if a.startswith("twosided=")), None)
 twosided_names = namelist(_tsarg[9:]) if _tsarg is not None and _tsarg[9:].strip() else []
+# Selecting Default for the pass does not explicitly mark its parts. Keep the artifact purge in charge of them.
+_ts_unmarked_arg = next((a for a in argv if a.startswith("twosidedunmarked=")), None)
+_ts_unmarked_spec = _ts_unmarked_arg[len("twosidedunmarked="):] if _ts_unmarked_arg is not None else ""
+twosided_unmarked = set(namelist(_ts_unmarked_spec)) if _ts_unmarked_spec.strip() else set()
+# SECONDARY WHEELS (tagged, 2026-12-06, user: "an extra group called secondary wheel, which rotate like a wheel but are
+# ignored for the track"): wheels beside a tread that the tread must never wrap - the Mk I heavy tank's steering tail
+# wheels a metre behind its tracks, a half-track's front wheels before them. As the rearmost (or frontmost) wheel on its
+# side such a wheel became the tread's idler (or sprocket): the belt path was built round it and the loop came out
+# 1.5 units too long on the Mk I. They are wheels in everything else - one bone per cluster, the spin, the rolling-contact
+# speed, the wheel reduce dial -, so their names join wheel_names here; a cluster made of them alone is flagged and left
+# out of every tread's wheels (_tread_wheels, including the static-tracks carriers). The tag carries the names file and is
+# sent only when a part is marked, so an unmarked recipe's argument line is unchanged.
+#   secwheels=@<names file>
+_swarg = next((a for a in argv if a.startswith("secwheels=")), None)
+secwheel_names = []
+if _swarg is not None and _swarg[10:].strip():
+    _seen_wheels = set(wheel_names)
+    for _n in namelist(_swarg[10:]):   # a part already listed as Wheel keeps its tread eligibility
+        if _n in _seen_wheels:
+            continue
+        _seen_wheels.add(_n)
+        wheel_names.append(_n)
+        secwheel_names.append(_n)
+# BANNERS (tagged, 2026-12-15, user: "split up the flag group into flag and vaandel", then: "instead of vaandel, we
+# should call it Banner and it should always use the Team Primary Color"): the Flag role's second kind. A ship flies a
+# flag (the ensign at the stern) and banners (the streamers at the mastheads), and the bake treats the two differently -
+# a banner always takes the owner's first colour, a flag is to carry the nation's own flag. The rig makes no difference
+# between them: a banner is a flag in everything this script does (the flag box, the hinge, the fold or the strike, the
+# doubling at export), so its names join flag_names here. Told apart by the BONE alone: a banner part rides "Banner",
+# a child of the Flag bone that is never keyed - it moves as the Flag bone moves - and so becomes a mesh of its own
+# (Mesh_Banner) that the bake finds by its joint. The tag carries the names file and is sent only when a part is
+# marked, so an unmarked recipe's argument line is unchanged.
+#   banners=@<names file>
+_bnarg = next((a for a in argv if a.startswith("banners=")), None)
+banner_names = []
+if _bnarg is not None and _bnarg[8:].strip():
+    _seen_flags = set(flag_names)
+    for _n in namelist(_bnarg[8:]):   # a part already listed as Flag stays a flag
+        if _n in _seen_flags:
+            continue
+        _seen_flags.add(_n)
+        flag_names.append(_n)
+        banner_names.append(_n)
 # SAIL IDLE FOLD (argv[71], 2026-09-09, vanilla-parity request): "1" = at idle the canvas FOLDS at the yard
 # (visible bundled sail, like the vanilla triaconter's brailed-up cloth) instead of the 180-degree strike below
 # the keel. ROTATION-ONLY by construction: the canvas is band-skinned to a Sail->SailF1->SailF2 chain and the
@@ -1130,6 +1219,52 @@ tracks_static = len(argv) > 16 and argv[16].strip() == "1"
 # between links (every face belongs to one link, the boundary edges are split), every link owns a bone (no shuttles),
 # and the clip runs one full circuit, so every link ends where it began and nothing snaps.
 tread_links = (not tracks_static) and any(a.strip() == "treadmode=links" for a in argv)
+# TREAD PACE (tagged, 2026-12-07): "treadpace=wheels" = the rigid links run at the rim speed of the drive wheel at the
+# dialed Spin degrees (absent = the speed dial's quarter links per spin cycle, as before). Reported on a T-28 with the
+# dial at its top: "the tracks even at highest speed are moving at a snail pace" - the dial counts quarter MOLDED links
+# (0.40 a cycle on that tank's 0.202 link) while its sprocket's rim travels 5.2 in the same cycle.
+tread_follow_wheels = tread_links and any(a.strip() == "treadpace=wheels" for a in argv)
+# WHEEL CENTRE (tagged, 2026-11-23): "wheelcentre=area" = each wheel bone sits at its cluster's SURFACE CENTROID across
+# the axle instead of the anchor's box centre (absent = the box centre, as before). The H.L. Hunley's three-bladed
+# screw, marked Wheel, spun about a point 0.072 off its shaft - more than the hub's radius of 0.067: the box of a
+# shape with an ODD number of blades is not centred on its axis (one blade points up, two point down and out). The
+# area-weighted centroid of a shape that maps onto itself under a turn about its axle lies ON that axle whatever the
+# blade count, and does not depend on how finely the surface is cut into faces (measured on the Hunley: 0.006 off).
+# Only the bone's pivot moves: the clustering, the axle direction, the rolling-contact radius and the tread's wheel
+# geometry keep reading the box. What reads the BONE follows it: the tread's wrap bones (copies of wheel bones) and the
+# spoke-symmetry snap of a ground wheel's or idler's degrees (_wheel_symmetry measures the rim about the bone's head).
+# The centroid is per CLUSTER and the clustering is unchanged: a propeller cut into separate blades is one wheel per
+# blade (the biggest part anchors, the other blades' boxes lie outside its reach) - fuse it into one part first.
+wheel_centre_area = any(a.strip() == "wheelcentre=area" for a in argv)
+# WHEEL GROUPING (tagged, 2026-12-14): "wheelgroup=part" = every part marked Wheel is a wheel of its own, on its own bone
+# at its own box centre (absent = the parts group by distance, as before). The grouping below takes a part into the
+# first hub whose anchor centre lies within 3/4 of the anchor's LARGEST extent - right for a wheel in shards, whose
+# largest extent is its diameter. A battering ram's two axles, each fused with both its wheels into one part, are 180
+# long and 52 across and stand closer together than 135: both went to ONE bone at the rear axle and the front pair
+# orbited it. A reach measured across the axle instead would part a saved recipe's screw, cut lengthwise into two halves
+# that must stay one wheel (0.006 across, their centres 0.0056 apart), so which parts are one wheel is a choice the
+# Lab's user makes, not a measurement. Such a part is long ALONG its axle, so AUTO (the thinnest extent) reads its axle
+# wrong: the axis is forced, and under the tag a forced axle also says what the wheel's DIAMETER is - the part's largest
+# extent ACROSS that axle, where it is the largest extent of all otherwise (cl["m"]: the order of the bones, the
+# rolling-contact radius, the tread's wheel geometry). Two axles of 180 and 150 with the same 52 wheels turn at the same
+# speed; read by their lengths the shorter turned 1.2 times as fast. On AUTO, and without the tag, every part reads as
+# before. Rotors keep their own grouping.
+wheel_group_part = any(a.strip() == "wheelgroup=part" for a in argv)
+# THE ROLE'S DOUBLING, SWITCHED OFF (tagged, 2026-12-18, user: "sometimes the sails are already double sided so there
+# should be an ability to untick the double sided checkbox so it won't get an extra layer wasting quads and vertices"):
+# "saildouble=off" = the Sail canvas ships AS AUTHORED, "rudderdouble=off" = the Rudder parts do. The export's doubling
+# leaves such a mesh out - under the global Double-sided switch too, as it leaves the oars, and for the same reason: both
+# sides are in the source already, and a second pair of layers costs the vertices again and shimmers. Everything else the
+# roles do stays: the Sail bone, the Furl stance and the fold; a rudder's own mesh, kept out of the inside-out fix.
+# Absent = doubled, as every recipe before. Flags and banners have no such tag. Rigging riding the Sail bone is a mesh of
+# its own and was never under the canvas rule: unchanged (single-sided by its role, doubled by the global switch).
+sail_double = not any(a.strip() == "saildouble=off" for a in argv)
+rudder_double = not any(a.strip() == "rudderdouble=off" for a in argv)
+def _role_doubled(name, groups, sail, rudder, flag_mesh):
+    # The join key identifies flags and banners even when a part also marked Sail only has fold-band groups.
+    return (not name.startswith("Mesh___rigsail__")
+            and (flag_mesh or "Flag" in groups or "Banner" in groups or (sail and "Sail" in groups)
+                 or (rudder and name.startswith("Mesh___rud__"))))
 # WAVE ROCK (argv[17] amplitude in degrees, argv[18] cycle length in frames; canoe finding 2026-07-31): a slow
 # idle sway for FLOATING units. Authored on a dedicated "Hull" bone (child of Root, carrying every part that
 # would otherwise skin to Root) so the engine's root anchor stays identity. Rotation-only by construction —
@@ -1291,8 +1426,9 @@ _role_marked = set()
 for _rl in (wheel_names, turret_names, track_names, gun_names, rotor_names, tailrotor_names, trail_names,
             muzzle_names, cradle_names, oar_names, sail_names, rigging_names, structure_names, body_names,
             flag_names, rudder_names, preserve_names, flip_names, detail_names, shroud_names, window_names, railing_names,
-            twosided_names):
+            chain_names, deck_names, secondaries_names):
     _role_marked.update(_rl)
+_role_marked.update(n for n in twosided_names if n not in twosided_unmarked)
 for _fo in mesh_objects():
     # the import-time Icosphere purge is conservative (skips skinned ones); on THIS path all skinning is
     # about to be cleared anyway, so a bone-shape placeholder with vertex groups is equally garbage — the
@@ -1474,6 +1610,355 @@ def _dissolve_limited(_rb, _angle_deg):
             bmesh.ops.dissolve_limit(_rb, angle_limit=math.radians(_angle_deg), use_dissolve_boundaries=False,
                                      verts=_vs, edges=_es)
 
+# ---- the ADD pass: a WELD tier at a NEGATIVE dial (2026-12-02, user: "this model was pre optimized and I think they reduced
+# vertices too much which especially on the turrets looks awkward ... I would like a method to do the opposite of reduce and set
+# a negative value to add vertices that smooth the object"). The Barbaros' gunhouses are domes of eight flat panels, 573 welded
+# vertices each. A dial of -50 gives a part up to 50 % more vertices and spends them where they round it most:
+#   1. every coincident vertex is welded - across materials too: nothing here slides a vertex over a material border, and a
+#      border left open would be rounded from each side apart;
+#   2. up to _ADD_PASSES passes split edges at a ROUNDED midpoint until the dial's count is reached. The original vertices never
+#      move (a model reduced by somebody else has its vertices ON the surface it was cut from; a scheme that averages them would
+#      shrink the part). The midpoint of an edge of a SMOOTH surface lies on the cubic through its two ends that leaves each end
+#      inside the surface there: the normal of the vertex's fan of faces, weighted by face area times corner angle - the angle so
+#      that the two triangles of a quad count as the one corner they are, the area so that a large flat panel stays flat beside a
+#      small rounded one. The midpoint of a HARD edge - folded more than 65 degrees (a hexagonal mast is 60 and is rounded; a
+#      box is 90 and is not), an open border, or shared by more than two faces - follows the outline the hard edges draw through
+#      its two ends, and a corner of that outline stays a corner;
+#   3. a pass takes the edges whose midpoint moves furthest, down to a quarter of its largest move (so the coarsest panels are
+#      cut twice before a nearly flat one is cut once), and with each of them the edges that share a vertex with it, down to
+#      half the threshold, and theirs in turn: a ring is rounded whole or not at all (a threshold alone left one strip of a
+#      dome's lip straight between two rounded ones - a dent - and would round three sides of an eight-sided funnel when the
+#      dial has three vertices left). The threshold is the lowest one whose selection still fits what the dial has left; an edge whose midpoint would
+#      move less than 1e-4 of the part's size is never cut, so a flat part gains nothing however low the dial.
+#      "Down to half" is the first choice, not the only one: on a small regular part it makes one group of the whole part (a
+#      clean dome of 33 vertices at -100 got 8 of its 33, an ellipsoid of 41 none). When no such group fits AND a quarter
+#      or more of what the dial asked is still unspent, the pass tries again with the neighbours within 25 %, then within
+#      10 % - never alone: the edges of one ring differ in the last bit only and still go together. With less than a quarter
+#      left the part is left as it is. The narrower groups are a fallback, not the rule: used from the start on the
+#      Barbaros' gunhouses at -50, they drew a faint crease along the dome's foot that the first grouping does not.
+# The cut is bmesh.ops.subdivide_edges (one cut, the new vertex moved afterwards; UVs and colours are blended at the middle),
+# then BEAUTY triangulation. Edges are marked sharp by the same 65 degrees and every face smooth; the file's custom normals are
+# dropped - they describe the flat panels. Measured on the Barbaros (2026-12-02, textured renders before/after): the facets
+# are gone from the gunhouse at -10 (172 vertices) and it reads as a dome at -25; all 19 parts at -100 take about 14 s of
+# Python, and the renders show no tear and no smeared texture.
+# PLAIN ARITHMETIC ONLY in _add_angle and _add_plan: + - * / and math.sqrt on Python floats, in a fixed order, no libm call
+# whose last bit could differ - BlenderVehicleRig.AddPass repeats them to the bit (docs/Decisions.md: the script and its C# port
+# land together), and a vertex that differs in its last bit fails the parity drill.
+_ADD_COS = 0.42261826174069944      # cos(65 degrees): an edge folded more than this stays hard
+_ADD_TOL = 1e-4                     # of the part's largest extent: a midpoint that moves less is not worth a vertex
+_ADD_BAND = 0.25                    # a pass spends only on edges within a quarter of its largest move ...
+_ADD_WEAK = (0.5, 0.75, 0.9)        # ... and takes the edges at their ends down to half the threshold with them - or, when
+                                    # no such group fits and the pass may relax, down to 75 %, then 90 %
+_ADD_PASSES = 8
+def _add_angle(s, c):
+    """The angle of the vector (c, s), s >= 0, in [0, pi]: a polynomial arctangent (Abramowitz and Stegun 4.4.49; the tests
+    hold it within 1e-7 of atan2).
+    Not math.atan2: the C# port must reach the same bits, and a weight needs no more."""
+    ac = -c if c < 0.0 else c
+    if s <= 0.0:
+        return 0.0 if c >= 0.0 else 3.141592653589793
+    if s <= ac:
+        t = s / ac
+    else:
+        t = ac / s
+    z = t * t
+    p = 0.0028662257
+    p = p * z + -0.0161657367
+    p = p * z + 0.0429096138
+    p = p * z + -0.0752896400
+    p = p * z + 0.1065626393
+    p = p * z + -0.1420889944
+    p = p * z + 0.1999355085
+    p = p * z + -0.3333314528
+    p = p * z + 1.0
+    a = t * p
+    if s > ac:
+        a = 1.5707963267948966 - a
+    return a if c >= 0.0 else 3.141592653589793 - a
+def _add_plan(P, FV, EV, EF, smooth, first, budget, tol, relax=False):
+    """One pass of the ADD pass on a mesh of triangles, as plain lists: P the vertices' (x, y, z); FV each face's three
+    vertices in corner order; EV each edge's two vertices; EF each edge's faces; smooth each edge's smooth flag
+    (read on every pass but the first, which decides it); relax lets the pass group the neighbours more narrowly when its
+    first grouping does not fit the budget. Returns (hard, take, mid, need): on the first pass the hard verdict of
+    every edge with two faces (None elsewhere), else None; the edges to cut in ascending order; by edge the new vertex;
+    and, when there are edges to round but no group of them fits the budget, the size of the smallest group this pass
+    could have taken (0 otherwise)."""
+    nf = len(FV); ne = len(EV)
+    FN = []
+    for vs in FV:
+        p0 = P[vs[0]]; p1 = P[vs[1]]; p2 = P[vs[2]]
+        ax = p1[0] - p0[0]; ay = p1[1] - p0[1]; az = p1[2] - p0[2]
+        bx = p2[0] - p0[0]; by = p2[1] - p0[1]; bz = p2[2] - p0[2]
+        nx = ay * bz - az * by; ny = az * bx - ax * bz; nz = ax * by - ay * bx
+        ln = math.sqrt(nx * nx + ny * ny + nz * nz)
+        if ln > 0.0:
+            inv = 1.0 / ln
+            FN.append((nx * inv, ny * inv, nz * inv))
+        else:
+            FN.append(None)
+    crease = [True] * ne
+    hard = [None] * ne if first else None
+    for ei in range(ne):
+        fs = EF[ei]
+        if len(fs) != 2:
+            continue
+        if first:
+            n1 = FN[fs[0]]; n2 = FN[fs[1]]
+            crease[ei] = n1 is None or n2 is None or (n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2]) < _ADD_COS
+            hard[ei] = crease[ei]
+        else:
+            crease[ei] = not smooth[ei]
+    # the fans: a vertex's corners joined across its smooth edges; the lowest corner of a fan names it
+    parent = list(range(3 * nf))
+    def find(x):
+        r = x
+        while parent[r] != r:
+            r = parent[r]
+        while parent[x] != r:
+            nxt = parent[x]; parent[x] = r; x = nxt
+        return r
+    def corner(fi, vi):
+        vs = FV[fi]
+        return 3 * fi + (0 if vs[0] == vi else 1 if vs[1] == vi else 2)
+    for ei in range(ne):
+        if crease[ei]:
+            continue
+        f1 = EF[ei][0]; f2 = EF[ei][1]
+        for vi in EV[ei]:
+            a = find(corner(f1, vi)); b = find(corner(f2, vi))
+            if a < b: parent[b] = a
+            elif b < a: parent[a] = b
+    acc = [None] * (3 * nf)
+    for fi in range(nf):
+        if FN[fi] is None:
+            continue
+        vs = FV[fi]
+        for k in range(3):
+            p0 = P[vs[k]]; p1 = P[vs[(k + 1) % 3]]; p2 = P[vs[(k + 2) % 3]]
+            ax = p1[0] - p0[0]; ay = p1[1] - p0[1]; az = p1[2] - p0[2]
+            bx = p2[0] - p0[0]; by = p2[1] - p0[1]; bz = p2[2] - p0[2]
+            nx = ay * bz - az * by; ny = az * bx - ax * bz; nz = ax * by - ay * bx
+            w = _add_angle(math.sqrt(nx * nx + ny * ny + nz * nz), ax * bx + ay * by + az * bz)
+            r = find(3 * fi + k)
+            o = acc[r]
+            if o is None:
+                acc[r] = [nx * w, ny * w, nz * w]
+            else:
+                o[0] += nx * w; o[1] += ny * w; o[2] += nz * w
+    def fan_normal(fi, vi):
+        o = acc[find(corner(fi, vi))]
+        if o is None:
+            return None
+        ln = math.sqrt(o[0] * o[0] + o[1] * o[1] + o[2] * o[2])
+        if not ln > 0.0:
+            return None
+        inv = 1.0 / ln
+        return (o[0] * inv, o[1] * inv, o[2] * inv)
+    # the hard edges at each vertex, in edge order (an edge without a face is no outline)
+    cre_at = [None] * len(P)
+    for ei in range(ne):
+        if crease[ei] and EF[ei]:
+            for vi in EV[ei]:
+                if cre_at[vi] is None: cre_at[vi] = [ei]
+                else: cre_at[vi].append(ei)
+    def straightness(a, ei, ej):
+        # the cosine of the turn at a from edge ej into edge ei: 1 = straight on
+        b = EV[ei][1] if EV[ei][0] == a else EV[ei][0]
+        c = EV[ej][1] if EV[ej][0] == a else EV[ej][0]
+        dx = P[b][0] - P[a][0]; dy = P[b][1] - P[a][1]; dz = P[b][2] - P[a][2]
+        ux = P[a][0] - P[c][0]; uy = P[a][1] - P[c][1]; uz = P[a][2] - P[c][2]
+        den = math.sqrt(dx * dx + dy * dy + dz * dz) * math.sqrt(ux * ux + uy * uy + uz * uz)
+        if not den > 0.0:
+            return -2.0
+        return (dx * ux + dy * uy + dz * uz) / den
+    def partner(a, ei):
+        # the hard edge that carries ei on through a: each the other's straightest, and within the hard-edge angle
+        lst = cre_at[a]
+        best = -1; bs = -2.0
+        for ej in lst:
+            if ej == ei: continue
+            s = straightness(a, ei, ej)
+            if s > bs: bs = s; best = ej
+        if best < 0 or bs < _ADD_COS:
+            return -1
+        for ek in lst:
+            if ek == best or ek == ei: continue
+            s = straightness(a, best, ek)
+            if s > bs or (s == bs and ek < ei):
+                return -1
+        return best
+    def crease_tangent(ei, a, b, dx, dy, dz, L):
+        ej = partner(a, ei)
+        if ej < 0:
+            return (dx, dy, dz)
+        c = EV[ej][1] if EV[ej][0] == a else EV[ej][0]
+        tx = P[b][0] - P[c][0]; ty = P[b][1] - P[c][1]; tz = P[b][2] - P[c][2]
+        lt = math.sqrt(tx * tx + ty * ty + tz * tz)
+        if not lt > 0.0:
+            return (dx, dy, dz)
+        k = L / lt
+        return (tx * k, ty * k, tz * k)
+    def surface_tangent(n, dx, dy, dz, L):
+        if n is None:
+            return (dx, dy, dz)
+        dn = dx * n[0] + dy * n[1] + dz * n[2]
+        tx = dx - n[0] * dn; ty = dy - n[1] * dn; tz = dz - n[2] * dn
+        lt = math.sqrt(tx * tx + ty * ty + tz * tz)
+        if not lt > 1e-6 * L:
+            return (dx, dy, dz)
+        k = L / lt
+        return (tx * k, ty * k, tz * k)
+    dev = [0.0] * ne; mid = [None] * ne; cand = []
+    for ei in range(ne):
+        if not EF[ei]:
+            continue
+        a = EV[ei][0]; b = EV[ei][1]
+        dx = P[b][0] - P[a][0]; dy = P[b][1] - P[a][1]; dz = P[b][2] - P[a][2]
+        L = math.sqrt(dx * dx + dy * dy + dz * dz)
+        if not L > 0.0:
+            continue
+        if crease[ei]:
+            ta = crease_tangent(ei, a, b, dx, dy, dz, L)
+            tb = crease_tangent(ei, b, a, -dx, -dy, -dz, L)
+            tb = (-tb[0], -tb[1], -tb[2])
+        else:
+            f1 = EF[ei][0]
+            ta = surface_tangent(fan_normal(f1, a), dx, dy, dz, L)
+            tb = surface_tangent(fan_normal(f1, b), dx, dy, dz, L)
+        ox = (ta[0] - tb[0]) * 0.125; oy = (ta[1] - tb[1]) * 0.125; oz = (ta[2] - tb[2]) * 0.125
+        dv = math.sqrt(ox * ox + oy * oy + oz * oz)
+        if dv > tol:
+            dev[ei] = dv
+            mid[ei] = ((P[a][0] + P[b][0]) * 0.5 + ox, (P[a][1] + P[b][1]) * 0.5 + oy, (P[a][2] + P[b][2]) * 0.5 + oz)
+            cand.append(ei)
+    if not cand:
+        return hard, [], mid, 0
+    cand.sort(key=lambda ei: (-dev[ei], ei))
+    lowest = dev[cand[0]] * _ADD_BAND
+    levels = [dev[ei] for ei in cand if dev[ei] >= lowest]
+    at = [[] for _ in P]                    # the candidates at each vertex
+    for ei in cand:
+        at[EV[ei][0]].append(ei); at[EV[ei][1]].append(ei)
+    def select(tau, share):
+        weak = tau * share
+        sel = set(ei for ei in cand if dev[ei] >= tau)
+        stack = list(sel)
+        while stack:
+            ei = stack.pop()
+            for vi in EV[ei]:
+                for ej in at[vi]:
+                    if ej not in sel and dev[ej] >= weak:
+                        sel.add(ej); stack.append(ej)
+        return sel
+    best = None
+    for share in (_ADD_WEAK if relax else _ADD_WEAK[:1]):
+        lo = 0; hi = len(levels) - 1
+        while lo <= hi:                     # the lowest threshold whose selection still fits the budget
+            m = (lo + hi) // 2
+            sel = select(levels[m], share)
+            if len(sel) <= budget:
+                best = sel; lo = m + 1
+            else:
+                hi = m - 1
+        if best:
+            break
+    if not best:                            # the smallest step: the top edge with its narrowest group
+        return hard, [], mid, len(select(levels[0], (_ADD_WEAK if relax else _ADD_WEAK[:1])[-1]))
+    return hard, sorted(best), mid, 0
+def _add_pass(me, first, budget, tol, relax):
+    """One pass on a mesh of triangles: the plan, the cut, the new vertices moved, the triangulation. Returns the vertices added
+    and, when none were, the size of the smallest step that did not fit (0: nothing to round)."""
+    bm = bmesh.new(); bm.from_mesh(me)
+    bm.verts.ensure_lookup_table(); bm.edges.ensure_lookup_table(); bm.faces.ensure_lookup_table()
+    hard, take, mid, need = _add_plan([(v.co[0], v.co[1], v.co[2]) for v in bm.verts],
+                                [[l.vert.index for l in f.loops] for f in bm.faces],
+                                [(e.verts[0].index, e.verts[1].index) for e in bm.edges], [[f.index for f in e.link_faces] for e in bm.edges],
+                                [e.smooth for e in bm.edges], first, budget, tol, relax)
+    if hard is not None:
+        for ei, h in enumerate(hard):
+            if h is not None:
+                bm.edges[ei].smooth = not h
+    if take:
+        n0 = len(bm.verts)
+        # the operator makes its new vertices in EDGE order whatever order it is handed (measured: a shuffled list gave the
+        # same order) - take is ascending, so new vertex n0 + i belongs to take[i]
+        bmesh.ops.subdivide_edges(bm, edges=[bm.edges[ei] for ei in take], cuts=1, use_grid_fill=True)
+        bm.verts.ensure_lookup_table()
+        if len(bm.verts) != n0 + len(take):
+            raise RuntimeError("add pass: %d new vertices for %d edges" % (len(bm.verts) - n0, len(take)))
+        for i, ei in enumerate(take):
+            bm.verts[n0 + i].co = mid[ei]
+        bm.normal_update()              # the triangulation projects an n-gon along its normal: the moved vertices' one
+        bmesh.ops.triangulate(bm, faces=list(bm.faces))
+    if take or hard is not None:
+        bm.to_mesh(me)
+    bm.free()
+    return len(take), need
+# Track coincident faces through the weld so an unrelated face collapsing cannot trigger the warning.
+def _coincident_faces(faces):
+    first_faces = {}
+    coincident = set()
+    for face in faces:
+        key = frozenset(tuple(v.co) for v in face.verts)
+        if key in first_faces:
+            coincident.add(first_faces[key])
+            coincident.add(face)
+        else:
+            first_faces[key] = face
+    return coincident
+
+def _track_coincident_faces(bm):
+    # Adding a face layer can invalidate Python references to faces, so create it before collecting them.
+    # Welded faces keep their custom data when rebuilt. Remove the temporary layer before writing the mesh.
+    layer = bm.faces.layers.int.new("haf_weld_face")
+    faces = _coincident_faces(bm.faces)
+    for index, face in enumerate(faces, 1):
+        face[layer] = index
+    return layer, len(faces)
+
+def _removed_coincident_faces(bm, tracked):
+    layer, count = tracked
+    if layer is None:
+        return 0
+    remaining = {face[layer] for face in bm.faces if face[layer]}
+    bm.faces.layers.int.remove(layer)
+    return count - len(remaining)
+
+def _add_vertices(o, pct, watch_weld):
+    """Return welded count, final count, target, smallest unmet rounding step, and removed coincident faces."""
+    me = o.data
+    dim = max(o.dimensions) or 1.0
+    if "custom_normal" in me.attributes:    # the file's normals describe the flat panels: gone before anything is welded
+        me.attributes.remove(me.attributes["custom_normal"])
+    bm = bmesh.new(); bm.from_mesh(me)
+    tracked = _track_coincident_faces(bm) if watch_weld else (None, 0)
+    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=dim * 1e-5)
+    lost = _removed_coincident_faces(bm, tracked)
+    bmesh.ops.triangulate(bm, faces=list(bm.faces))
+    bm.to_mesh(me); bm.free()
+    v0 = len(me.vertices)
+    target = int(v0 * (1.0 - pct / 100.0))
+    first = True; need = 0
+    for _ in range(_ADD_PASSES):
+        if not first and len(me.vertices) >= target:
+            break
+        # the first pass always runs: it marks the hard edges, and every face is smooth below - a part too small for
+        # its dial to add one vertex (target == v0) must still keep its edges hard
+        left = max(0, target - len(me.vertices))
+        added, need = _add_pass(me, first, left, dim * _ADD_TOL, 4 * left >= target - v0)   # relax while a quarter of the dial is unspent
+        first = False
+        if added == 0:
+            break
+    for p in me.polygons:
+        p.use_smooth = True
+    return v0, len(me.vertices), target, (need if len(me.vertices) == v0 else 0), lost
+def _add_dial_for(v0, need):
+    """The first whole dial (1..100, to be read as negative) whose target leaves room for `need` more vertices than v0 - by
+    the tier's own target formula - or 0 when even -100, the dial's end, does not."""
+    for p in range(1, 101):
+        if int(v0 * (1.0 - (-p) / 100.0)) - v0 >= need:
+            return p
+    return 0
 _lap("prep")
 # BATCHED DECIMATE (2026-09-13, the RMS Teutonic — 1,435 BODY shards, reduce 67s of a 76s Generate):
 # per-part `bpy.ops.object.modifier_apply` is a full operator round-trip PLUS a depsgraph sync against the
@@ -1485,24 +1970,34 @@ _lap("prep")
 _by_name = {}
 for _o in objs:
     _by_name.setdefault(_o.name, _o)   # first wins, matching find_opt's linear-scan order
-for _rlabel, _rnames, _rpct in (("DEFAULT", default_names, default_reduce), ("RIGGING", rigging_names, rigging_reduce), ("SHROUD", shroud_names, shroud_reduce), ("RAILING", railing_names, railing_reduce), ("STRUCTURE", structure_names, structure_reduce), ("BODY", body_names, body_reduce), ("OAR", oar_names, oar_reduce), ("SAIL", sail_names, sail_reduce), ("RUDDER", rudder_names, rudder_reduce), ("WHEEL", wheel_names, wheel_reduce), ("TURRET", turret_names, turret_reduce), ("GUN", gun_names, gun_reduce), ("WINDOW", window_names, window_reduce), ("FLIP", flip_names, flip_reduce), ("PRESERVE", preserve_names, preserve_reduce), ("DETAIL", detail_names, detail_reduce)):
-    if not _rnames or _rpct <= 0.5:
+for _rlabel, _rnames, _rpct in (("DEFAULT", default_names, default_reduce), ("RIGGING", rigging_names, rigging_reduce), ("SHROUD", shroud_names, shroud_reduce), ("RAILING", railing_names, railing_reduce), ("CHAIN", chain_names, chain_reduce), ("STRUCTURE", structure_names, structure_reduce), ("BODY", body_names, body_reduce), ("DECK", deck_names, deck_reduce), ("OAR", oar_names, oar_reduce), ("SAIL", sail_names, sail_reduce), ("RUDDER", rudder_names, rudder_reduce), ("WHEEL", wheel_names, wheel_reduce), ("TURRET", turret_names, turret_reduce), ("GUN", gun_names, gun_reduce), ("SECONDARIES", secondaries_names, secondaries_reduce), ("WINDOW", window_names, window_reduce), ("FLIP", flip_names, flip_reduce), ("PRESERVE", preserve_names, preserve_reduce), ("DETAIL", detail_names, detail_reduce)):
+    _weld = _rlabel not in ("RIGGING", "SHROUD", "RAILING", "CHAIN")   # all four are rope/post/link soup: no weld, dissolve + collapse on the raw mesh
+    _add = _weld and _rpct < -0.5   # a negative dial on a weld tier: the ADD pass above (the rope tiers' dials stop at 0)
+    if not _rnames or (_rpct <= 0.5 and not _add):
         continue
     try:
         bpy.ops.object.mode_set(mode='OBJECT')
     except Exception:
         pass
+    _weld_watch = (_rlabel == "SAIL" and not sail_double) or (_rlabel == "RUDDER" and not rudder_double)
+    _weld_lost = {}
     _rr_v0 = 0; _rr_v1 = 0; _rr_n = 0
     _rows = []      # (obj_or_None, v0, vmid, target, final_v1_or_None) — printed after the batch, in marking order
+    _needs = []     # an ADD tier: per row, the smallest step a part's dial was too small for (0: it added, or had nothing to round)
     for _rn in _rnames:
         _ro2 = _by_name.get(_rn)
         if _ro2 is None:
             print("VEHICLE WARN: %s part '%s' not found — skipped" % (_rlabel.lower(), _rn)); continue
         _vraw = len(_ro2.data.vertices)
+        if _add:
+            _v0, _v1, _target, _need, _lost = _add_vertices(_ro2, _rpct, _weld_watch)
+            if _lost:
+                _weld_lost[_rn] = _weld_lost.get(_rn, 0) + _lost
+            _rows.append((None, _v0, _v1, _target, _v1, _vraw, _weld)); _needs.append(_need); continue
         _rb = bmesh.new(); _rb.from_mesh(_ro2.data)
-        _weld = _rlabel not in ("RIGGING", "SHROUD", "RAILING")   # all three are rope/post soup: no weld, dissolve + collapse on the raw mesh
         if _weld:
             _dim = max(_ro2.dimensions) or 1.0
+            _tracked = _track_coincident_faces(_rb) if _weld_watch else (None, 0)
             # Weld WITHIN each material only. A ripped hull paints its plating, boot-topping stripe and portholes as
             # per-face materials with point UVs; a weld across a material border lets the collapse slide a vertex
             # from a black plate into the gold stripe for free (the surface is flat there, the quadric sees no
@@ -1520,6 +2015,9 @@ for _rlabel, _rnames, _rpct in (("DEFAULT", default_names, default_reduce), ("RI
                     _bym.setdefault(_m0, []).append(_v)
             for _vs in _bym.values():
                 bmesh.ops.remove_doubles(_rb, verts=_vs, dist=_dim * 1e-5)
+            _lost = _removed_coincident_faces(_rb, _tracked)
+            if _lost:
+                _weld_lost[_rn] = _weld_lost.get(_rn, 0) + _lost
             for _e in _rb.edges:   # hard edges survive the weld as sharp edges: the export splits normals there again
                 if len(_e.link_faces) == 2:
                     _fa = _e.calc_face_angle(None)
@@ -1558,17 +2056,39 @@ for _rlabel, _rnames, _rpct in (("DEFAULT", default_names, default_reduce), ("RI
             bpy.data.meshes.remove(_old)
             _rows[_ri] = (_ro2, _v0, _vmid, _target, len(_me2.vertices), _vraw, _weld)
     _rnames_ok = [n for n in _rnames if _by_name.get(n) is not None]
-    for (_ro2, _v0, _vmid, _target, _v1, _vraw, _weld), _rn in zip(_rows, _rnames_ok):
+    for _ri, ((_ro2, _v0, _vmid, _target, _v1, _vraw, _weld), _rn) in enumerate(zip(_rows, _rnames_ok)):
         _rr_v0 += _v0; _rr_v1 += _v1; _rr_n += 1
-        if _weld:
+        if _add:
+            # what happened, in the part's own line: a dial that added nothing says why, and what the next step needs
+            if _v1 > _v0:
+                _how = "vertices added"
+            elif _needs[_ri] > 0:
+                _dial = _add_dial_for(_v0, _needs[_ri])
+                _how = "none added: the smallest step is %d vertices, %s" % (_needs[_ri], ("a dial of -%d%%" % _dial) if _dial else "more than the dial's -100% gives")
+            else:
+                _how = "none added: nothing to round"
+            print("VEHICLE %s '%s': %d -> %d verts (welded from %d raw; dial %.0f%% = target %d; %s)"
+                  % (_rlabel, _rn, _v0, _v1, _vraw, _rpct, _target, _how))
+        elif _weld:
             print("VEHICLE %s '%s': %d -> %d verts (welded from %d raw; dial %.0f%% = target %d)"
                   % (_rlabel, _rn, _v0, _v1, _vraw, _rpct, _target))
         else:
             print("VEHICLE %s '%s': %d -> %d verts (dissolve pass: %d; dial %.0f%% = target %d)"
                   % (_rlabel, _rn, _v0, _v1, _vmid, _rpct, _target))
-    if _rr_n:
+    if _rr_n and _add:
+        print("VEHICLE %s: %d part(s) smoothed, %d -> %d verts total (%.0f%% added)"
+              % (_rlabel, _rr_n, _rr_v0, _rr_v1, 100.0 * (float(_rr_v1) / max(1, _rr_v0) - 1.0)))
+    elif _rr_n:
         print("VEHICLE %s: %d part(s) reduced, %d -> %d verts total (%.0f%% cut)"
               % (_rlabel, _rr_n, _rr_v0, _rr_v1, 100.0 * (1.0 - float(_rr_v1) / max(1, _rr_v0))))
+    for _wn in dict.fromkeys(_rnames_ok) if _weld_lost else ():
+        _lost = _weld_lost.get(_wn, 0)
+        if not _lost:
+            continue
+        _tag = "saildouble=off" if _rlabel == "SAIL" else "rudderdouble=off"
+        print(f"VEHICLE *** WARNING: {_rlabel} '{_wn}': the reduce dial's weld removed {_lost} face(s) that lay exactly on another face. "
+              f"If those faces formed a back side, it may be missing. The {_rlabel.capitalize()} row's 2-sided box is unticked ({_tag}). "
+              "Check both sides of the part after Generate. To avoid a missing back side, tick the box, or set the dial to 0.")
 _lap("reduce")
 
 # ---- wheel clustering ----
@@ -1578,20 +2098,37 @@ _lap("reduce")
 # thinnest extent the axle direction — and every member shard skins to that ONE bone, so spokes revolve
 # around the hub like spokes. (Off-center shards are safe to mark Wheel because of this.)
 wheel_info = []
+_wg_across = [i for i in range(3) if "XYZ"[i] != axis_arg] if (wheel_group_part and axis_arg in ("X", "Y", "Z")) else None
 for wn in wheel_names:
     c, s = world_bbox(find(wn))
-    wheel_info.append((max(s), c, s, wn))
+    # the wheel's diameter: its largest extent - under wheelgroup=part with a forced axle, its largest extent ACROSS that axle
+    wheel_info.append((max(s) if _wg_across is None else max(s[_i] for _i in _wg_across), c, s, wn))
 wheel_info.sort(key=lambda t: -t[0])   # biggest first, so anchors are tires, not bolts
 clusters = []
 for m, c, s, wn in wheel_info:
     home = None
-    for cl in clusters:
-        if (c - cl["c"]).length <= 0.75 * cl["m"]:   # within 3/4 of the anchor's diameter = same hub
-            home = cl; break
+    if wheel_group_part:   # wheelgroup=part: no part joins another's hub (a name listed twice is still one part, one wheel)
+        for cl in clusters:
+            if cl["names"][0] == wn:
+                home = cl; break
+    else:
+        for cl in clusters:
+            if (c - cl["c"]).length <= 0.75 * cl["m"]:   # within 3/4 of the anchor's diameter = same hub
+                home = cl; break
     if home is None:
         clusters.append({"m": m, "c": c, "s": s, "names": [wn]})
     else:
         home["names"].append(wn)
+if wheel_group_part and clusters:
+    print("VEHICLE wheel grouping: every part its own wheel - %d wheel(s)" % len(clusters))
+# a wheel made of Secondary wheel parts alone carries no tread (see secwheels= above); one shard of another role in its
+# cluster keeps it a tread's wheel
+if secwheel_names:
+    _sw_set = set(secwheel_names)
+    for cl in clusters:
+        cl["offtrack"] = all(n in _sw_set for n in cl["names"])
+    print("VEHICLE secondary wheels: %d of %d wheel(s) spin but carry no tread: %s"
+          % (sum(1 for cl in clusters if cl["offtrack"]), len(clusters), ", ".join(cl["names"][0] for cl in clusters if cl["offtrack"])))
 
 # ROTOR / TAIL ROTOR: each group fuses to ONE hub bone at its COMBINED-bbox centre (the mast), NOT by proximity —
 # a rotor's blades are far apart but must revolve as one disc. Axle = the group's thinnest combined extent, which is
@@ -1658,6 +2195,40 @@ for grp, is_tail in ((rotor_names, False), (tailrotor_names, True)):
           % ("tail" if is_tail else "main", len(grp), hub_c.x, hub_c.y, hub_c.z, axle.x, axle.y, axle.z, axle_src))
     print("VEHICLE rotor hub: %d part(s) -> bone at hub (%.2f,%.2f,%.2f), axle=%s (least-spread of centres)" % (len(grp), hub_c.x, hub_c.y, hub_c.z, tuple(axle)))
 
+def _area_centroid(names):
+    # The area-weighted centroid of the named parts' surfaces in world space, as three Python floats; None when the
+    # surface has no area (or a non-finite one). Use Blender's loop triangles, as the exporter does, so concave faces
+    # count only the area inside their boundary. The C# port uses the same tessellation and double sums.
+    _sa = 0.0; _sx = 0.0; _sy = 0.0; _sz = 0.0
+    _seen = set()
+    for _n in names:
+        if _n in _seen:     # a part listed twice is ONE surface (review 2026-11-23: it weighed double and moved the pivot)
+            continue
+        _seen.add(_n)
+        _o = find(_n)
+        _mw = _o.matrix_world
+        _pts = [_mw @ _v.co for _v in _o.data.vertices]
+        _o.data.calc_loop_triangles()
+        for _tri in _o.data.loop_triangles:
+            _ia, _ib, _ic = _tri.vertices
+            _a, _b, _c = _pts[_ia], _pts[_ib], _pts[_ic]
+            _ax, _ay, _az = _a.x, _a.y, _a.z
+            _bx, _by, _bz = _b.x, _b.y, _b.z
+            _cx, _cy, _cz = _c.x, _c.y, _c.z
+            _ux = _bx - _ax; _uy = _by - _ay; _uz = _bz - _az
+            _vx = _cx - _ax; _vy = _cy - _ay; _vz = _cz - _az
+            _nx = _uy * _vz - _uz * _vy
+            _ny = _uz * _vx - _ux * _vz
+            _nz = _ux * _vy - _uy * _vx
+            _w = math.sqrt(_nx * _nx + _ny * _ny + _nz * _nz)   # twice the triangle's area: the factor cancels
+            _sa = _sa + _w
+            _sx = _sx + _w * (_ax + _bx + _cx)
+            _sy = _sy + _w * (_ay + _by + _cy)
+            _sz = _sz + _w * (_az + _bz + _cz)
+    if not (_sa > 0.0) or math.isinf(_sa):
+        return None
+    return (_sx / (3.0 * _sa), _sy / (3.0 * _sa), _sz / (3.0 * _sa))
+
 # armature: Root at origin + ONE bone per wheel cluster (tail along the axle => local Y IS the axle) + Turret
 arm_data = bpy.data.armatures.new("VehicleRig")
 arm = bpy.data.objects.new("VehicleRig", arm_data)
@@ -1707,7 +2278,20 @@ for i, cl in enumerate(clusters):
         # helicopters turn COUNTER-clockwise, so the main-rotor bone takes the NEGATED axle — flips the donor
         # spin (and the own-clip spin with it). Statics unaffected (binds compensate). Wheels keep +axle.
         _dirn = -1.0 if cl.get("is_rotor") else 1.0
-        eb.tail = cl["c"] + ax * _dirn * max(0.05, max(cl["s"]) * 0.25)
+        _wpiv = cl["c"]
+        if wheel_centre_area and not cl.get("is_rotor"):
+            # WHEEL CENTRE = area: the pivot leaves the box centre for the cluster's surface centroid, ACROSS the axle
+            # only - along the axle the box centre stays (a turn about the axle does not care where on it the bone sits).
+            _wac = _area_centroid(cl["names"])
+            if _wac is None:
+                # "*** WARNING": the shape the Lab's status box surfaces - a setting that silently did nothing is the line to read
+                print("VEHICLE *** WARNING: wheel centre: Wheel_%02d has no surface area - the box centre kept" % i)
+            else:
+                _wpiv = Vector(tuple(cl["c"][_k] if ax[_k] != 0.0 else _wac[_k] for _k in range(3)))
+                print("VEHICLE wheel centre: Wheel_%02d at its surface centroid (%.3f,%.3f,%.3f), %.3f from the box centre"
+                      % (i, _wpiv.x, _wpiv.y, _wpiv.z, (_wpiv - cl["c"]).length))
+                eb.head = _wpiv
+        eb.tail = _wpiv + ax * _dirn * max(0.05, max(cl["s"]) * 0.25)
     eb.parent = eb_body
     cluster_bones.append(eb.name)
     wheel_axes[eb.name] = tuple(ax)
@@ -1922,14 +2506,23 @@ for _ti, _tn in enumerate(trail_names):
 # vanilla pair/impair recipe in full. Use SMALL Spin degrees (~one sprocket tooth, 30°) so the advance ≈ one
 # link pitch. Requires the animated bake with `Keep bone translations` ON (conversion path).
 track_infos = []   # (partName, sideBotBone, sideTopBone, frontCluster, rearCluster)
+# THE TREAD'S OWN WHEELS: this side's wheels, the Secondary wheels left out (secwheels= above; 2026-12-06, the Mk I's
+# tail wheels were its idlers); no wheel on this side keeps every tread wheel, as before. Kept per track and read again
+# by the skinning below (_track_cls).
+_track_cls = {}
+_tread_wheels = [cl for cl in clusters if not cl.get("offtrack")]
+_tread_drive_d = max((cl["m"] for cl in _tread_wheels), default=0.0)
 for i, tn in enumerate(track_names):
     o = find(tn)
+    if not _tread_wheels and any(cl.get("offtrack") for cl in clusters):
+        _why = "Moving treads need a Wheel cluster. Mark the tread's wheels as Wheel or enable Static tracks."
+        print("VEHICLE ERROR: " + _why)
+        raise RuntimeError(_why)
     c, s = world_bbox(o)
     side = "L" if c.y >= 0 else "R"
-    # this side's wheel clusters -> frontmost = sprocket, rearmost = idler (wrap carriers)
-    side_cls = [cl for cl in clusters if (cl["c"].y >= 0) == (c.y >= 0)]
-    if not side_cls:
-        side_cls = clusters
+    # this track's wheel clusters -> frontmost = sprocket, rearmost = idler (wrap carriers)
+    side_cls = [cl for cl in _tread_wheels if (cl["c"].y >= 0) == (c.y >= 0)] or _tread_wheels
+    _track_cls[tn] = side_cls
     front_cl = max(side_cls, key=lambda cl: cl["c"].x) if side_cls else None
     rear_cl = min(side_cls, key=lambda cl: cl["c"].x) if side_cls else None
     names = []
@@ -2006,8 +2599,9 @@ if sail_names:
                 _sf.tail = _sf.head + Vector((0.0, 0.0, -max(0.1, 0.25 * _sh / 4.0)))
                 _sf.parent = _sfprev
                 _sfprev = _sf
-        print("VEHICLE SAIL: %d part(s) on one Sail bone%s (double-sided at export; %s by the 'Furl' clip)"
+        print("VEHICLE SAIL: %d part(s) on one Sail bone%s (%s at export; %s by the 'Furl' clip)"
               % (len(sail_found), " + SailF1..F3 fold chain" if sail_fold else "",
+                 "double-sided" if sail_double else "not doubled (saildouble=off)",
                  "FOLDED at the yard" if sail_fold else "struck/raised"))
 
 # ---- RIGGING rides the SAIL bone (2026-09-08 user request: "they will move away like sails except they are
@@ -2046,7 +2640,8 @@ for _fn3 in rudder_names:
         print("VEHICLE WARN: rudder part '%s' not found — skipped" % _fn3); continue
     rudder_by_name.add(_fo3.name)
 if rudder_by_name:
-    print("VEHICLE RUDDER: %d part(s) — double-sided at export, always visible, authored winding kept" % len(rudder_by_name))
+    print("VEHICLE RUDDER: %d part(s) — %s, always visible, authored winding kept"
+          % (len(rudder_by_name), "double-sided at export" if rudder_double else "not doubled at export (rudderdouble=off)"))
 
 # ---- PRESERVE parts: resolved to a name set — own mesh through the join, exempt from every mutating pass ----
 preserve_by_name = set()
@@ -2057,7 +2652,7 @@ for _pn9 in preserve_names:
     preserve_by_name.add(_po9.name)
 if preserve_by_name:
     print("VEHICLE PRESERVE: %d part(s) — no winding fix, no doubling%s" % (len(preserve_by_name),
-          ("; reduced by dial %.0f%%" % preserve_reduce) if preserve_reduce > 0.5 else "; shipped byte-identical (reduce dial 0)"))
+          ("; reduced by dial %.0f%%" % preserve_reduce) if preserve_reduce > 0.5 else ("; through the ADD pass at dial %.0f%%" % preserve_reduce) if preserve_reduce < -0.5 else "; shipped byte-identical (reduce dial 0)"))
 
 # ---- FLIP parts: resolved to a name set — own mesh through the join so the unconditional post-reversal can
 # find them by name; everything else treats them like Body (reduced by their dial, global doubling applies).
@@ -2073,12 +2668,16 @@ if flip_by_name:
 
 # ---- FLAG bone: every marked flag welds to ONE bone so the banners can be struck as a unit (hidden underway) ----
 flag_found = []
+banner_found = []   # the flag parts that ride the Banner bone (banners=), a subset of flag_found
 if flag_names:
+    _banner_set = set(banner_names)
     for _gn in flag_names:
         _go = find_opt(_gn)
         if _go is None:
             print("VEHICLE WARN: flag part '%s' not found — skipped" % _gn); continue
         flag_found.append(_go.name); bone_of[_go.name] = "Flag"
+        if _gn in _banner_set:
+            banner_found.append(_go.name); bone_of[_go.name] = "Banner"
     if flag_found:
         _gcorners = [bpy.data.objects[_n].matrix_world @ Vector(_c) for _n in flag_found for _c in bpy.data.objects[_n].bound_box]
         _gmn = Vector((min(p.x for p in _gcorners), min(p.y for p in _gcorners), min(p.z for p in _gcorners)))
@@ -2100,6 +2699,13 @@ if flag_names:
               % (len(flag_found),
                  ("FOLDS %.0f deg at the top hinge over %d frame(s) (deployed at idle, folded underway)" % (flag_fold_deg, flag_fold_frames))
                  if flag_fold_on else "flies at anchor, struck below the keel through Spin (the opposite of sails)"))
+        if banner_found:
+            # the Banner bone: the Flag bone's own head and tail, its child, never keyed - a banner folds, strikes and
+            # flies with the flags; the bone only names its faces for the bake
+            _bebn = arm_data.edit_bones.new("Banner")
+            _bebn.head = _gebn.head.copy(); _bebn.tail = _gebn.tail.copy()
+            _bebn.parent = _gebn
+            print("VEHICLE BANNER: %d of them on the Banner bone, a child of the Flag bone — the same motion, a mesh of its own" % len(banner_found))
 
 # ---- OAR bones (galley rowing): one merged oar mesh -> one bone per physical oar ----
 # The marked oar parts (poles + blades, each mesh spanning BOTH banks) are split into individual oars by projecting
@@ -2311,7 +2917,26 @@ _tread_dirs = {}   # part -> (frontRampFlowDir, rearRampFlowDir) for degrees>0, 
 _band_rot = {}     # wrap bone -> radius the tread band rides at (for conveyor-pace rotation keying)
 _link_pitch = {}   # part -> measured track-link pitch (conveyor advance = one pitch -> invisible restart)
 _link_fund = {}    # part -> physical link length (autocorrelation fundamental) for rigid link cells
+_band0 = {}        # part -> the band before the subdivision (bmesh), rigid links only: their template is cut from it
 _link_jobs = {}    # part -> path-instanced rigid-link job (cells, ring path, rest transforms)
+
+
+def _tread_circuit_cycles(length, pace, wheel_pace):
+    pace = max(1e-6, pace)
+    cycles = length / pace
+    if cycles <= 1.0:
+        return 1
+    rounded = round(cycles)
+    if not wheel_pace:
+        return rounded
+    fewer = math.floor(cycles)
+    more = fewer + 1
+    # Compare speed errors directly. Adjacent cycle counts are not evenly spaced in speed.
+    fast_error = length / fewer - pace
+    slow_error = pace - length / more
+    return fewer if fast_error < slow_error else more if slow_error < fast_error else rounded
+
+
 if tread_links:
     # All role bones exist now. Only the actual legacy carriers will be removed when
     # link jobs are installed; wheels alone omit trails, recoil, oars, sails, etc.
@@ -2384,6 +3009,9 @@ for o in objs:
         _wrap_rs = [(_c["m"] * 0.5) for _c in (_fcl, _rcl) if _c is not None and _c.get("m", 0.0) > 1e-6]
         _thr = max(0.06, 0.35 * min(_wrap_rs)) if _wrap_rs else 0.15
         _nv0 = len(o.data.vertices)
+        if tread_links:
+            # the band as modelled: rigid links cut their template from it (below); the subdivided band only measures
+            _band0[o.name] = bmesh.new(); _band0[o.name].from_mesh(o.data)
         _bm = bmesh.new(); _bm.from_mesh(o.data)
         for _pass in range(3):
             _long = [e for e in _bm.edges if (e.verts[0].co - e.verts[1].co).length > _thr]
@@ -2397,7 +3025,7 @@ for o in objs:
         # naturally match — sprocket/idler wraps rotate with those wheels; the DIAGONAL RAMPS between them and
         # the first/last ROAD wheel slide along their own slope; top/bottom straights shuttle horizontally.
         # (v3's every-wheel carriers created shear boundaries mid-run — reverted.)
-        _side_cls = [cl for cl in clusters if (cl["c"].y >= 0) == (_tc.y >= 0)] or clusters
+        _side_cls = _track_cls[_tn]
         # wrap arcs ride the DEDICATED wrap bones (small tread quantum), never the visible wheel bones
         _sprb = _wrapfb if _fcl is not None else _botb
         _idlb = _wraprb if _rcl is not None else _botb
@@ -2483,7 +3111,7 @@ for o in objs:
         # advance-length UPSTREAM of the exit tangent, or rotating verts get carried PAST the exit during
         # the loop (the tread visibly drooped BELOW the front road wheel and slacked off the idler top)
         _pm = _link_pitch.get(_tn, 0.0)
-        _adv_est = _pm if 0.04 <= _pm <= 0.3 else math.pi * max(cl["m"] for cl in clusters) * (abs(degrees) / 3.0) / 360.0
+        _adv_est = _pm if 0.04 <= _pm <= 0.3 else math.pi * max(cl["m"] for cl in _tread_wheels) * (abs(degrees) / 3.0) / 360.0
         # speed match must use the radius the TREAD RIDES AT (the measured band), not the wheel rim — road
         # wheels/idler stand well off their rims, so rim-based rotation ran the wrap 20-60% faster than the
         # conveyor. Stored per wrap bone for the keying pass.
@@ -2631,27 +3259,55 @@ for o in objs:
             # arcs. Exact straights, exact arcs, immune to concavity.
             _sto = max(0.03, (_rot_r - _idl_r) if (_idl_r > 0.0 and _rot_r > _idl_r) else 0.08)
             _circ = []
+            _circ_kind = []   # per circle: 0 = a carrier (kept), 1 = a top roller, 2 = a road wheel (the reflex test below may leave out 1 and 2)
             if _fcl is not None and _rot_f > 0.02:
-                _circ.append((_spr_c.x, _spr_c.z, _rot_f))
+                _circ.append((_spr_c.x, _spr_c.z, _rot_f)); _circ_kind.append(0)
             for _cl2 in sorted(_high_cls, key=lambda _c2: -_c2["c"].x):   # top rollers, front -> rear
-                _circ.append((_cl2["c"].x, _cl2["c"].z, _cl2["m"] * 0.5 + _sto))
+                _circ.append((_cl2["c"].x, _cl2["c"].z, _cl2["m"] * 0.5 + _sto)); _circ_kind.append(1)
             if _rcl is not None and _rot_r > 0.02:
-                _circ.append((_idl_c.x, _idl_c.z, _rot_r))
+                _circ.append((_idl_c.x, _idl_c.z, _rot_r)); _circ_kind.append(0)
             if _rr_r > 0.0 and _rot_gr > 0.02:
-                _circ.append((_rr_c.x, _rr_c.z, _rot_gr))
+                _circ.append((_rr_c.x, _rr_c.z, _rot_gr)); _circ_kind.append(2)
             if _rf_r > 0.0 and _rot_gf > 0.02:
-                _circ.append((_rf_c.x, _rf_c.z, _rot_gf))
+                _circ.append((_rf_c.x, _rf_c.z, _rot_gf)); _circ_kind.append(2)
             _ncr = len(_circ)
-            _norms = []
-            for _i in range(_ncr):
-                _x1, _z1, _r1 = _circ[_i]; _x2, _z2, _r2 = _circ[(_i + 1) % _ncr]
-                _dxb, _dzb = _x2 - _x1, _z2 - _z1
-                _db = math.hypot(_dxb, _dzb) or 1e-9
-                _exb, _ezb = _dxb / _db, _dzb / _db
-                _cpb = max(-1.0, min(1.0, (_r1 - _r2) / _db))
-                _spb = math.sqrt(1.0 - _cpb * _cpb)
-                # unit normal to the external tangent, pointing outward (right of CCW travel)
-                _norms.append((_exb * _cpb + _ezb * _spb, _ezb * _cpb - _exb * _spb))
+            while True:
+                _norms = []
+                for _i in range(_ncr):
+                    _x1, _z1, _r1 = _circ[_i]; _x2, _z2, _r2 = _circ[(_i + 1) % _ncr]
+                    _dxb, _dzb = _x2 - _x1, _z2 - _z1
+                    _db = math.hypot(_dxb, _dzb) or 1e-9
+                    _exb, _ezb = _dxb / _db, _dzb / _db
+                    _cpb = max(-1.0, min(1.0, (_r1 - _r2) / _db))
+                    _spb = math.sqrt(1.0 - _cpb * _cpb)
+                    # unit normal to the external tangent, pointing outward (right of CCW travel)
+                    _norms.append((_exb * _cpb + _ezb * _spb, _ezb * _cpb - _exb * _spb))
+                # A TOP ROLLER THE BELT CANNOT BEAR ON (2026-12-07, a T-28: "something weird going on at some of the
+                # wheels"): a roller under the line between its neighbours' tops asks the belt for a bend the other way,
+                # and the arc below, which only turns one way, answers with all but a full turn - a loop of links round
+                # the roller. Such a roller is left out of the belt, the one with the longest turn first (leaving it out
+                # moves its neighbours' lines); the band's own centre line, which the path is pulled onto further down,
+                # still dips to it. A road wheel that does not reach the band's line is the same case from below (review,
+                # 2026-12-08: a small wheel under the track's centre made the same loop); the two carriers are never left out.
+                _reflex = -1; _reflex_sweep = math.pi
+                for _i in range(_ncr if _ncr > 2 else 0):
+                    if _circ_kind[_i] == 0:
+                        continue
+                    _na = _norms[(_i - 1) % _ncr]; _nd = _norms[_i]
+                    _a0b = math.atan2(_na[1], _na[0]); _a1b = math.atan2(_nd[1], _nd[0])
+                    while _a1b < _a0b - 1e-9:
+                        _a1b += 2 * math.pi
+                    if _a1b - _a0b > _reflex_sweep:
+                        _reflex = _i; _reflex_sweep = _a1b - _a0b
+                if _reflex < 0:
+                    break
+                if _circ_kind[_reflex] == 1:
+                    print("VEHICLE tread '%s' top roller at x=%.2f lies under the belt's line between its neighbours: the path passes over it (no wrap round it)"
+                          % (o.name, _circ[_reflex][0]))
+                else:
+                    print("VEHICLE tread '%s' road wheel at x=%.2f does not reach the belt's line between its neighbours: the path passes under it (no wrap round it)"
+                          % (o.name, _circ[_reflex][0]))
+                del _circ[_reflex]; del _circ_kind[_reflex]; _ncr = len(_circ)
             _raw = []
             _arc_ranges_raw = []   # (s_start, s_end) of each wheel-wrap ARC in raw path length (v2 hybrid)
             _cum = [0.0]
@@ -2812,7 +3468,8 @@ for o in objs:
                 # loop is a copy of it, each vertex keeping its distance ALONG the path from its cell's centre and its
                 # height ABOVE the path, laid out on its cell's chord. The original band's faces are then removed.
                 import bmesh as _bml
-                _bm = _bml.new(); _bm.from_mesh(o.data)
+                _bm = _bml.new(); _bm.from_mesh(o.data)   # the subdivided band: measures (cells, the template link, its slope)
+                _bo = _band0.pop(o.name)                  # the band as modelled: the template is CUT from it
                 _hl = 0.5 * _cellL
 
                 def _pe(_sq):
@@ -2836,11 +3493,7 @@ for o in objs:
                     _pa, _pb = _pe(_sc0 - _hl), _pe(_sc0 + _hl)
                     _chord = (_pb - _pa).length
                     _dc = (_pb - _pa); _dc = _dc.normalized() if _dc.length > 1e-9 else Vector((1, 0, 0))
-                    # the path samples a vertex of this cell may project onto: its own stretch and a cell either side
-                    # (the nearest sample of the WHOLE path put vertices near the sprocket, where the ramp and the top
-                    # run pass close by, on the other branch and threw them a unit away)
-                    _near = [_m for _m in range(_M) if abs(((_S[_m] - _sc0 + 0.5 * _L) % _L) - 0.5 * _L) <= 1.5 * _cellL]
-                    _frame_of[_ci] = (_sc0, (_pa + _pb) * 0.5, _dc, Vector((-_dc.z, 0.0, _dc.x)), _near, _chord)
+                    _frame_of[_ci] = (_sc0, (_pa + _pb) * 0.5, _dc, Vector((-_dc.z, 0.0, _dc.x)), _chord)
                 _faces_of = {}
                 for _f in _bm.faces:
                     _c = _f.calc_center_median()
@@ -2849,57 +3502,170 @@ for o in objs:
                 # the cells: no arc under them) and lowest (the ground run, where the artist modelled what is seen)
                 _nfl = [sum(len(_faces_of.get(_j * _kph + _q, ())) for _q in range(_kph)) for _j in range(_nl)]
                 _cand = [_j for _j in range(_nl) if _nfl[_j] >= 0.9 * max(_nfl)
-                         and all(abs(_frame_of[_j * _kph + _q][5] - _cellL) <= 0.005 * _cellL for _q in range(_kph))]
+                         and all(abs(_frame_of[_j * _kph + _q][4] - _cellL) <= 0.005 * _cellL for _q in range(_kph))]
                 if not _cand:
                     _cand = [_j for _j in range(_nl) if _nfl[_j] >= 0.9 * max(_nfl)]
                 _tj = min(_cand, key=lambda _j: (sum(_frame_of[_j * _kph + _q][1].z for _q in range(_kph)), _j))
-                _nf0, _nv0 = len(_bm.faces), len(_bm.verts)
-                _orig_verts = list(_bm.verts)
+                _nf0, _nv0 = len(_bo.faces), len(_bo.verts)
                 _vcell = {}
+
                 for _q in range(_kph):
-                    _src = _faces_of.get(_tj * _kph + _q, [])
+                    _tc = _tj * _kph + _q
+                    # A CLEAN CELL (2026-12-06, the Mk I heavy tank: a flat band with painted plates came out as tiles with
+                    # gaps between them, ragged ends and a 4-degree tilt). The faces whose CENTRE lies in the cell do not fill
+                    # it: a face across a cell end sticks out past one end and is missing at the other, so neighbouring
+                    # copies neither meet nor match - on molded links the cut lands in the gaps between links and hides it.
+                    # So the template takes its cell's faces AND its neighbours', keeps every face reaching inside the cell,
+                    # and below pulls each vertex back to the cell's two ends: every copy spans the cell exactly.
+                    _src = [_f for _cq in ((_tc - 1) % _NC, _tc, (_tc + 1) % _NC) for _f in _faces_of.get(_cq, [])]
                     if not _src:
                         continue
-                    _sc0, _mid0, _dc0, _nc0, _near0, _ = _frame_of[_tj * _kph + _q]
+                    _sc0, _, _, _, _ = _frame_of[_tc]
+                    # Restrict projection to the nearby path so a vertex cannot jump to the opposite run.
+                    _near0 = [_m for _m in range(_M) if abs(((_S[_m] - _sc0 + 0.5 * _L) % _L) - 0.5 * _L) <= 2.5 * _cellL]   # the neighbours' vertices too
                     # the template cell's vertices in path coordinates: along the path from the cell's centre, above it
+                    def _plocal(_v):
+                        _bd, _bmi = 1e18, 0
+                        for _m in _near0:
+                            _pp = _pts[_m]
+                            _dd = (_pp.x - _v.co.x) * (_pp.x - _v.co.x) + (_pp.z - _v.co.z) * (_pp.z - _v.co.z)
+                            if _dd < _bd:
+                                _bd, _bmi = _dd, _m
+                        _tp = _pts[(_bmi + 1) % _M] - _pts[(_bmi - 1) % _M]
+                        _tp = _tp.normalized() if _tp.length > 1e-9 else Vector((1, 0, 0))
+                        _rel = Vector((_v.co.x - _pts[_bmi].x, 0.0, _v.co.z - _pts[_bmi].z))
+                        _ds = ((_S[_bmi] + _rel.dot(_tp) - _sc0 + 0.5 * _L) % _L) - 0.5 * _L
+                        return (_ds, _rel.dot(Vector((-_tp.z, 0.0, _tp.x))))
                     _local = {}
                     for _f in _src:
                         for _v in _f.verts:
                             if _v in _local:
                                 continue
-                            _bd, _bmi = 1e18, 0
-                            for _m in _near0:
-                                _pp = _pts[_m]
-                                _dd = (_pp.x - _v.co.x) * (_pp.x - _v.co.x) + (_pp.z - _v.co.z) * (_pp.z - _v.co.z)
-                                if _dd < _bd:
-                                    _bd, _bmi = _dd, _m
-                            _tp = _pts[(_bmi + 1) % _M] - _pts[(_bmi - 1) % _M]
-                            _tp = _tp.normalized() if _tp.length > 1e-9 else Vector((1, 0, 0))
-                            _rel = Vector((_v.co.x - _pts[_bmi].x, 0.0, _v.co.z - _pts[_bmi].z))
-                            _ds = ((_S[_bmi] + _rel.dot(_tp) - _sc0 + 0.5 * _L) % _L) - 0.5 * _L
-                            _local[_v] = (_ds, _rel.dot(Vector((-_tp.z, 0.0, _tp.x))))
+                            _local[_v] = _plocal(_v)
+                    # A neighbouring face can span the whole cell with every vertex outside it.
+                    _own = set(_faces_of.get(_tc, []))
+                    def _reaches_cell(_f):
+                        _along = [_local[_v][0] for _v in _f.verts]
+                        return min(_along) < _hl and max(_along) > -_hl
+                    _src = [_f for _f in _src if _f in _own or _reaches_cell(_f)]
+                    if not _src:
+                        continue
+                    _kept = set(_src)
+                    _local = {_v: _dh for _v, _dh in _local.items() if any(_f in _kept for _f in _v.link_faces)}
+                    # LEVEL: the band's own slope against the path, fitted over the vertices inside the cell, is taken out
+                    # (a template whose surface rose 4 degrees along the smoothed path laid every copy 4 degrees tilted)
+                    _ins = [_dh for _dh in _local.values() if abs(_dh[0]) <= _hl]
+                    _slope = 0.0
+                    if _ins:
+                        _mds = sum(_d for _d, _h in _ins) / len(_ins); _mhv = sum(_h for _d, _h in _ins) / len(_ins)
+                        _sxx = sum((_d - _mds) * (_d - _mds) for _d, _h in _ins)
+                        _slope = sum((_d - _mds) * (_h - _mhv) for _d, _h in _ins) / _sxx if _sxx > 1e-12 else 0.0
+                    # the band's height range over the cell, levelled: what lies past it (plus a quarter cell) is another run
+                    _hlim = max(abs(_hv - _slope * _ds) for _ds, _hv in _local.values()) + 0.25 * _cellL
+                    # A LEAN LINK (2026-12-07, the Mk I's 312-triangle band became 42 links of 1,728 triangles): the subdivided
+                    # band above exists to MEASURE; the template is cut from the band as modelled. Each end of the cell is the
+                    # plane through the path's point there, square to the path: every face crossing it is split exactly on it
+                    # (UVs and colours blended at the cut) and the pieces between the two planes are the link. Its vertices
+                    # take the path coordinates as above (the band straightened along a curved belly); the cut ones sit on
+                    # the ends exactly, so the copies meet end to end.
+                    _ends = []
+                    for _k in (1, -1):
+                        _sq = (_sc0 + _k * _hl) % _L
+                        _b = min(_M - 1, max(0, _bs.bisect_right(_S, _sq) - 1)); _b2 = (_b + 1) % _M
+                        _tq = _pts[_b2] - _pts[_b]
+                        _tq = _tq.normalized() if _tq.length > 1e-9 else Vector((1, 0, 0))
+                        _ends.append((_k, _pe(_sc0 + _k * _hl), _tq))
+
+                    def _side(_v, _end):   # (past the end: > 0, height above the path at the end)
+                        _k, _p, _t = _end
+                        _rx, _rz = _v.co.x - _p.x, _v.co.z - _p.z
+                        return (_k * (_rx * _t.x + _rz * _t.z), _rz * _t.x - _rx * _t.z)
+                    _endl = {}
+                    _ncut = 0
+                    def _crosses(_a, _b):
+                        return (_a > 1e-5 and _b < -1e-5) or (_a < -1e-5 and _b > 1e-5)
+
+                    for _end in _ends:
+                        _sd = {_v: _side(_v, _end) for _v in _bo.verts if _v not in _vcell}
+                        _on = set()
+                        _slope_at_end = _slope * _end[0] * _hl
+                        for _v, (_o, _h) in _sd.items():
+                            if abs(_o) <= 1e-5 and abs(_h - _slope_at_end) <= _hlim:
+                                _on.add(_v); _endl[_v] = (_end[0] * _hl, _h)
+                        # Triangulate only faces with multiple crossings before cutting the diagonals too.
+                        _complex_faces = []
+                        for _f in _bo.faces:
+                            if len(_f.verts) < 4 or _f.verts[0] not in _sd:
+                                continue
+                            _sides = [_sd[_l.vert][0] for _l in _f.loops]
+                            if max(_sides) <= 1e-5 or min(_sides) >= -1e-5:
+                                continue
+                            _contacts = sum(abs(_a) <= 1e-5 or _crosses(_a, _sides[(_i + 1) % len(_sides)]) for _i, _a in enumerate(_sides))
+                            if _contacts > 2:
+                                _f.normal_update()
+                                _complex_faces.append(_f)
+                        if _complex_faces:
+                            _bml.ops.triangulate(_bo, faces=_complex_faces, quad_method='BEAUTY', ngon_method='BEAUTY')
+                        for _e in list(_bo.edges):
+                            _va, _vb = _e.verts[0], _e.verts[1]
+                            if _va not in _sd or _vb not in _sd:
+                                continue
+                            _oa, _ha = _sd[_va]
+                            _ob, _hb = _sd[_vb]
+                            if not _crosses(_oa, _ob):
+                                continue
+                            _t = _oa / (_oa - _ob)
+                            _hc = _ha + (_hb - _ha) * _t
+                            if abs(_hc - _slope_at_end) > _hlim:
+                                continue
+                            _ne, _nvx = _bml.utils.edge_split(_e, _va, _t)
+                            _on.add(_nvx); _endl[_nvx] = (_end[0] * _hl, _hc); _ncut += 1
+                        for _f in list(_bo.faces):
+                            _lo = [_l for _l in _f.loops if _l.vert in _on]
+                            if len(_lo) == 2 and _lo[0].link_loop_next is not _lo[1] and _lo[0].link_loop_prev is not _lo[1]:
+                                _bml.utils.face_split(_f, _lo[0].vert, _lo[1].vert)
+                    _lb = {}
+                    for _v in _bo.verts:
+                        if _v in _vcell or _side(_v, _ends[0])[0] > 1e-5 or _side(_v, _ends[1])[0] > 1e-5:
+                            continue
+                        _lb[_v] = _endl[_v] if _v in _endl else _plocal(_v)
+                    _keep = [_f for _f in _bo.faces if all(_v in _lb and abs(_lb[_v][1] - _slope * _lb[_v][0]) <= _hlim for _v in _f.verts)]
+                    print("VEHICLE tread '%s' rigid template cell %d: %d face(s) cut from the band at the cell's ends (%d edge(s) cut), slope %.4f levelled"
+                          % (o.name, _tc, len(_keep), _ncut, _slope))
+                    if not _keep:
+                        continue
+                    _lv = {}
+                    for _f in _keep:
+                        for _v in _f.verts:
+                            _d, _h = _lb[_v]
+                            _lv[_v] = (max(-_hl, min(_hl, _d)), _h - _slope * _d)
+                    # Copy before later cell cuts can change these face loops.
                     for _j in range(_nl):
                         _ci = _j * _kph + _q
-                        _dup = _bml.ops.duplicate(_bm, geom=_src)
+                        _dup = _bml.ops.duplicate(_bo, geom=_keep)
                         _vm = _dup["vert_map"]
-                        _, _mid, _dc, _nc, _, _ = _frame_of[_ci]
-                        for _v, (_ds, _hv) in _local.items():
+                        _, _mid, _dc, _nc, _ = _frame_of[_ci]
+                        for _v, (_ds, _hv) in _lv.items():
                             _nv = _vm[_v]
                             _new = _mid + _dc * _ds + _nc * _hv
                             _nv.co.x, _nv.co.z = _new.x, _new.z
                             _vcell[_nv] = _ci
-                _bml.ops.delete(_bm, geom=_orig_verts, context='VERTS')
-                _bm.verts.ensure_lookup_table(); _bm.verts.index_update()
-                _cell_of = [_vcell[_v] for _v in _bm.verts]
-                _bm.normal_update()
-                _nf1, _nv1 = len(_bm.faces), len(_bm.verts)
-                _bm.to_mesh(o.data); _bm.free()
+                if not _vcell:
+                    _error = "tread '%s' has an empty rigid-link template. Check the band geometry, lower Tread detail, or use Conveyor." % o.name
+                    print("VEHICLE ERROR: " + _error)
+                    raise RuntimeError(_error)
+                _bml.ops.delete(_bo, geom=[_v for _v in _bo.verts if _v not in _vcell], context='VERTS')
+                _bo.verts.ensure_lookup_table(); _bo.verts.index_update()
+                _cell_of = [_vcell[_v] for _v in _bo.verts]
+                _bo.normal_update()
+                _nf1, _nv1 = len(_bo.faces), len(_bo.verts)
+                _bo.to_mesh(o.data); _bo.free(); _bm.free()
                 _cn = o.data.attributes.get("custom_normal")   # the source's custom normals describe the bent band
                 if _cn is not None:
                     o.data.attributes.remove(_cn)
                 o.data.update()
-                print("VEHICLE tread '%s' RIGID LINKS instanced: %d link(s) x %d cell(s), each a copy of link %d (%d of the band's %d faces); %d -> %d verts, %d -> %d faces"
-                      % (o.name, _nl, _kph, _tj, _nfl[_tj], _nf0, _nv0, _nv1, _nf0, _nf1))
+                print("VEHICLE tread '%s' RIGID LINKS instanced: %d link(s) x %d cell(s), each a copy of link %d; the band as modelled %d -> %d verts, %d -> %d faces"
+                      % (o.name, _nl, _kph, _tj, _nv0, _nv1, _nf0, _nf1))
             # HYBRID LINK/SHUTTLE SPLIT (treadize v2, the user's "smart chains" design): on a STRAIGHT segment
             # every link moves identically, so ONE translating shuttle bone carries the whole run — per-link
             # bones only on the wheel-wrap ARCS plus a one-advance TRANSITION margin on each side (so links
@@ -2942,6 +3708,17 @@ for o in objs:
             # frame to ride the measured ring path. No skin blending at all: each molded link is transported
             # rigidly, the tread hugs the path by construction, and advance = exactly one cell period so the
             # loop restart maps link-onto-link.
+            # the belt's advance per spin cycle: the speed dial's quarter links, or the drive wheel's rim travel (treadpace=wheels)
+            _tread_pace = tread_adv_cells * _fund_p / 4.0
+            # the wheels' pace is taken from THIS tread's carriers, the wheels that keep the dialed degrees - not from the largest
+            # cluster of the vehicle, which can be a part marked Rotor on the roof (review, 2026-12-08)
+            _pace_d = max(_fcl["m"] if _fcl is not None else 0.0, _rcl["m"] if _rcl is not None else 0.0)
+            if not (_pace_d > 0.0):
+                _pace_d = _tread_drive_d
+            _wheel_pace = math.pi * _pace_d * (abs(degrees) / 360.0) if tread_follow_wheels else 0.0
+            if _wheel_pace > 0.0:
+                _tread_pace = max(_wheel_pace, _fund_p / 4.0)
+            _circuit_cycles = _tread_circuit_cycles(_L, _tread_pace, _wheel_pace > 0.0)
             _link_jobs[_tn] = {
                 "prefix": _botb[:-3], "NC": _NC, "cellL": _cellL, "L": _L, "S": _S, "pts": _pts,
                 # ONLY cells that actually own vertices get bones (the side-skirt-hidden tread stretch has NO
@@ -2956,14 +3733,20 @@ for o in objs:
                 # near-syncs the road wheels — the dominant visual — restarting on the quarter-link cleat grid.
                 # links mode: the whole loop in a whole number of spin cycles, each advancing about what the conveyor's
                 # speed dial asks (quarter links of the MOLDED link per cycle), so the wheels' roll still matches the belt
-                "circuit_cycles": max(1, int(round(_L / max(1e-6, tread_adv_cells * _fund_p / 4.0)))),
-                "adv_cells": ((_L / max(1, int(round(_L / max(1e-6, tread_adv_cells * _fund_p / 4.0))))) / _cellL) if tread_links else tread_adv_cells,
+                # - or, under treadpace=wheels, what the drive wheel's rim travels in a cycle at the dialed Spin degrees,
+                # never slower than the dial's first step (_tread_pace above)
+                "pace": _tread_pace,   # the advance per spin cycle that was asked, before the fit to whole cycles
+                "circuit_cycles": _circuit_cycles,
+                "adv_cells": ((_L / _circuit_cycles) / _cellL) if tread_links else tread_adv_cells,
                 "aux": list(_tnames),   # legacy carrier bones — unused in link mode, deleted to fit the bone cap
                 "s_rest": [((_ci + 0.5) * _cellL - _best_off) % _L for _ci in range(_NC)],
             }
             if tread_links:
                 print("VEHICLE tread '%s' RIGID LINKS: %d link bones, one per link, no shuttles (link %.3f, loop %.2f, cut phase %.3f)"
                       % (o.name, len(_link_cells), _cellL, _L, _best_off))
+                if _wheel_pace > 0.0:
+                    print("VEHICLE tread '%s' RIGID LINKS pace: the wheels' (drive d=%.2f at %.1f deg: %.3f per spin cycle)"
+                          % (o.name, _pace_d, degrees, _wheel_pace))
             else:
                 print("VEHICLE tread '%s' HYBRID v2: %d link bones on wraps + %d shuttle run(s) covering %d cells (cell %.3f, loop %.2f, cut phase %.3f)"
                       % (o.name, len(_link_cells), len(_runs), len(_shuttle_cells), _cellL, _L, _best_off))
@@ -3070,6 +3853,9 @@ _lap("skinning")
 # the un-joined file). Rigid skinning is per-part anyway, so after weights are assigned the rig needs at most
 # ONE mesh per bone: hull -> one, each wheel -> one, turret -> one. Vertex groups merge by name on join, the
 # active object's armature modifier and parenting survive.
+_two_on_barrel = set()   # the two-sided meshes on the Barrel bone, by object name (filled by the join)
+_flag_meshes = set()     # joined Flag and Banner meshes, even if renamed or skinned to sail fold bands
+_on_turret = set()       # the two-sided meshes on the Turret bone, by object name (filled by the join)
 def _join_per_bone():
     global objs
     groups = {}
@@ -3078,7 +3864,7 @@ def _join_per_bone():
         # oars, like treads, are multi-bone-skinned — give each its OWN key so it is never merged into one bone.
         # RUDDERS keep their own mesh too: they skin to the body like Body parts, but the export doubling and the
         # inside-out exclusion need to find them after the join. (Flags need no key: bone_of routes them to the
-        # Flag bone, so they merge into Mesh_Flag on their own.)
+        # Flag bone, so they merge into Mesh_Flag on their own - and the banners to the Banner bone, into Mesh_Banner.)
         if o.name in oar_by_name:
             _k = "__oar__" + o.name
         elif o.name in rudder_by_name:
@@ -3104,6 +3890,17 @@ def _join_per_bone():
             bpy.ops.object.join()
         m0 = bpy.context.view_layer.objects.active
         m0.name = "Mesh_" + bname
+        if bname in ("Flag", "Banner"):
+            _flag_meshes.add(m0.name)
+        # a TWO-SIDED tube part (the Gun group's box, 2026-12-03) rides the Barrel bone as a mesh of its own: the
+        # breech clearance below counts it with Mesh_Barrel, by the name it was given here
+        if bname.startswith("__two__") and bone_of.get(bname[7:]) == "Barrel":
+            _two_on_barrel.add(m0.name)
+        # a TWO-SIDED part on the Turret bone (the Turret group's 2-sided box) - for the TURRET FLOOR at export. The
+        # plain Mesh_Turret gets none: the floor comes with that box (user 2026-12-04: "the turret floor should only
+        # be applied when the option 2 walled is enabled ... the 2 sided checkbox, otherwise it would not make sense")
+        if bname.startswith("__two__") and bone_of.get(bname[7:]) == "Turret":
+            _on_turret.add(m0.name)
         joined.append(m0)
     objs = joined
     print("VEHICLE join: %d mesh(es), one per bone" % len(objs))
@@ -3134,6 +3931,18 @@ if tread_links and _link_jobs:
 _clip_frames = max(_motion_periods)
 def _fitted_repeats(_period):
     return _fitted_cycle_count(_clip_frames, _period)
+def _link_advance(_job, _repeats):
+    """A rigid-link belt's advance per spin cycle as the clip keys it, and the whole circuits it makes over the clip.
+    Every link must be back at its own place on the last frame, so the belt runs a WHOLE number of circuits: the number
+    nearest the pace that was asked, one at least and one per spin cycle at most. One circuit is the clip of a tread alone
+    (the clip is then as long as its circuit); more when something else made the clip longer - a wave rock of 120 frames
+    over a 45-frame circuit ran the belt at 38 % of the wheels' pace (review, 2026-12-08) - or a second, longer track did."""
+    _R = max(1, _repeats)
+    _cx = _R * _job["pace"] / max(1e-9, _job["L"])
+    _c = _R if _cx >= _R else (int(round(_cx)) if _cx > 1.0 else 1)
+    return ((_job["L"] / _R) if _c == 1 else (_job["L"] * _c / _R)), _c
+
+
 _spin_repeats = _fitted_repeats(frames)
 _rock_repeats = _fitted_repeats(rock_frames) if rock_on else 0
 _oar_repeats = _fitted_repeats(oar_frames) if oar_bake else 0
@@ -3437,7 +4246,8 @@ def _wheel_symmetry(_bname):
     return 0
 
 
-_dd_ref = max((cl["m"] for cl in clusters), default=0.0)
+_dd_ref = (_tread_drive_d if (track_infos or had_static_tracks) and _tread_drive_d > 1e-6
+           else max((cl["m"] for cl in clusters), default=0.0))
 # WRAP CARRIERS (sprocket + idler) are NOT ground-rollers: they carry the belt wrapping them at nearly the
 # SAME band radius (the track stands far off the small idler's rim), so a wrap-driven wheel turns at the
 # wrap's angular speed — near-identical for both. Rim-ratio scaling made the idler visibly outpace the
@@ -3455,8 +4265,35 @@ for _ti3 in track_infos:
 # BELT — surface speed = the belt's advance per loop (BELT-CONTINUITY; the old drive-wheel rim ratio is
 # only right for belt-less vehicles, where the shared surface is the ground).
 _belt_adv = 0.0
-for _j5 in _link_jobs.values():
-    _belt_adv = max(_belt_adv, _j5["adv_cells"] * _j5["cellL"])
+_rigid_advances = {}
+for _tn5, _j5 in _link_jobs.items():
+    # what the ground wheels roll against: each belt's advance per spin cycle AS KEYED (rigid links: _link_advance - the job's
+    # own figure only while the clip is that track's one circuit, which keeps every file from before 2026-12-08 as it was)
+    _keyed5 = _j5["adv_cells"] * _j5["cellL"]
+    if tread_links:
+        _la5, _lc5 = _link_advance(_j5, _spin_repeats)
+        if _lc5 != 1 or _j5["circuit_cycles"] != max(1, _spin_repeats):
+            _keyed5 = _la5
+        _rigid_advances[_tn5] = _keyed5
+    _belt_adv = max(_belt_adv, _keyed5)
+
+
+def _wheel_belt_advance(_cluster):
+    _advance5, _nearest5 = _belt_adv, math.inf
+    if len(_rigid_advances) < 2:
+        return _advance5
+    _centre5 = _cluster["c"]
+    for _tn5, _, _, _, _tc5, _, _ in track_infos:
+        if _tn5 not in _rigid_advances or not any(_wheel is _cluster for _wheel in _track_cls[_tn5]):
+            continue
+        _dx5, _dy5 = _centre5.x - _tc5.x, _centre5.y - _tc5.y
+        _distance5 = _dx5 * _dx5 + _dy5 * _dy5
+        if _distance5 >= _nearest5:
+            continue
+        _nearest5, _advance5 = _distance5, _rigid_advances[_tn5]
+    return _advance5
+
+
 # STATIC-TRACKS fallback (2026-07-27, the returning idler skip): with the tread pipeline skipped there are no
 # track_infos, so the sprocket/idler were never classified — the idler fell into the rolling-contact branch,
 # ran at drive-wheel speed and popped once per loop again. The classification is purely GEOMETRIC (frontmost/
@@ -3464,7 +4301,7 @@ for _j5 in _link_jobs.values():
 # that actually HAVE (static) tracks: a wheeled car's front/rear wheels are ordinary rollers, not carriers.
 if had_static_tracks and not _wrap_carrier_idx and clusters:
     for _side_pos in (True, False):
-        _scls = [cl for cl in clusters if (cl["c"].y >= 0) == _side_pos]
+        _scls = [cl for cl in _tread_wheels if (cl["c"].y >= 0) == _side_pos]
         if not _scls:
             continue
         _fcl = max(_scls, key=lambda cl: cl["c"].x)
@@ -3522,8 +4359,9 @@ for _bi2, bname in enumerate(cluster_bones):
         # (ROTORS excluded: rolling-contact size-scaling makes a smaller wheel spin faster to match ground speed —
         #  right for wheels, wrong for a rotor. Rotors keep the base `degrees`, so main + tail spin at the SAME rate.)
         _r_i = clusters[_bi2]["m"] * 0.5
-        if _belt_adv > 1e-6:
-            _deg_i = math.degrees(_belt_adv / _r_i) * (1.0 if degrees >= 0 else -1.0)
+        _adv_i = _wheel_belt_advance(clusters[_bi2])
+        if _adv_i > 1e-6:
+            _deg_i = math.degrees(_adv_i / _r_i) * (1.0 if degrees >= 0 else -1.0)
         else:
             _deg_i = degrees * (_dd_ref / clusters[_bi2]["m"])
         _deg_i *= road_speed_mul
@@ -3571,7 +4409,7 @@ if _airborne:
 # distance per loop (the wrap arcs need no keys — they're skinned to the rotating sprocket/idler bones). Use
 # small Spin degrees (~one sprocket tooth, 30°) so the advance ≈ one link pitch and the loop snap is invisible.
 if track_infos and clusters:
-    _drive_d = max(cl["m"] for cl in clusters)                     # largest wheel = drive sprocket diameter
+    _drive_d = _tread_drive_d                                      # largest tread wheel = drive sprocket diameter
     # The tread system runs its OWN quantum, decoupled from the visible wheels (fold-finder verdict: the 60 deg
     # wheel quantum gave a 0.42 advance that OVERSHOT the ~0.34 front ramp — panels folded inside-out). Wheels
     # keep the user's spoke-symmetric <degrees>; wraps+shuttles run a third of it, so the advance stays inside
@@ -3588,8 +4426,9 @@ if track_infos and clusters:
             _job = _link_jobs[_tn]
             _adv_link = -_job["adv_cells"] * _job["cellL"] * (1.0 if degrees >= 0 else -1.0)
             if tread_links:
-                # the whole loop over the clip: _adv_link * _spin_repeats = one circuit exactly
-                _adv_link = -(_job["L"] / max(1, _spin_repeats)) * (1.0 if degrees >= 0 else -1.0)
+                # whole circuits over the clip: _adv_link * _spin_repeats = _circuits loops exactly (_link_advance)
+                _la_job, _circuits = _link_advance(_job, _spin_repeats)
+                _adv_link = -_la_job * (1.0 if degrees >= 0 else -1.0)
                 _qprev = {}
             _restM, _P0s, _t0s = {}, {}, {}
             for _ci in _job["cells"]:
@@ -3651,8 +4490,8 @@ if track_infos and clusters:
                 pb.location = _local * _spin_repeats
                 pb.keyframe_insert("location", frame=_clip_frames)
             if tread_links:
-                print("VEHICLE tread '%s' RIGID LINKS circuit: %d link bones, the whole loop %.2f in %d frames (%.3f per spin cycle)"
-                      % (_tn, len(_job["cells"]), _job["L"], _clip_frames, abs(_adv_link)))
+                print("VEHICLE tread '%s' RIGID LINKS circuit: %d link bones, the whole loop %.2f%s in %d frames (%.3f per spin cycle)"
+                      % (_tn, len(_job["cells"]), _job["L"], (" %d times" % _circuits) if _circuits > 1 else "", _clip_frames, abs(_adv_link)))
             else:
                 print("VEHICLE tread '%s' HYBRID conveyor: %d link bones on wraps + %d shuttle(s), advance %.3f/loop"
                       % (_tn, len(_job["cells"]), len(_job["runs"]), abs(_adv_link)))
@@ -3921,12 +4760,15 @@ if recoil_bone is not None and gun_axis is not None:
         # rides Barrel (Mesh_Barrel); the arm (recoil_bone) carries no mesh. This searched "Mesh_" + recoil_bone, so no rig
         # ever printed a clearance - and had one, _trun was bound only by the deploy block and the pose-bone quaternion it
         # rotated by lives in the bone's frame, not the world's (found 2026-10-18 porting e3; fixed 2026-11-07)
-        _barrel_mesh = "Mesh_Barrel"
+        # A tube part of a Gun group whose Two-sided box is checked is a mesh of its own on the same bone
+        # (Mesh___two__<part>, _two_on_barrel): it slides with the tube, so it is measured with it and is not ground
+        # (2026-12-03, user: "the gun should definitely be able to be 2 sided").
+        _barrel_meshes = {"Mesh_Barrel"} | _two_on_barrel
         _statics = [o for o in bpy.data.objects
-                    if o.type == 'MESH' and o.data.vertices and o.name != _barrel_mesh]
+                    if o.type == 'MESH' and o.data.vertices and o.name not in _barrel_meshes]
         if _statics:
             _ground = min(min((o.matrix_world @ _v.co).z for _v in o.data.vertices) for o in _statics)
-            _bar_objs = [o for o in bpy.data.objects if o.type == 'MESH' and o.name == _barrel_mesh]
+            _bar_objs = [o for o in bpy.data.objects if o.type == 'MESH' and o.name in _barrel_meshes]
             if _bar_objs:
                 # the barrel's own lowest point, deployed (the lift about the trunnion, in world space) and slid fully back
                 _trun = gun_axis[0]
@@ -3984,7 +4826,7 @@ if fix_inside_out:
     _fall = [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.data.polygons]
     _fxn = 0; _fxkept = 0
     for _fo in _fall:
-        if any(g.name.startswith("Oar_") or g.name in ("Sail", "Flag") for g in _fo.vertex_groups) or _fo.name.startswith("Mesh___rud__") or _fo.name.startswith("Mesh___keep__") or _fo.name.startswith("Mesh___two__"):
+        if any(g.name.startswith("Oar_") or g.name in ("Sail", "Flag", "Banner") for g in _fo.vertex_groups) or _fo.name.startswith("Mesh___rud__") or _fo.name.startswith("Mesh___keep__") or _fo.name.startswith("Mesh___two__"):
             continue   # (Flip-marked meshes stay IN this pool — the marked reversal below composes with this pass as an XOR)
         _fb = bmesh.new(); _fb.from_mesh(_fo.data); _fb.normal_update()
         _fb.verts.ensure_lookup_table(); _fb.faces.ensure_lookup_table()
@@ -4045,7 +4887,9 @@ if _flip_done:
 # layer, so each duplicated vertex keeps its bone weights (no vert falls to bone 0 -> the skeleton bake still
 # validates). The back shell is nudged INWARD along the normal by a small fraction of the model size, so front and
 # back faces are NOT coincident — coincident faces make the game's alpha-to-coverage shader read ~50% transparent.
-# Marked SAIL, FLAG and RUDDER meshes are ALWAYS double-sided — the role says so, no guessing.
+# Marked SAIL, FLAG and RUDDER meshes are ALWAYS double-sided — the role says so, no guessing. (Sail and Rudder: unless
+# the role's doubling is switched off, saildouble=off / rudderdouble=off, 2026-12-18 - then NEITHER path below doubles
+# that mesh: _role_doubled.)
 # Marked OAR meshes are NEVER doubled — not even under the global switch (review find 2026-09-05: the global
 # path used to include them): the Khalandian's blades ship as authored front/back sheet pairs, already
 # two-sided, and doubling them z-shimmered four near-coincident layers. The role's nature decides, both ways.
@@ -4144,15 +4988,336 @@ def _two_sided_pass(targets, everything):
         print("VEHICLE two-sided '%s': %d face(s) doubled (the back shows), %d left; %d authored twin(s) kept; %d -> %d verts"
               % (_o.name, len(_both), _nf - len(_both), _twinned, _v0, len(_m.vertices)))
 
+# TURRET FLOOR (2026-12-03, user: "regarding turret, I think they should always be closed if it's detected they are open
+# on the underside so you won't see the deck"). A turret ripped as a shell has no floor: through its gun ports the game
+# shows the deck under it. With the Turret group's 2-sided box checked (and only then: user 2026-12-04, "the turret
+# floor should only be applied when the option 2 walled is enabled"), every two-sided mesh on the Turret bone is searched, shell by shell (faces joined through vertices on
+# one position), for an OPEN UNDERSIDE: a closed ring of edges that have one face each, lying in the bottom tenth of the
+# shell's height and spanning at least a quarter of the shell's footprint box, on a shell that is no flat plate (its
+# height squared at least a hundredth of that box). Such a shell gets a FLOOR - not at the ring: a turret's rim is
+# usually sunk into the deck (the Barbaros: 0.1 to 0.2 units under the planks), and a floor there lies under the deck
+# the user wants gone. The floor is a CUT through the wall, level, AT the lowest point of the shell's lowest other
+# opening - the sill of its gun ports, which on a turret with a ring around its foot is the ring's top (user, after the
+# first floor lay 2 % under the sill: "the floor should be raised to the level of the turret ring, that way it should
+# cover the full surface") - or a tenth of the height above the ring when there is no other opening. Openings smaller
+# than 5 % of the height are cracks and do not count; neither does an opening whose lowest point lies in the shell's
+# UPPER HALF - an open top, a hatch in the roof: a floor at its sill is a lid on the turret (a gun tub got one on its
+# top rim, a roof with a hatch one in the roof's own plane). A corner AT the level counts as above it, so the cut runs along
+# the sill and under the opening, never through it: the camera, which looks down through a port, meets the floor flush
+# with the sill, before the deck or the inside of the far wall. The cut must be ONE closed outline the ear clipping can
+# cut up (one that crosses itself leaves it without an ear to start from). At the sill it may not be, so up to three
+# levels are tried, from the sill down to a tenth above the ring, and the first good cut is the floor; with none the
+# shell is left.
+# The outline is cut into triangles by ear clipping (_turret_floor_ears: any outline, a horseshoe too), on vertices of
+# its own, wound to face UP. The floor is ONE colour: the wall face under the outline's first point gives the material,
+# the middle of its UVs is every corner's UV, and its corner there gives the corner colours and the vertices' data; the
+# wall's file normals are not taken (the floor is flat). No switch of its own beside the box: a turret closed underneath has no such ring and is left. Runs BEFORE the Two-sided
+# pass, which then meets the floor instead of looking up into the shell from below, and after the inside-out fix, which
+# would judge the floor - an island of its own facing inward - by the hull's rule. Decided on exact positions, in
+# doubles; a cut's point is computed once per edge, from its lower-numbered position.
+def _turret_floor_edges_meet(px, py):
+    """Test non-neighbouring edges for a crossing, a self-touch or a collinear overlap."""
+    n = len(px)
+    edges = []
+    for a in range(n):
+        b = (a + 1) % n
+        edges.append((min(px[a], px[b]), max(px[a], px[b]), min(py[a], py[b]), max(py[a], py[b]), a, b))
+    edges.sort(key=lambda edge: edge[0])
+
+    def side(a, b, c):
+        return (px[b] - px[a]) * (py[c] - py[a]) - (px[c] - px[a]) * (py[b] - py[a])
+
+    def same_side(a, b):
+        return (a > 0 and b > 0) or (a < 0 and b < 0)
+
+    for i, (_, max_x, min_y, max_y, a, b) in enumerate(edges):
+        for j in range(i + 1, n):
+            other_min_x, _, other_min_y, other_max_y, c, d = edges[j]
+            if other_min_x > max_x:
+                break
+            if b == c or a == d or max_y < other_min_y or other_max_y < min_y:
+                continue
+            if not same_side(side(a, b, c), side(a, b, d)) and not same_side(side(c, d, a), side(c, d, b)):
+                return True
+    return False
+
+
+def _turret_floor_ears(px, py):
+    """Triangulate a simple counter-clockwise outline, or return None.
+    An ear turns left and contains no other point in or on its triangle."""
+    if len(px) < 3 or _turret_floor_edges_meet(px, py):
+        return None
+    _V = list(range(len(px))); _tris = []
+    while len(_V) > 3:
+        _m = len(_V); _cut = -1; _flat = -1
+        for _i in range(_m):
+            _a = _V[(_i + _m - 1) % _m]; _b = _V[_i]; _c = _V[(_i + 1) % _m]
+            _cr = (px[_b] - px[_a]) * (py[_c] - py[_a]) - (px[_c] - px[_a]) * (py[_b] - py[_a])
+            if _cr == 0.0:
+                if _flat < 0: _flat = _i
+                continue
+            if _cr < 0.0:
+                continue
+            _ok = True
+            for _j in range(_m):
+                _p = _V[_j]
+                if _p == _a or _p == _b or _p == _c:
+                    continue
+                if ((px[_b] - px[_a]) * (py[_p] - py[_a]) - (px[_p] - px[_a]) * (py[_b] - py[_a]) >= 0.0 and
+                        (px[_c] - px[_b]) * (py[_p] - py[_b]) - (px[_p] - px[_b]) * (py[_c] - py[_b]) >= 0.0 and
+                        (px[_a] - px[_c]) * (py[_p] - py[_c]) - (px[_p] - px[_c]) * (py[_a] - py[_c]) >= 0.0):
+                    _ok = False; break
+            if _ok:
+                _cut = _i; break
+        if _cut >= 0:
+            _tris.append((_V[(_cut + _m - 1) % _m], _V[_cut], _V[(_cut + 1) % _m])); del _V[_cut]
+        elif _flat >= 0:
+            del _V[_flat]
+        else:
+            return None
+    _a, _b, _c = _V
+    _cr = (px[_b] - px[_a]) * (py[_c] - py[_a]) - (px[_c] - px[_a]) * (py[_b] - py[_a])
+    if _cr < 0.0:
+        return None
+    if _cr > 0.0:
+        _tris.append((_a, _b, _c))
+    return _tris if _tris else None
+
+def _turret_floor(o):
+    _m = o.data; _mw = o.matrix_world
+    _bm = bmesh.new(); _bm.from_mesh(_m); _bm.verts.index_update()
+    _key = {}; _kof = []; _wk = []; _lk = []
+    for _v in _bm.verts:
+        _c = _v.co; _k = (_c.x, _c.y, _c.z)
+        if _k not in _key:
+            _key[_k] = len(_key); _w = _mw @ _c; _wk.append((_w.x, _w.y, _w.z)); _lk.append(_k)
+        _kof.append(_key[_k])
+    _par = list(range(len(_key)))
+    def _find(_x):
+        while _par[_x] != _x:
+            _par[_x] = _par[_par[_x]]; _x = _par[_x]
+        return _x
+    _uses = {}
+    for _f in _bm.faces:
+        _r0 = _find(_kof[_f.loops[0].vert.index])
+        for _l in _f.loops:
+            _a = _kof[_l.vert.index]; _b = _kof[_l.link_loop_next.vert.index]
+            _ra = _find(_a)
+            if _ra != _r0:
+                _par[_ra] = _r0
+            if _a != _b:
+                _e = (_a, _b) if _a < _b else (_b, _a)
+                _uses[_e] = _uses.get(_e, 0) + 1
+    _bound = []; _out = {}
+    for _f in _bm.faces:
+        for _l in _f.loops:
+            _a = _kof[_l.vert.index]; _b = _kof[_l.link_loop_next.vert.index]
+            if _a != _b and _uses[(_a, _b) if _a < _b else (_b, _a)] == 1:
+                _out.setdefault(_a, []).append(len(_bound)); _bound.append((_a, _b))
+    _box = {}                                               # per shell: the world box of its positions
+    for _k in range(len(_wk)):
+        _r = _find(_k); _w = _wk[_k]; _bx = _box.get(_r)
+        if _bx is None:
+            _box[_r] = [_w[0], _w[0], _w[1], _w[1], _w[2], _w[2]]
+        else:
+            if _w[0] < _bx[0]: _bx[0] = _w[0]
+            if _w[0] > _bx[1]: _bx[1] = _w[0]
+            if _w[1] < _bx[2]: _bx[2] = _w[1]
+            if _w[1] > _bx[3]: _bx[3] = _w[1]
+            if _w[2] < _bx[4]: _bx[4] = _w[2]
+            if _w[2] > _bx[5]: _bx[5] = _w[2]
+    # Walk the one-face edges. Only closed rings can supply an underside or a port.
+    _used = [False] * len(_bound); _rings = []; _rings_by_shell = {}; _walks = 0
+    for _i0 in range(len(_bound)):
+        if _used[_i0]:
+            continue
+        _chain = []; _i = _i0; _ok = True
+        while True:
+            if _used[_i]:
+                _ok = False; break                          # ran into an earlier walk: no simple ring
+            _used[_i] = True; _chain.append(_i)
+            _nx = _out.get(_bound[_i][1], ())
+            if len(_nx) != 1:
+                _ok = False; break                          # the boundary forks or ends here
+            _i = _nx[0]
+            if _i == _i0:
+                break
+        _walks += 1
+        if not _ok or len(_chain) < 3:
+            continue
+        _root = _find(_bound[_chain[0]][0])
+        _rings.append((_chain, _root))
+        _rings_by_shell.setdefault(_root, []).append(_chain)
+    _floors = []; _at = []; _found = 0; _done = set(); _shell = None
+    for _chain, _root in _rings:
+        if _root in _done:
+            continue
+        _bx = _box[_root]
+        _h = _bx[5] - _bx[4]; _foot = (_bx[1] - _bx[0]) * (_bx[3] - _bx[2])
+        if not (_h > 0.0 and _h * _h >= 0.01 * _foot):
+            continue                                        # a flat plate has an outline, not an underside
+        _n = len(_chain); _top = _wk[_bound[_chain[0]][0]][2]; _a2 = 0.0
+        for _q in range(_n):
+            _p = _wk[_bound[_chain[_q]][0]]; _pn = _wk[_bound[_chain[(_q + 1) % _n]][0]]
+            if _p[2] > _top: _top = _p[2]
+            _a2 += _p[0] * _pn[1] - _pn[0] * _p[1]
+        if _top > _bx[4] + 0.1 * _h:
+            continue                                        # not at the bottom: a port, a hatch
+        if abs(_a2) < 0.5 * _foot or _a2 == 0.0:
+            continue                                        # under a quarter of the footprint box (the ring's area is |a2| / 2)
+        _found += 1; _done.add(_root)
+        # the floor's height: under the lowest other opening of this shell that is no crack
+        _zp = None
+        for _other in _rings_by_shell[_root]:
+            if _other is _chain:
+                continue
+            _p = _wk[_bound[_other[0]][0]]; _lo = [_p[0], _p[1], _p[2]]; _hi = [_p[0], _p[1], _p[2]]
+            for _q in _other:
+                _p = _wk[_bound[_q][0]]
+                for _ax in range(3):
+                    if _p[_ax] < _lo[_ax]: _lo[_ax] = _p[_ax]
+                    if _p[_ax] > _hi[_ax]: _hi[_ax] = _p[_ax]
+            if max(_hi[0] - _lo[0], _hi[1] - _lo[1], _hi[2] - _lo[2]) < 0.05 * _h:
+                continue                                    # a crack
+            if _lo[2] > _bx[4] + 0.5 * _h:
+                continue                                    # in the upper half: an open top or a hatch, no port - a floor at its sill is a lid
+            if _zp is None or _lo[2] < _zp:
+                _zp = _lo[2]
+        _zlo = _top + 0.1 * _h
+        if _zp is None:
+            _levels = [_zlo]
+        else:
+            _levels = [_zp, 0.5 * (_zp + _zlo), _zlo] if _zp > _zlo else [_zp]
+        if _shell is None:                                  # per shell its faces, in the mesh's order: made at the first open underside
+            _shell = {}
+            for _f in _bm.faces:
+                _shell.setdefault(_find(_kof[_f.loops[0].vert.index]), []).append(_f)
+        for _zf in _levels:                                 # (a level at the ring itself - another opening reaching down to it - cuts no wall: no floor)
+            # the cut: every face of the shell with corners on both sides of the level gives one piece, from the edge
+            # that climbs through it (below -> not below) to the edge that comes back down
+            _segs = {}; _order = []; _bad = False
+            for _f in _shell[_root]:
+                _lu = None; _ld = None; _cross = 0
+                for _l in _f.loops:
+                    _ba = _wk[_kof[_l.vert.index]][2] < _zf; _bb = _wk[_kof[_l.link_loop_next.vert.index]][2] < _zf
+                    if _ba != _bb:
+                        _cross += 1
+                        if _ba: _lu = _l
+                        else: _ld = _l
+                if _cross == 0:
+                    continue
+                if _cross != 2 or _lu is None or _ld is None:
+                    _bad = True; break
+                _a = _kof[_lu.vert.index]; _b = _kof[_lu.link_loop_next.vert.index]; _ku = (_a, _b) if _a < _b else (_b, _a)
+                _a = _kof[_ld.vert.index]; _b = _kof[_ld.link_loop_next.vert.index]; _kd = (_a, _b) if _a < _b else (_b, _a)
+                if _ku in _segs:
+                    _bad = True; break                      # two faces climb through one edge: not one skin
+                _segs[_ku] = (_lu, _kd); _order.append(_ku)
+            if _bad or len(_order) < 3:
+                continue
+            _loop = []; _k = _order[0]
+            while True:
+                _s = _segs.get(_k)
+                if _s is None or len(_loop) >= len(_order):
+                    _bad = True; break
+                _loop.append(_k); _k = _s[1]
+                if _k == _order[0]:
+                    break
+            if _bad or len(_loop) != len(_order):
+                continue                                    # the cut is not one closed outline
+            # the outline's points, each once (a cut through a vertex gives the same point on every edge into it)
+            _px = []; _py = []; _lp = []; _src = []
+            for _k in _loop:
+                # an end of the edge AT the level is the point itself (a + (b - a) * 1 need not come to b, and the edges
+                # into one corner must give one point); else the point between its ends
+                _e = _k[1] if _wk[_k[1]][2] == _zf else _k[0] if _wk[_k[0]][2] == _zf else -1
+                if _e >= 0:
+                    _x = _wk[_e][0]; _y = _wk[_e][1]; _l3 = _lk[_e]
+                else:
+                    _za = _wk[_k[0]][2]; _t = (_zf - _za) / (_wk[_k[1]][2] - _za)
+                    _x = _wk[_k[0]][0] + (_wk[_k[1]][0] - _wk[_k[0]][0]) * _t; _y = _wk[_k[0]][1] + (_wk[_k[1]][1] - _wk[_k[0]][1]) * _t
+                    _l3 = (_lk[_k[0]][0] + (_lk[_k[1]][0] - _lk[_k[0]][0]) * _t, _lk[_k[0]][1] + (_lk[_k[1]][1] - _lk[_k[0]][1]) * _t,
+                           _lk[_k[0]][2] + (_lk[_k[1]][2] - _lk[_k[0]][2]) * _t)
+                if _px and _px[-1] == _x and _py[-1] == _y:
+                    continue
+                _px.append(_x); _py.append(_y); _src.append(_segs[_k][0]); _lp.append(_l3)
+            if len(_px) > 1 and _px[-1] == _px[0] and _py[-1] == _py[0]:
+                _px.pop(); _py.pop(); _lp.pop(); _src.pop()
+            _n = len(_px)
+            if _n < 3:
+                continue
+            _a2 = 0.0
+            for _q in range(_n):
+                _a2 += _px[_q] * _py[(_q + 1) % _n] - _px[(_q + 1) % _n] * _py[_q]
+            if _a2 == 0.0:
+                continue
+            if _a2 < 0.0:                                   # clockwise seen from above: turned, so the triangles face up
+                _px.reverse(); _py.reverse(); _lp.reverse(); _src.reverse()
+            # a point on the straight line between its neighbours adds only a sliver (the diagonal of a flat wall panel
+            # gives one on every panel): out, when the sine of its turn is under a millionth and it does not fold back
+            _q = 0
+            while len(_px) > 3 and _q < len(_px):
+                _m2 = len(_px); _a = (_q + _m2 - 1) % _m2; _c = (_q + 1) % _m2
+                _ux = _px[_q] - _px[_a]; _uy = _py[_q] - _py[_a]; _vx = _px[_c] - _px[_q]; _vy = _py[_c] - _py[_q]
+                _cr = _ux * _vy - _uy * _vx
+                if _cr * _cr <= 1e-12 * (_ux * _ux + _uy * _uy) * (_vx * _vx + _vy * _vy) and _ux * _vx + _uy * _vy > 0.0:
+                    del _px[_q]; del _py[_q]; del _lp[_q]; del _src[_q]
+                    if _q > 0:
+                        _q -= 1                             # its predecessor may be straight now
+                else:
+                    _q += 1
+            _tris = _turret_floor_ears(_px, _py)
+            if _tris is None:
+                continue
+            _floors.append((_tris, _lp, _src)); _at.append(int(100.0 * (_zf - _bx[4]) / _h))
+            break
+    _v0 = len(_bm.verts); _nf = 0
+    _uvl = list(_bm.loops.layers.uv); _cll = list(_bm.loops.layers.color) + list(_bm.loops.layers.float_color)
+    for _tris, _lp, _src in _floors:
+        # ONE colour for the whole floor: the wall face under the outline's first point gives the material, the middle of
+        # its UVs every corner's UV, its corner there the corner colours and its vertex every vertex's data (weights,
+        # point colours). (A corner's own wall UV on each floor corner stretched the floor's triangles across the atlas,
+        # from island to island: a Barbaros floor spanned 0.24 of its texture's area, grey there by luck.) The file's
+        # normals are NOT taken: the floor is flat and faces up.
+        _one = _src[0]; _wf = _one.face; _mid = []
+        _nv = [_bm.verts.new(_lp[_q], _one.vert) for _q in range(len(_lp))]
+        for _ly in _uvl:
+            _su = 0.0; _sv = 0.0
+            for _l in _wf.loops:
+                _su += _l[_ly].uv.x; _sv += _l[_ly].uv.y
+            _mid.append((_su / len(_wf.loops), _sv / len(_wf.loops)))
+        for _a, _b, _c in _tris:
+            _nfc = _bm.faces.new((_nv[_a], _nv[_b], _nv[_c]), _wf)
+            for _nl in _nfc.loops:
+                for _ly, _uvm in zip(_uvl, _mid):
+                    _nl[_ly].uv = _uvm
+                for _ly in _cll:
+                    _nl[_ly] = _one[_ly]
+            _nf += 1
+    _v1 = len(_bm.verts)
+    if _floors:
+        _bm.to_mesh(_m)
+    _bm.free()
+    print("VEHICLE turret floor '%s': %d of %d open underside(s) closed with %d face(s)%s; %d open ring(s); %d -> %d verts"
+          % (o.name, len(_floors), _found, _nf, (" at %s%% of the shell's height" % ", ".join(str(_x) for _x in _at)) if _at else "", _walks, _v0, _v1))
+
+for _tfo in [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.data.polygons and o.name in _on_turret]:
+    _turret_floor(_tfo)
 _dall = [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.data.polygons]
 _two_targets = [o for o in _dall if o.name.startswith("Mesh___two__")]
 if _two_targets:
     _two_sided_pass(_two_targets, _dall)
-_dtargets = ([o for o in _dall if not any(g.name.startswith("Oar_") for g in o.vertex_groups) and not o.name.startswith("Mesh___keep__") and not o.name.startswith("Mesh___two__")]
+def _mesh_role_doubled(o, sail, rudder):
+    return _role_doubled(o.name, [g.name for g in o.vertex_groups], sail, rudder, o.name in _flag_meshes)
+# a canvas or a rudder whose role's doubling is switched off: its role would double it, the tags say no - left by BOTH paths
+_dsingle = set(o.name for o in _dall if _mesh_role_doubled(o, True, True) and not _mesh_role_doubled(o, sail_double, rudder_double))
+if _dsingle:
+    print("VEHICLE not doubled: %d mesh(es) skipped - the role's doubling is switched off (%s)"
+          % (len(_dsingle), ", ".join(_t for _t, _on in (("saildouble=off", sail_double), ("rudderdouble=off", rudder_double)) if not _on)))
+_dtargets = ([o for o in _dall if not any(g.name.startswith("Oar_") for g in o.vertex_groups) and not o.name.startswith("Mesh___keep__") and not o.name.startswith("Mesh___two__") and o.name not in _dsingle]
              if double_sided else
              [o for o in _dall
-              if (any(g.name in ("Sail", "Flag") for g in o.vertex_groups) or o.name.startswith("Mesh___rud__"))
-              and not o.name.startswith("Mesh___rigsail__")])   # rigging rides the Sail BONE but stays SINGLE-sided (2026-09-08) — the vgroup test alone would double it with the canvas
+              if _mesh_role_doubled(o, sail_double, rudder_double)])   # rigging rides the Sail BONE but stays SINGLE-sided (2026-09-08) — the vgroup test alone would double it with the canvas
 if _dtargets:
     # The inset is a fraction of the WHOLE model, not each part. A per-mesh dimension would give a tiny single-sided
     # part (a bolt, an antenna) a tiny inset that can fall below depth precision -> that part reads transparent again.

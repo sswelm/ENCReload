@@ -812,6 +812,43 @@ MonoBehaviour:
   ColumnsCountPerRow3: 02000000
   ColumnsCountPerRow4: 0100000001000000
   ColumnsCountPerRow5: 0100000001000000
+--- !u!114 &2049273778502772776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -368647753, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Formation_Line_2
+  m_EditorClassIdentifier: 
+  LowSpecFormationDefinition:
+    serializableElementName: Formation_1
+  Dummies:
+  - Position: {x: -1.2, y: 0, z: 0}
+    CoordinatePerDirection:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 0}
+    - {x: 0, y: 0}
+  - Position: {x: 1.2, y: 0, z: 0}
+    CoordinatePerDirection:
+    - {x: 0, y: 1}
+    - {x: 0, y: 0}
+    - {x: 0, y: 0}
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 1, y: 0}
+  ColumnsCountPerRow0: 02000000
+  ColumnsCountPerRow1: 0100000001000000
+  ColumnsCountPerRow2: 0100000001000000
+  ColumnsCountPerRow3: 02000000
+  ColumnsCountPerRow4: 0100000001000000
+  ColumnsCountPerRow5: 0100000001000000
 --- !u!114 &2468213674695534635
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1602,6 +1639,51 @@ MonoBehaviour:
   ColumnsCountPerRow3: 020000000300000002000000
   ColumnsCountPerRow4: 020000000300000002000000
   ColumnsCountPerRow5: 020000000300000002000000
+--- !u!114 &7641304007127149202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -368647753, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Formation_Line_3
+  m_EditorClassIdentifier: 
+  LowSpecFormationDefinition:
+    serializableElementName: Formation_1
+  Dummies:
+  - Position: {x: 0, y: 0, z: 0}
+    CoordinatePerDirection:
+    - {x: 0, y: 1}
+    - {x: 1, y: 0}
+    - {x: 1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 0}
+    - {x: 1, y: 0}
+  - Position: {x: 2, y: 0, z: 0}
+    CoordinatePerDirection:
+    - {x: 0, y: 2}
+    - {x: 0, y: 0}
+    - {x: 0, y: 0}
+    - {x: 0, y: 0}
+    - {x: 2, y: 0}
+    - {x: 2, y: 0}
+  - Position: {x: -2, y: 0, z: 0}
+    CoordinatePerDirection:
+    - {x: 0, y: 0}
+    - {x: 2, y: 0}
+    - {x: 2, y: 0}
+    - {x: 0, y: 2}
+    - {x: 0, y: 0}
+    - {x: 0, y: 0}
+  ColumnsCountPerRow0: 03000000
+  ColumnsCountPerRow1: 010000000100000001000000
+  ColumnsCountPerRow2: 010000000100000001000000
+  ColumnsCountPerRow3: 03000000
+  ColumnsCountPerRow4: 010000000100000001000000
+  ColumnsCountPerRow5: 010000000100000001000000
 --- !u!114 &7855859261169691059
 MonoBehaviour:
   m_ObjectHideFlags: 0

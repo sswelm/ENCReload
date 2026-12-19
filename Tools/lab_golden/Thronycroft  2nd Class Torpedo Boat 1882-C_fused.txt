@@ -1,0 +1,45 @@
+# golden captured=2026-12-09T10:35 editor=0cd083b in.recipe=547a0f6723731df4 in.source=035ce480a42eb4f1 sum=f3d897a53ded251e
+VEHICLE flatten: 1 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE RIGGING 'Support': 1102 -> 647 verts (dissolve pass: 802; dial 50% = target 551)
+VEHICLE RIGGING 'Grab Rails Bridge': 14868 -> 7928 verts (dissolve pass: 8914; dial 50% = target 7434)
+VEHICLE RIGGING: 2 part(s) reduced, 15970 -> 8575 verts total (46% cut)
+VEHICLE WARN: structure part 'Grab Handles Side' not found — skipped
+VEHICLE STRUCTURE 'Pullys and Wire': 41552 -> 20874 verts (welded from 61018 raw; dial 50% = target 20776)
+VEHICLE STRUCTURE 'Bollards Rear': 4424 -> 2195 verts (welded from 4472 raw; dial 50% = target 2212)
+VEHICLE STRUCTURE 'Bow Piece': 6597 -> 3335 verts (welded from 7165 raw; dial 50% = target 3298)
+VEHICLE STRUCTURE 'Flag Staff': 43010 -> 21619 verts (welded from 113312 raw; dial 50% = target 21505)
+VEHICLE STRUCTURE 'Grab Rails Top': 40063 -> 20250 verts (welded from 63945 raw; dial 50% = target 20031)
+VEHICLE STRUCTURE 'Grate': 23147 -> 11577 verts (welded from 23819 raw; dial 50% = target 11573)
+VEHICLE STRUCTURE 'Hatch Cabin': 14143 -> 7132 verts (welded from 16316 raw; dial 50% = target 7071)
+VEHICLE STRUCTURE 'Hatch Engine Front': 10011 -> 5160 verts (welded from 12262 raw; dial 50% = target 5005)
+VEHICLE STRUCTURE 'Hatch Engine Rear': 10011 -> 5161 verts (welded from 12262 raw; dial 50% = target 5005)
+VEHICLE STRUCTURE 'Bollards Front': 4424 -> 2195 verts (welded from 4472 raw; dial 50% = target 2212)
+VEHICLE STRUCTURE 'Torpedo Hatch Levers': 28588 -> 14314 verts (welded from 51732 raw; dial 50% = target 14294)
+VEHICLE STRUCTURE 'Torpedo Tube Upper Hatch': 49216 -> 24667 verts (welded from 50935 raw; dial 50% = target 24608)
+VEHICLE STRUCTURE: 12 part(s) reduced, 275186 -> 138479 verts total (50% cut)
+VEHICLE BODY 'Rudder': 29024 -> 14461 verts (welded from 32353 raw; dial 50% = target 14512)
+VEHICLE BODY 'Hull': 83702 -> 41874 verts (welded from 84268 raw; dial 50% = target 41851)
+VEHICLE BODY 'Cabin': 17066 -> 8713 verts (welded from 18682 raw; dial 50% = target 8533)
+VEHICLE BODY 'Torpedo Housing': 5033 -> 2532 verts (welded from 5390 raw; dial 50% = target 2516)
+VEHICLE BODY: 4 part(s) reduced, 134825 -> 67580 verts total (50% cut)
+VEHICLE WHEEL 'Propeller': 3799 -> 1903 verts (welded from 3949 raw; dial 50% = target 1899)
+VEHICLE WHEEL: 1 part(s) reduced, 3799 -> 1903 verts total (50% cut)
+VEHICLE GUN 'Hull Tubes': 1011787 -> 507791 verts (welded from 1263071 raw; dial 50% = target 505893)
+VEHICLE GUN: 1 part(s) reduced, 1011787 -> 507791 verts total (50% cut)
+VEHICLE WINDOW 'Porthole Glass Left': 128 -> 68 verts (welded from 384 raw; dial 50% = target 64)
+VEHICLE WINDOW 'Porthole Glass Rear': 32 -> 17 verts (welded from 96 raw; dial 50% = target 16)
+VEHICLE WINDOW 'Porthole Glass Right': 128 -> 68 verts (welded from 384 raw; dial 50% = target 64)
+VEHICLE WINDOW 'Porthole Rim Rear': 2512 -> 1321 verts (welded from 3461 raw; dial 50% = target 1256)
+VEHICLE WINDOW 'Porthole Rims Side': 18048 -> 9792 verts (welded from 27730 raw; dial 50% = target 9024)
+VEHICLE WINDOW 'Coal hatches': 14727 -> 7850 verts (welded from 41822 raw; dial 50% = target 7363)
+VEHICLE WINDOW: 6 part(s) reduced, 35575 -> 19116 verts total (46% cut)
+VEHICLE gun pivot 0.50 -> head=(1.49, 0.04, 0.15) (breech (0.99, 0.06, 0.20) .. muzzle (1.99, 0.03, 0.10))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): 0.496, -0.014, -0.053
+VEHICLE GUNSPAN bone=Gun breech=-0.495605,0.013711,0.052542 muzzle=0.495605,-0.013711,-0.052542 extent=0.999215
+VEHICLE TWO-SIDED: 2 part(s) — a face whose back shows is doubled at export, every other face left
+VEHICLE join: 5 mesh(es), one per bone
+VEHICLE two-sided 'Mesh___two__Cowl Vent Front': 37261 face(s) doubled (the back shows), 7795 left; 0 authored twin(s) kept; 22656 -> 41788 verts
+VEHICLE two-sided 'Mesh___two__Cowl Vent Rear': 37452 face(s) doubled (the back shows), 7604 left; 0 authored twin(s) kept; 22656 -> 41892 verts
+VEHICLE export totals: 884242 verts, 1700911 tris across 5 mesh(es)
+VEHICLE RIG DONE: 1 wheel part(s) clustered into 1 wheel(s) {'Wheel_00': (1.0, 0.0, 0.0)}, 0 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 884242 verts / 1700911 tris
+GLB skins=1 joints=3 meshes=5 meshNodes=5 rigged=5

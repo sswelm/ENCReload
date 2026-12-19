@@ -2119,17 +2119,17 @@ MonoBehaviour:
     serializableKey: Picto
   - Value:
       guid:
-        a: -1749888469
-        b: 1286925495
-        c: 1021873824
-        d: 1779252538
+        a: -1049240790
+        b: 1173725623
+        c: -1762117727
+        d: 1422987820
     serializableKey: Default_Small
   - Value:
       guid:
-        a: -411130624
-        b: 1166454033
-        c: 373992605
-        d: 624697994
+        a: -1049240790
+        b: 1173725623
+        c: -1762117727
+        d: 1422987820
     serializableKey: Default_Tooltip
   - Value:
       guid:
@@ -6481,6 +6481,163 @@ MonoBehaviour:
   Color: {r: 1, g: 1, b: 1, a: 1}
   Symbol: 
   SortPriority: 7900
+  ConstructibleTraits: 
+--- !u!114 &-3454077599024043608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -717291864, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: LandUnit_Era5_Common_EarlyTanks
+  m_EditorClassIdentifier: 
+  Title: Landship
+  Description: The first generation of armored tracked fighting vehicles emerged
+    from the need to break the stalemate of trench warfare. Conceived as land-based
+    warships, these massive machines combined heavy armor, cannons, and machine guns
+    with tracks capable of crossing trenches and crushing obstacles. Though slow
+    and mechanically unreliable, landships introduced a new form of mobile warfare
+    that would eventually evolve into the modern tank.
+  Images:
+  - Value:
+      guid:
+        a: 1965454753
+        b: 1212735515
+        c: -59006040
+        d: -1810710166
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 1058665913
+        b: 1212615844
+        c: -1504035700
+        d: 462423487
+    serializableKey: Default_Small
+  - Value:
+      guid:
+        a: 1058665913
+        b: 1212615844
+        c: -1504035700
+        d: 462423487
+    serializableKey: Default_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation1_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation1_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation2_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation2_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation3_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation3_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation4_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation4_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation5_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation5_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation6_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation6_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation7_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation7_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation8_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation8_Tooltip
+  Color: {r: 1, g: 1, b: 1, a: 1}
+  Symbol: 
+  SortPriority: 7400
   ConstructibleTraits: 
 --- !u!114 &-3320838743511134402
 MonoBehaviour:

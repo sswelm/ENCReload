@@ -1,0 +1,178 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8434679097897576779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era1_02
+  m_EditorClassIdentifier: 
+  Title: '%Technology_Era1_02Title'
+  Description: '%Technology_Era1_02Description'
+  Images:
+  - Value:
+      guid:
+        a: 488943438
+        b: 1177650847
+        c: 1926049433
+        d: -473759944
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 488943438
+        b: 1177650847
+        c: 1926049433
+        d: -473759944
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 1
+  TechTreeY: 12
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &-5767892900443048403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era1_01
+  m_EditorClassIdentifier: 
+  Title: '%Technology_Era1_01Title'
+  Description: '%Technology_Era1_01Description'
+  Images:
+  - Value:
+      guid:
+        a: 1047005296
+        b: 1240646564
+        c: -114965595
+        d: 971246998
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 1047005296
+        b: 1240646564
+        c: -114965595
+        d: 971246998
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 2
+  TechTreeY: 2
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &-2809417673445040274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era1_04
+  m_EditorClassIdentifier: 
+  Title: '%Technology_Era1_04Title'
+  Description: '%Technology_Era1_04Description'
+  Images:
+  - Value:
+      guid:
+        a: 1603544310
+        b: 1293449791
+        c: 354595000
+        d: -947912501
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 1603544310
+        b: 1293449791
+        c: 354595000
+        d: -947912501
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 1
+  TechTreeY: 29
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 763423559, guid: 722acb04e362a9243a944ac3117daa73, type: 3}
+  m_Name: TechnologyUIMappers
+  m_EditorClassIdentifier: 
+--- !u!114 &1253383047063248608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era1_03
+  m_EditorClassIdentifier: 
+  Title: '%Technology_Era1_03Title'
+  Description: '%Technology_Era1_03Description'
+  Images:
+  - Value:
+      guid:
+        a: 1364934536
+        b: 1296630449
+        c: 1529296035
+        d: -1301046858
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 1364934536
+        b: 1296630449
+        c: 1529296035
+        d: -1301046858
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 4
+  TechTreeY: 20
+  OptionalUnlockTechnologyMovie: 
