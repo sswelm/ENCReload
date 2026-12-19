@@ -377,7 +377,7 @@ MonoBehaviour:
   m_Name: UnitFamily_ShipOfTheLine
   m_EditorClassIdentifier: 
   IsObsolete: 0
-  SerializableNextFamilyName: UnitFamily_Ironclad
+  SerializableNextFamilyName: UnitFamily_SteamShipOfTheLine
 --- !u!114 &-5235808282222501991
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1328,6 +1328,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   IsObsolete: 0
   SerializableNextFamilyName: UnitFamily_Cannon
+--- !u!114 &2336770074990530557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1527816587, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: UnitFamily_EarlyTank
+  m_EditorClassIdentifier: 
+  IsObsolete: 0
+  SerializableNextFamilyName: UnitFamily_InfantryTank
 --- !u!114 &2339581446204770413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1636,6 +1650,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   IsObsolete: 0
   SerializableNextFamilyName: UnitFamily_Dreadnoughts
+--- !u!114 &4868519057952148374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1527816587, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: UnitFamily_SparTorpedoBoat
+  m_EditorClassIdentifier: 
+  IsObsolete: 0
+  SerializableNextFamilyName: UnitFamily_TorpedoBoat
 --- !u!114 &5141336439420694208
 MonoBehaviour:
   m_ObjectHideFlags: 0

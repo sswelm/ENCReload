@@ -38,8 +38,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 47
-  TechTreeY: 9
+  TechTreeX: 50
+  TechTreeY: 8
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-9198726849712131047
 MonoBehaviour:
@@ -53,7 +53,7 @@ MonoBehaviour:
   m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: Technology_Era5_Automobile
   m_EditorClassIdentifier: 
-  Title: '%Technology_Era5_11Title'
+  Title: Automobile
   Description: The critical invention that made the Automobile a success was the
     internal Combustion engine. This relatively small but powerful engine could be
     mounted within the frame of the "horseless carriage" and drive the wheels. The
@@ -83,8 +83,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 218
-  TechTreeY: 1
+  TechTreeX: 255
+  TechTreeY: 3
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-9181101153343323021
 MonoBehaviour:
@@ -124,7 +124,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 344
+  TechTreeX: 448
   TechTreeY: 27
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-9137564882793962096
@@ -165,7 +165,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 219
+  TechTreeX: 259
   TechTreeY: 30
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-9070270759082021807
@@ -209,8 +209,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 78
-  TechTreeY: 30
+  TechTreeX: 87
+  TechTreeY: 27
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-8999923761067686484
 MonoBehaviour:
@@ -250,7 +250,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 332
+  TechTreeX: 434
   TechTreeY: 21
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-8995197498547822167
@@ -291,8 +291,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 344
-  TechTreeY: 9
+  TechTreeX: 435
+  TechTreeY: 13
   OptionalUnlockTechnologyMovie: TechnologyDiscovery_Era6_22.webm
 --- !u!114 &-8874697817893470744
 MonoBehaviour:
@@ -334,7 +334,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 195
+  TechTreeX: 245
   TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-8817092006239752064
@@ -376,8 +376,51 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 372
+  TechTreeX: 477
   TechTreeY: 28
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &-8683706710522917775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era5_SteelContruction
+  m_EditorClassIdentifier: 
+  Title: Steel Construction
+  Description: Advances in steel production and structural engineering make it possible
+    to build larger, stronger, and more durable structures, transforming ships, bridges,
+    railways, and modern industry.
+  Images:
+  - Value:
+      guid:
+        a: -873694236
+        b: 1264511838
+        c: -568807234
+        d: 2024399136
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: -873694236
+        b: 1264511838
+        c: -568807234
+        d: 2024399136
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 251
+  TechTreeY: 10
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-8409084226012331230
 MonoBehaviour:
@@ -417,8 +460,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 201
-  TechTreeY: 14
+  TechTreeX: 266
+  TechTreeY: 18
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-8396048399643393505
 MonoBehaviour:
@@ -432,17 +475,17 @@ MonoBehaviour:
   m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: Technology_Era6_DartAmmunition
   m_EditorClassIdentifier: 
-  Title: Dart Ammunition
+  Title: Protected Mobility
   Description: Dart Ammunition aka Armour-piercing fin-stabilized discarding sabot
     (APFSDS), is a type of kinetic energy penetrator ammunition used to attack modern
     vehicle armour. As an armament for main battle tanks
   Images:
   - Value:
       guid:
-        a: -1915116501
-        b: 1085537819
-        c: -204764495
-        d: 571879593
+        a: 1189733079
+        b: 1198273233
+        c: 213605304
+        d: 2041082717
     serializableKey: TechnologyPopupBackground
   - Value:
       guid:
@@ -453,14 +496,14 @@ MonoBehaviour:
     serializableKey: Picto
   - Value:
       guid:
-        a: -1915116501
-        b: 1085537819
-        c: -204764495
-        d: 571879593
+        a: 1189733079
+        b: 1198273233
+        c: 213605304
+        d: 2041082717
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 320
+  TechTreeX: 447
   TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-8349009431966693711
@@ -504,8 +547,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 172
-  TechTreeY: 17
+  TechTreeX: 212
+  TechTreeY: 19
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-8307152456986429337
 MonoBehaviour:
@@ -546,7 +589,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 115
+  TechTreeX: 134
   TechTreeY: 32
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7823863758528891771
@@ -587,8 +630,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 90
-  TechTreeY: 30
+  TechTreeX: 96
+  TechTreeY: 32
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7820951469426971950
 MonoBehaviour:
@@ -628,8 +671,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 273
-  TechTreeY: 18
+  TechTreeX: 338
+  TechTreeY: 24
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7777824164410646847
 MonoBehaviour:
@@ -669,8 +712,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 109
-  TechTreeY: 28
+  TechTreeX: 125
+  TechTreeY: 29
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7620831144024794942
 MonoBehaviour:
@@ -710,8 +753,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 65
-  TechTreeY: 17
+  TechTreeX: 68
+  TechTreeY: 19
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7598707060768191244
 MonoBehaviour:
@@ -753,8 +796,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 194
-  TechTreeY: 10
+  TechTreeX: 248
+  TechTreeY: 17
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7557306935993855222
 MonoBehaviour:
@@ -794,8 +837,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 236
-  TechTreeY: 22
+  TechTreeX: 290
+  TechTreeY: 23
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7545134510778596873
 MonoBehaviour:
@@ -835,8 +878,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 302
-  TechTreeY: 12
+  TechTreeX: 385
+  TechTreeY: 14
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7516067232769183699
 MonoBehaviour:
@@ -879,6 +922,50 @@ MonoBehaviour:
   TechTreeX: 45
   TechTreeY: 2
   OptionalUnlockTechnologyMovie: TechnologyDiscovery_Era2_01.webm
+--- !u!114 &-7391707173429934214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era6_FastCapitalShipDesign
+  m_EditorClassIdentifier: 
+  Title: Fast Capital Ship Design
+  Description: Advances in hull form, propulsion, armor distribution, and fire control
+    make it possible to combine battleship-level firepower with much greater speed,
+    creating powerful capital ships capable of both pursuing and outmaneuvering slower
+    opponents.
+  Images:
+  - Value:
+      guid:
+        a: 1391650740
+        b: 1169146091
+        c: 597568397
+        d: 1383648674
+    serializableKey: TechnologyScreenItemBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 1391650740
+        b: 1169146091
+        c: 597568397
+        d: 1383648674
+    serializableKey: TechnologyPopupBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 311
+  TechTreeY: 10
+  OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7352595036835120912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -922,7 +1009,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 37
+  TechTreeX: 42
   TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7283566534793967712
@@ -966,7 +1053,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 212
+  TechTreeX: 245
   TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7215965034417146602
@@ -988,10 +1075,10 @@ MonoBehaviour:
   Images:
   - Value:
       guid:
-        a: -618522321
-        b: 1310023344
-        c: 608432565
-        d: 1625474528
+        a: 13006155
+        b: 1276718812
+        c: 940163484
+        d: 41271092
     serializableKey: TechnologyPopupBackground
   - Value:
       guid:
@@ -1002,14 +1089,14 @@ MonoBehaviour:
     serializableKey: Picto
   - Value:
       guid:
-        a: -618522321
-        b: 1310023344
-        c: 608432565
-        d: 1625474528
+        a: 13006155
+        b: 1276718812
+        c: 940163484
+        d: 41271092
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 266
+  TechTreeX: 376
   TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7114531383664341886
@@ -1052,8 +1139,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 356
-  TechTreeY: 16
+  TechTreeX: 464
+  TechTreeY: 19
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-7065774341685715006
 MonoBehaviour:
@@ -1095,8 +1182,51 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 256
-  TechTreeY: 31
+  TechTreeX: 321
+  TechTreeY: 17
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &-7010251587558453841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era4_NavalGunnery
+  m_EditorClassIdentifier: 
+  Title: Naval Gunnery
+  Description: The adaptation of gunpowder weapons for use at sea transforms naval
+    warfare, as reinforced hulls, gun mounts, and new fighting tactics allow ships
+    to deliver effective cannon fire against enemy vessels.
+  Images:
+  - Value:
+      guid:
+        a: -1870140293
+        b: 1099098355
+        c: -276094539
+        d: 171956795
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: -1870140293
+        b: 1099098355
+        c: -276094539
+        d: 171956795
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 134
+  TechTreeY: 10
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6917218422149730768
 MonoBehaviour:
@@ -1136,8 +1266,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 127
-  TechTreeY: 32
+  TechTreeX: 148
+  TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6838726824550680016
 MonoBehaviour:
@@ -1151,7 +1281,7 @@ MonoBehaviour:
   m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: Technology_Era6_WireGuidedMissile
   m_EditorClassIdentifier: 
-  Title: Transistor
+  Title: Wire Guided Missile
   Description: Replacing bulky and fragile vacuum tubes with compact semiconductor
     devices, the transistor revolutionized electronics. Smaller, faster, and more
     reliable than its predecessors, it paved the way for modern computers, advanced
@@ -1159,10 +1289,10 @@ MonoBehaviour:
   Images:
   - Value:
       guid:
-        a: 1457893005
-        b: 1145230155
-        c: -1608431183
-        d: -901882676
+        a: -159442268
+        b: 1094882107
+        c: 1390908340
+        d: -1978860719
     serializableKey: TechnologyPopupBackground
   - Value:
       guid:
@@ -1173,15 +1303,15 @@ MonoBehaviour:
     serializableKey: Picto
   - Value:
       guid:
-        a: 1457893005
-        b: 1145230155
-        c: -1608431183
-        d: -901882676
+        a: -159442268
+        b: 1094882107
+        c: 1390908340
+        d: -1978860719
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 296
-  TechTreeY: 9
+  TechTreeX: 387
+  TechTreeY: 3
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6717587308185765231
 MonoBehaviour:
@@ -1224,8 +1354,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 308
-  TechTreeY: 0
+  TechTreeX: 429
+  TechTreeY: 1
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6645175129053541550
 MonoBehaviour:
@@ -1269,8 +1399,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 368
-  TechTreeY: 20
+  TechTreeX: 480
+  TechTreeY: 18
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6611914070697638086
 MonoBehaviour:
@@ -1315,8 +1445,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 356
-  TechTreeY: 27
+  TechTreeX: 457
+  TechTreeY: 26
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6491345774390579053
 MonoBehaviour:
@@ -1357,8 +1487,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 254
-  TechTreeY: 17
+  TechTreeX: 327
+  TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6476073540560480830
 MonoBehaviour:
@@ -1398,7 +1528,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 92
+  TechTreeX: 103
   TechTreeY: 11
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6411398633512738471
@@ -1483,8 +1613,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 215
-  TechTreeY: 19
+  TechTreeX: 278
+  TechTreeY: 22
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6254912544822750320
 MonoBehaviour:
@@ -1524,7 +1654,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 279
+  TechTreeX: 356
   TechTreeY: 32
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6244870756857721052
@@ -1565,8 +1695,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 244
-  TechTreeY: 32
+  TechTreeX: 309
+  TechTreeY: 20
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6186989890155670788
 MonoBehaviour:
@@ -1606,8 +1736,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 120
-  TechTreeY: 10
+  TechTreeX: 141
+  TechTreeY: 7
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6076899768317737889
 MonoBehaviour:
@@ -1647,8 +1777,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 130
-  TechTreeY: 17
+  TechTreeX: 166
+  TechTreeY: 18
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-6055805659247643773
 MonoBehaviour:
@@ -1693,8 +1823,96 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 362
-  TechTreeY: 32
+  TechTreeX: 467
+  TechTreeY: 31
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &-6019017997936105266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era5_LightWarshipDesign
+  m_EditorClassIdentifier: 
+  Title: Light Warship Design
+  Description: Improved hull design, compact machinery, and efficient armament allow
+    lighter warships to combine high speed with the firepower needed for reconnaissance,
+    escort, screening, and torpedo warfare.
+  Images:
+  - Value:
+      guid:
+        a: -118894594
+        b: 1131081602
+        c: 1295967121
+        d: 1896873397
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: -118894594
+        b: 1131081602
+        c: 1295967121
+        d: 1896873397
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 296
+  TechTreeY: 9
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &-5953968516803985102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era5_ArmoredVehicleEngineering
+  m_EditorClassIdentifier: 
+  Title: Armored Vehicle Engineering
+  Description: The development of specialized armored vehicles through improvements
+    in suspension systems, engine integration, armor construction, and turret design.
+    These innovations enabled the emergence of more versatile medium tanks and heavily
+    protected infantry tanks, combining mobility, firepower, and protection to fulfill
+    distinct battlefield roles.
+  Images:
+  - Value:
+      guid:
+        a: -1049240790
+        b: 1173725623
+        c: -1762117727
+        d: 1422987820
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: -1049240790
+        b: 1173725623
+        c: -1762117727
+        d: 1422987820
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 306
+  TechTreeY: 1
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5940946147375810815
 MonoBehaviour:
@@ -1737,7 +1955,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 278
+  TechTreeX: 364
   TechTreeY: 3
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5938144760342019652
@@ -1778,8 +1996,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 314
-  TechTreeY: 15
+  TechTreeX: 402
+  TechTreeY: 16
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5792646569207681288
 MonoBehaviour:
@@ -1793,7 +2011,7 @@ MonoBehaviour:
   m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: Technology_Era6_19
   m_EditorClassIdentifier: 
-  Title: '%Technology_Era6_19Title'
+  Title: Fly-by-Wire
   Description: '%Technology_Era6_19Description'
   Images:
   - Value:
@@ -1819,8 +2037,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 314
-  TechTreeY: 5
+  TechTreeX: 422
+  TechTreeY: 6
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5755706377995383196
 MonoBehaviour:
@@ -1865,8 +2083,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 56
-  TechTreeY: 10
+  TechTreeX: 61
+  TechTreeY: 12
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5739775582436435243
 MonoBehaviour:
@@ -1908,8 +2126,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 326
-  TechTreeY: 4
+  TechTreeX: 410
+  TechTreeY: 3
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5691710439879992992
 MonoBehaviour:
@@ -1950,8 +2168,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 236
-  TechTreeY: 3
+  TechTreeX: 289
+  TechTreeY: 4
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5593529383446111184
 MonoBehaviour:
@@ -1995,8 +2213,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 262
-  TechTreeY: 28
+  TechTreeX: 321
+  TechTreeY: 27
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5556327179115559250
 MonoBehaviour:
@@ -2036,8 +2254,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 350
-  TechTreeY: 32
+  TechTreeX: 433
+  TechTreeY: 30
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5509296066633665543
 MonoBehaviour:
@@ -2077,8 +2295,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 96
-  TechTreeY: 30
+  TechTreeX: 106
+  TechTreeY: 28
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5456426766571653120
 MonoBehaviour:
@@ -2125,8 +2343,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 399
-  TechTreeY: 10
+  TechTreeX: 502
+  TechTreeY: 25
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5390733038646543255
 MonoBehaviour:
@@ -2166,8 +2384,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 291
-  TechTreeY: 29
+  TechTreeX: 364
+  TechTreeY: 27
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5388167262834886995
 MonoBehaviour:
@@ -2207,7 +2425,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 24
+  TechTreeX: 29
   TechTreeY: 19
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5281639951266785709
@@ -2252,7 +2470,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 284
+  TechTreeX: 403
   TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5121712215253218086
@@ -2297,8 +2515,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 254
-  TechTreeY: 0
+  TechTreeX: 339
+  TechTreeY: 1
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5074760868073080279
 MonoBehaviour:
@@ -2346,8 +2564,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 182
-  TechTreeY: 21
+  TechTreeX: 205
+  TechTreeY: 22
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-5055956558802844508
 MonoBehaviour:
@@ -2391,8 +2609,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 165
-  TechTreeY: 1
+  TechTreeX: 205
+  TechTreeY: 2
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-4980880723610862897
 MonoBehaviour:
@@ -2432,8 +2650,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 146
-  TechTreeY: 2
+  TechTreeX: 185
+  TechTreeY: 3
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-4694279597667943497
 MonoBehaviour:
@@ -2473,8 +2691,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 199
-  TechTreeY: 23
+  TechTreeX: 237
+  TechTreeY: 21
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-4622075513123491632
 MonoBehaviour:
@@ -2514,7 +2732,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 332
+  TechTreeX: 414
   TechTreeY: 11
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-4569174739360180370
@@ -2556,8 +2774,98 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 369
-  TechTreeY: 1
+  TechTreeX: 492
+  TechTreeY: 6
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &-4555332351665979987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era3_CarvelShipbuilding
+  m_EditorClassIdentifier: 
+  Title: Carvel Shipbuilding
+  Description: Carvel Shipbuilding introduces a method of constructing ship hulls
+    by fastening wooden planks edge-to-edge over a supporting framework, creating
+    a smooth and sturdy exterior. Combined with advances in hull design and shipwright
+    craftsmanship, this technique enables the construction of larger, stronger ocean-going
+    vessels capable of carrying heavier cargo, armament, and more elaborate sailing
+    rigs.
+  Images:
+  - Value:
+      guid:
+        a: 1766455240
+        b: 1147279097
+        c: 1334560410
+        d: -2005926713
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 1766455240
+        b: 1147279097
+        c: 1334560410
+        d: -2005926713
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 109
+  TechTreeY: 4
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &-4506957470985357575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era5_DieselEngine
+  m_EditorClassIdentifier: 
+  Title: Diesel Engine
+  Description: The diesel engine uses compression ignition to achieve greater fuel
+    efficiency than conventional petrol engines. Its reliability, durability, and
+    high torque make it particularly suitable for heavy machinery, ships, submarines,
+    and armoured vehicles.
+  Images:
+  - Value:
+      guid:
+        a: 325186279
+        b: 1336953909
+        c: 910325899
+        d: -950491615
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 325186279
+        b: 1336953909
+        c: 910325899
+        d: -950491615
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 281
+  TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-4498689165444141801
 MonoBehaviour:
@@ -2597,8 +2905,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 338
-  TechTreeY: 12
+  TechTreeX: 428
+  TechTreeY: 10
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-4457337334993341204
 MonoBehaviour:
@@ -2638,8 +2946,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 273
-  TechTreeY: 26
+  TechTreeX: 346
+  TechTreeY: 28
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-4241070521746060127
 MonoBehaviour:
@@ -2679,8 +2987,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 53
-  TechTreeY: 2
+  TechTreeX: 57
+  TechTreeY: 3
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-4213728301305658215
 MonoBehaviour:
@@ -2720,8 +3028,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 383
-  TechTreeY: 24
+  TechTreeX: 496
+  TechTreeY: 25
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-4181512586449082525
 MonoBehaviour:
@@ -2765,8 +3073,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 284
-  TechTreeY: 6
+  TechTreeX: 370
+  TechTreeY: 7
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-4025824014959120980
 MonoBehaviour:
@@ -2806,7 +3114,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 99
+  TechTreeX: 93
   TechTreeY: 6
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3860383093618287806
@@ -2849,8 +3157,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 121
-  TechTreeY: 19
+  TechTreeX: 144
+  TechTreeY: 20
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3739317850848436674
 MonoBehaviour:
@@ -2895,8 +3203,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 350
-  TechTreeY: 12
+  TechTreeX: 444
+  TechTreeY: 11
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3720302296757935263
 MonoBehaviour:
@@ -2937,8 +3245,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 363
-  TechTreeY: 4
+  TechTreeX: 469
+  TechTreeY: 5
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3694075497199807724
 MonoBehaviour:
@@ -2978,8 +3286,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 147
-  TechTreeY: 27
+  TechTreeX: 175
+  TechTreeY: 26
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3642886547021477157
 MonoBehaviour:
@@ -3021,8 +3329,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 92
-  TechTreeY: 2
+  TechTreeX: 99
+  TechTreeY: 1
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3617566697574003641
 MonoBehaviour:
@@ -3065,7 +3373,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 16
+  TechTreeX: 11
   TechTreeY: 15
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3572644481233336284
@@ -3106,8 +3414,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 380
-  TechTreeY: 1
+  TechTreeX: 499
+  TechTreeY: 2
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3444328435550359880
 MonoBehaviour:
@@ -3149,7 +3457,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 266
+  TechTreeX: 333
   TechTreeY: 6
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3367759849534632833
@@ -3190,8 +3498,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 24
-  TechTreeY: 28
+  TechTreeX: 31
+  TechTreeY: 27
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3135913317613142150
 MonoBehaviour:
@@ -3231,7 +3539,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 114
+  TechTreeX: 125
   TechTreeY: 5
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3087832701948432346
@@ -3275,8 +3583,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 308
-  TechTreeY: 8
+  TechTreeX: 398
+  TechTreeY: 10
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3084630025066738030
 MonoBehaviour:
@@ -3322,7 +3630,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 242
+  TechTreeX: 339
   TechTreeY: 9
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3061815177192354780
@@ -3368,7 +3676,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 314
+  TechTreeX: 407
   TechTreeY: 25
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-3041919928970186335
@@ -3414,8 +3722,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 350
-  TechTreeY: 4
+  TechTreeX: 460
+  TechTreeY: 9
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2930880847691865741
 MonoBehaviour:
@@ -3458,8 +3766,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 183
-  TechTreeY: 2
+  TechTreeX: 225
+  TechTreeY: 3
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2861644212358124835
 MonoBehaviour:
@@ -3502,8 +3810,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 374
-  TechTreeY: 5
+  TechTreeX: 477
+  TechTreeY: 8
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2768145802122089279
 MonoBehaviour:
@@ -3545,7 +3853,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 121
+  TechTreeX: 156
   TechTreeY: 27
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2733586806483789853
@@ -3591,8 +3899,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 320
-  TechTreeY: 32
+  TechTreeX: 413
+  TechTreeY: 29
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2693323054096993476
 MonoBehaviour:
@@ -3635,8 +3943,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 109
-  TechTreeY: 20
+  TechTreeX: 119
+  TechTreeY: 26
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2687875175040123486
 MonoBehaviour:
@@ -3682,7 +3990,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 242
+  TechTreeX: 320
   TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2668821551452664168
@@ -3726,8 +4034,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 278
-  TechTreeY: 11
+  TechTreeX: 364
+  TechTreeY: 12
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2621255140941623728
 MonoBehaviour:
@@ -3769,8 +4077,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 105
-  TechTreeY: 12
+  TechTreeX: 121
+  TechTreeY: 15
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2594300400321537060
 MonoBehaviour:
@@ -3814,8 +4122,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 304
-  TechTreeY: 19
+  TechTreeX: 389
+  TechTreeY: 23
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2576626354351047487
 MonoBehaviour:
@@ -3857,8 +4165,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 164
-  TechTreeY: 21
+  TechTreeX: 194
+  TechTreeY: 18
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2553888880209015882
 MonoBehaviour:
@@ -3899,8 +4207,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 338
-  TechTreeY: 23
+  TechTreeX: 441
+  TechTreeY: 22
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2450809743339251249
 MonoBehaviour:
@@ -3940,8 +4248,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 266
-  TechTreeY: 17
+  TechTreeX: 349
+  TechTreeY: 18
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2261970694939971311
 MonoBehaviour:
@@ -3981,7 +4289,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 23
+  TechTreeX: 27
   TechTreeY: 1
   OptionalUnlockTechnologyMovie: TechnologyDiscovery_Era1_10.webm
 --- !u!114 &-2239922659068322002
@@ -4022,7 +4330,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 53
+  TechTreeX: 56
   TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-2191745933912422060
@@ -4067,7 +4375,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 272
+  TechTreeX: 358
   TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-1989951313456591412
@@ -4112,8 +4420,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 228
-  TechTreeY: 30
+  TechTreeX: 294
+  TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-1986337443623667475
 MonoBehaviour:
@@ -4158,7 +4466,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 202
+  TechTreeX: 252
   TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-1957753573483001661
@@ -4201,8 +4509,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 131
-  TechTreeY: 1
+  TechTreeX: 138
+  TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-1772940898889287650
 MonoBehaviour:
@@ -4245,8 +4553,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 290
-  TechTreeY: 6
+  TechTreeX: 381
+  TechTreeY: 7
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-1710835988274897816
 MonoBehaviour:
@@ -4286,8 +4594,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 103
-  TechTreeY: 21
+  TechTreeX: 106
+  TechTreeY: 17
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-1680948443661534677
 MonoBehaviour:
@@ -4327,8 +4635,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 74
-  TechTreeY: 22
+  TechTreeX: 80
+  TechTreeY: 23
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-1447691656323864092
 MonoBehaviour:
@@ -4371,8 +4679,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 140
-  TechTreeY: 29
+  TechTreeX: 169
+  TechTreeY: 30
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-1280454414424104181
 MonoBehaviour:
@@ -4412,8 +4720,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 136
-  TechTreeY: 21
+  TechTreeX: 160
+  TechTreeY: 13
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-1238340701345068088
 MonoBehaviour:
@@ -4455,7 +4763,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 30
+  TechTreeX: 33
   TechTreeY: 2
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-886435621763635627
@@ -4497,8 +4805,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 362
-  TechTreeY: 24
+  TechTreeX: 489
+  TechTreeY: 22
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-688383124035793234
 MonoBehaviour:
@@ -4538,8 +4846,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 153
-  TechTreeY: 1
+  TechTreeX: 192
+  TechTreeY: 2
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-455474661239564212
 MonoBehaviour:
@@ -4582,8 +4890,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 302
-  TechTreeY: 4
+  TechTreeX: 393
+  TechTreeY: 6
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-421943858766484194
 MonoBehaviour:
@@ -4597,7 +4905,7 @@ MonoBehaviour:
   m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: Technology_Era5_RadioCommunication
   m_EditorClassIdentifier: 
-  Title: Radio Telephony
+  Title: Radio Communication
   Description: In radio communication systems, information is carried across space
     using radio waves. At the sending end, the information to be sent is converted
     by some type of transducer to a time-varying electrical signal called the modulation
@@ -4626,8 +4934,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 236
-  TechTreeY: 13
+  TechTreeX: 329
+  TechTreeY: 14
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-336389472274358674
 MonoBehaviour:
@@ -4669,7 +4977,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 326
+  TechTreeX: 423
   TechTreeY: 16
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-316950902301379367
@@ -4711,7 +5019,7 @@ MonoBehaviour:
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
   TechTreeX: 8
-  TechTreeY: 10
+  TechTreeY: 8
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-312782824576170854
 MonoBehaviour:
@@ -4751,8 +5059,53 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 150
-  TechTreeY: 19
+  TechTreeX: 188
+  TechTreeY: 20
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &-237239792205672000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era6_GraphicalProcessingUnit
+  m_EditorClassIdentifier: 
+  Title: Graphical Processing Unit
+  Description: The development of specialized processors capable of performing thousands
+    of calculations simultaneously revolutionized computer graphics, enabling realistic
+    3D rendering, complex simulations, and immersive virtual environments. Their
+    powerful parallel processing capabilities later became essential for scientific
+    computing, artificial intelligence, and advanced data analysis.
+  Images:
+  - Value:
+      guid:
+        a: -1684424934
+        b: 1144241500
+        c: -1627020132
+        d: 1712106063
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: -1684424934
+        b: 1144241500
+        c: -1627020132
+        d: 1712106063
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 454
+  TechTreeY: 9
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-232721266619552589
 MonoBehaviour:
@@ -4792,8 +5145,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 18
-  TechTreeY: 23
+  TechTreeX: 22
+  TechTreeY: 21
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-221497281738397155
 MonoBehaviour:
@@ -4833,7 +5186,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 107
+  TechTreeX: 117
   TechTreeY: 1
   OptionalUnlockTechnologyMovie: TechnologyDiscovery_Era4_05.webm
 --- !u!114 &-208407236975354192
@@ -4878,7 +5231,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 344
+  TechTreeX: 455
   TechTreeY: 1
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-70735386568805011
@@ -4924,8 +5277,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 9
-  TechTreeY: 1
+  TechTreeX: 10
+  TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &-66521365623494521
 MonoBehaviour:
@@ -4965,8 +5318,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 236
-  TechTreeY: 33
+  TechTreeX: 337
+  TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &11400000
 MonoBehaviour:
@@ -5023,8 +5376,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 224
-  TechTreeY: 17
+  TechTreeX: 290
+  TechTreeY: 14
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &420190294531465627
 MonoBehaviour:
@@ -5038,16 +5391,17 @@ MonoBehaviour:
   m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: Technology_Era5_AntiTorpedoboatWarfare
   m_EditorClassIdentifier: 
-  Title: Anti Torpedoboat Warfare
-  Description: Torpedoboat create a new tread to capital ships which needed to be
-    dealth with efficiently
+  Title: Naval Engineering
+  Description: Advances in shipbuilding techniques, structural design, and armored
+    hull construction allow larger, faster, and more durable warships to be built
+    with greater precision and efficiency.
   Images:
   - Value:
       guid:
-        a: -1415856116
-        b: 1340809685
-        c: 613862038
-        d: 526872579
+        a: -519456276
+        b: 1122872875
+        c: 1331669147
+        d: -451290363
     serializableKey: TechnologyPopupBackground
   - Value:
       guid:
@@ -5058,15 +5412,15 @@ MonoBehaviour:
     serializableKey: Picto
   - Value:
       guid:
-        a: -1415856116
-        b: 1340809685
-        c: 613862038
-        d: 526872579
+        a: -519456276
+        b: 1122872875
+        c: 1331669147
+        d: -451290363
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 200
-  TechTreeY: 5
+  TechTreeX: 256
+  TechTreeY: 14
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &480628992895527156
 MonoBehaviour:
@@ -5109,8 +5463,51 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 189
+  TechTreeX: 231
   TechTreeY: 2
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &492722978735010329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era5_TripleExpansionEngine
+  m_EditorClassIdentifier: 
+  Title: Triple Expansion Engine
+  Description: By expanding steam through three cylinders of increasing size, triple-expansion
+    engines extract more energy from each boiler load, improving efficiency, range,
+    and power for ships and industry.
+  Images:
+  - Value:
+      guid:
+        a: 501088055
+        b: 1265705186
+        c: 1309242245
+        d: 1450532770
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 501088055
+        b: 1265705186
+        c: 1309242245
+        d: 1450532770
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 237
+  TechTreeY: 5
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &531172754249505350
 MonoBehaviour:
@@ -5125,11 +5522,10 @@ MonoBehaviour:
   m_Name: Technology_Era5_AluminiumSmelting
   m_EditorClassIdentifier: 
   Title: Aluminium Smelting
-  Description: "Aluminium smelting is the process of extracting aluminium from its
-    oxide, alumina, generally by the Hall-H\xE9roult process. It involves dissolving
-    aluminium oxide (alumina) (obtained most often from bauxite, aluminium's chief
-    ore, through the Bayer process) in molten cryolite, and electrolyzing the molten
-    salt bath, typically in a purpose-built cell. "
+  Description: The development of large-scale electrolysis made it possible to extract
+    aluminium from its ore efficiently and economically. Once a rare and expensive
+    metal, aluminium became widely available, enabling lighter machinery, vehicles,
+    aircraft, and new industrial applications.
   Images:
   - Value:
       guid:
@@ -5154,7 +5550,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 230
+  TechTreeX: 229
   TechTreeY: 10
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &531263568557537257
@@ -5198,8 +5594,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 357
-  TechTreeY: 1
+  TechTreeX: 483
+  TechTreeY: 3
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &581525900928911380
 MonoBehaviour:
@@ -5239,8 +5635,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 56
-  TechTreeY: 22
+  TechTreeX: 58
+  TechTreeY: 23
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &667325802681036388
 MonoBehaviour:
@@ -5282,8 +5678,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 357
-  TechTreeY: 9
+  TechTreeX: 467
+  TechTreeY: 12
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &965097399123927374
 MonoBehaviour:
@@ -5328,8 +5724,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 72
-  TechTreeY: 30
+  TechTreeX: 77
+  TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &973667103510694112
 MonoBehaviour:
@@ -5371,8 +5767,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 284
-  TechTreeY: 15
+  TechTreeX: 369
+  TechTreeY: 16
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1124552297737041863
 MonoBehaviour:
@@ -5415,7 +5811,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 230
+  TechTreeX: 264
   TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1229400694841465787
@@ -5457,8 +5853,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 362
-  TechTreeY: 16
+  TechTreeX: 473
+  TechTreeY: 15
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1259562029876054984
 MonoBehaviour:
@@ -5500,8 +5896,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 98
-  TechTreeY: 15
+  TechTreeX: 113
+  TechTreeY: 21
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1299257033179674066
 MonoBehaviour:
@@ -5542,8 +5938,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 190
-  TechTreeY: 25
+  TechTreeX: 234
+  TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1390412190814305448
 MonoBehaviour:
@@ -5583,8 +5979,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 50
-  TechTreeY: 17
+  TechTreeX: 53
+  TechTreeY: 16
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1480552448596039150
 MonoBehaviour:
@@ -5625,8 +6021,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 268
-  TechTreeY: 32
+  TechTreeX: 331
+  TechTreeY: 22
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1628852853216322492
 MonoBehaviour:
@@ -5671,7 +6067,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 59
+  TechTreeX: 63
   TechTreeY: 2
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1661169123007040871
@@ -5712,8 +6108,52 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 74
-  TechTreeY: 1
+  TechTreeX: 81
+  TechTreeY: 0
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &1693430086790074479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era6_Transistor
+  m_EditorClassIdentifier: 
+  Title: Transistor
+  Description: Replacing bulky and fragile vacuum tubes with compact semiconductor
+    devices, the transistor revolutionized electronics. Smaller, faster, and more
+    reliable than its predecessors, it paved the way for modern computers, advanced
+    guidance systems, and the digital age.
+  Images:
+  - Value:
+      guid:
+        a: 1457893005
+        b: 1145230155
+        c: -1608431183
+        d: -901882676
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 1457893005
+        b: 1145230155
+        c: -1608431183
+        d: -901882676
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 375
+  TechTreeY: 11
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1701598321489015625
 MonoBehaviour:
@@ -5757,7 +6197,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 320
+  TechTreeX: 418
   TechTreeY: 20
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1733926551125360561
@@ -5800,8 +6240,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 86
-  TechTreeY: 6
+  TechTreeX: 84
+  TechTreeY: 11
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1783573221593674608
 MonoBehaviour:
@@ -5841,8 +6281,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 73
-  TechTreeY: 12
+  TechTreeX: 75
+  TechTreeY: 16
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1836356758394974298
 MonoBehaviour:
@@ -5883,8 +6323,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 133
-  TechTreeY: 28
+  TechTreeX: 162
+  TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &1912950379018743241
 MonoBehaviour:
@@ -5924,8 +6364,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 16
-  TechTreeY: 31
+  TechTreeX: 19
+  TechTreeY: 32
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &2184291542320487824
 MonoBehaviour:
@@ -5970,8 +6410,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 184
-  TechTreeY: 29
+  TechTreeX: 228
+  TechTreeY: 28
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &2224276768747665958
 MonoBehaviour:
@@ -6015,7 +6455,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 344
+  TechTreeX: 451
   TechTreeY: 18
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &2400624921276427593
@@ -6056,8 +6496,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 260
-  TechTreeY: 13
+  TechTreeX: 343
+  TechTreeY: 15
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &2435255893262362294
 MonoBehaviour:
@@ -6097,7 +6537,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 296
+  TechTreeX: 416
   TechTreeY: 1
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &2505048204961895074
@@ -6112,7 +6552,7 @@ MonoBehaviour:
   m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: Technology_Era6_ColorTelevision
   m_EditorClassIdentifier: 
-  Title: Color Television
+  Title: Television
   Description: 'Color television is a television transmission technology that includes
     color information for the picture, so the video image can be displayed in color
     on the television set. '
@@ -6140,7 +6580,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 303
+  TechTreeX: 382
   TechTreeY: 27
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &2625507465391191364
@@ -6184,8 +6624,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 179
-  TechTreeY: 14
+  TechTreeX: 223
+  TechTreeY: 15
   OptionalUnlockTechnologyMovie: TechnologyDiscovery_Era5_10.webm
 --- !u!114 &2708679530474617703
 MonoBehaviour:
@@ -6225,8 +6665,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 172
-  TechTreeY: 30
+  TechTreeX: 215
+  TechTreeY: 27
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &2709795947952639963
 MonoBehaviour:
@@ -6266,8 +6706,53 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 163
+  TechTreeX: 202
   TechTreeY: 14
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &2864257126219179292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era5_LightArmoredVehicleDesign
+  m_EditorClassIdentifier: 
+  Title: Light Armored Vehicles
+  Description: The development of compact, lightweight armored vehicles using improved
+    tracked chassis, suspension systems, and automotive components. These innovations
+    enabled the production of inexpensive tankettes designed for reconnaissance,
+    infantry support, and machine-gun deployment, providing a more mobile and economical
+    alternative to heavier tanks.
+  Images:
+  - Value:
+      guid:
+        a: 602571370
+        b: 1161897624
+        c: -1368349803
+        d: 698970466
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 602571370
+        b: 1161897624
+        c: -1368349803
+        d: 698970466
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 296
+  TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &2957332784969793895
 MonoBehaviour:
@@ -6307,7 +6792,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 80
+  TechTreeX: 86
   TechTreeY: 19
   OptionalUnlockTechnologyMovie: TechnologyDiscovery_Era3_05.webm
 --- !u!114 &3080238201476674870
@@ -6348,8 +6833,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 127
-  TechTreeY: 10
+  TechTreeX: 152
+  TechTreeY: 9
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &3196524640478530602
 MonoBehaviour:
@@ -6389,8 +6874,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 192
-  TechTreeY: 19
+  TechTreeX: 222
+  TechTreeY: 24
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &3373410371897188097
 MonoBehaviour:
@@ -6433,8 +6918,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 251
-  TechTreeY: 26
+  TechTreeX: 284
+  TechTreeY: 27
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &3521709886185839981
 MonoBehaviour:
@@ -6476,8 +6961,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 169
-  TechTreeY: 10
+  TechTreeX: 209
+  TechTreeY: 11
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &3538981883482280898
 MonoBehaviour:
@@ -6517,7 +7002,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 380
+  TechTreeX: 487
   TechTreeY: 32
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &3855501377958021493
@@ -6562,8 +7047,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 60
-  TechTreeY: 31
+  TechTreeX: 65
+  TechTreeY: 28
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &3953222257014177355
 MonoBehaviour:
@@ -6603,8 +7088,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 41
-  TechTreeY: 15
+  TechTreeX: 45
+  TechTreeY: 18
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4011824310304917672
 MonoBehaviour:
@@ -6647,7 +7132,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 177
+  TechTreeX: 219
   TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4065181374044385218
@@ -6688,8 +7173,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 160
-  TechTreeY: 30
+  TechTreeX: 198
+  TechTreeY: 25
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4207859589590501671
 MonoBehaviour:
@@ -6732,8 +7217,52 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 336
-  TechTreeY: 32
+  TechTreeX: 419
+  TechTreeY: 29
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &4253280298956912006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era5_RadioTelephony
+  m_EditorClassIdentifier: 
+  Title: Radio Telephony
+  Description: In radio communication systems, information is carried across space
+    using radio waves. At the sending end, the information to be sent is converted
+    by some type of transducer to a time-varying electrical signal called the modulation
+    signal.
+  Images:
+  - Value:
+      guid:
+        a: 1570038854
+        b: 1247857883
+        c: 1854509440
+        d: -986504274
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 1570038854
+        b: 1247857883
+        c: 1854509440
+        d: -986504274
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 300
+  TechTreeY: 16
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4255471006974369116
 MonoBehaviour:
@@ -6773,8 +7302,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 10
-  TechTreeY: 26
+  TechTreeX: 15
+  TechTreeY: 25
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4394295577589134966
 MonoBehaviour:
@@ -6814,8 +7343,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 248
-  TechTreeY: 6
+  TechTreeX: 318
+  TechTreeY: 9
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4431670830769611646
 MonoBehaviour:
@@ -6855,8 +7384,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 176
-  TechTreeY: 7
+  TechTreeX: 219
+  TechTreeY: 8
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4499531676910752227
 MonoBehaviour:
@@ -6871,18 +7400,18 @@ MonoBehaviour:
   m_Name: Technology_Era4_ShipOfTheLine
   m_EditorClassIdentifier: 
   Title: Ship Of The Line
-  Description: 'Ships of the line are the largest and most powerful sailing vessels
-    ever built. Ships of the line were named for the classic formation that these
-    ships fought in. In battle, each side''s ships would approach the enemy in a
-    line, and as the opposing ships passed, each would let off a thundering broadside
-    of cannon fire, doing horrific damage to the vessels and to those aboard her. '
+  Description: Ships of the line were heavily armed sailing warships designed to
+    fight in coordinated battle formations. Equipped with multiple gun decks, these
+    powerful vessels formed the backbone of naval fleets. In battle, opposing fleets
+    maneuvered into lines, allowing each ship to unleash devastating broadsides while
+    minimizing the risk of hitting friendly vessels.
   Images:
   - Value:
       guid:
-        a: 1996517013
-        b: 1248418901
-        c: 1618945720
-        d: -832149125
+        a: 455954695
+        b: 1195790897
+        c: -1093292892
+        d: 2024105250
     serializableKey: TechnologyPopupBackground
   - Value:
       guid:
@@ -6893,15 +7422,15 @@ MonoBehaviour:
     serializableKey: Picto
   - Value:
       guid:
-        a: 1996517013
-        b: 1248418901
-        c: 1618945720
-        d: -832149125
+        a: 455954695
+        b: 1195790897
+        c: -1093292892
+        d: 2024105250
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 140
-  TechTreeY: 8
+  TechTreeX: 170
+  TechTreeY: 9
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4541778066756736280
 MonoBehaviour:
@@ -6943,8 +7472,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 338
-  TechTreeY: 4
+  TechTreeX: 437
+  TechTreeY: 5
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4642420663654194672
 MonoBehaviour:
@@ -6985,8 +7514,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 309
-  TechTreeY: 32
+  TechTreeX: 391
+  TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4647340311233208974
 MonoBehaviour:
@@ -7029,7 +7558,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 124
+  TechTreeX: 149
   TechTreeY: 1
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4787732254577878217
@@ -7074,8 +7603,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 86
-  TechTreeY: 16
+  TechTreeX: 92
+  TechTreeY: 15
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4847461751200918370
 MonoBehaviour:
@@ -7117,8 +7646,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 208
-  TechTreeY: 27
+  TechTreeX: 271
+  TechTreeY: 26
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4992100736166215713
 MonoBehaviour:
@@ -7162,8 +7691,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 326
-  TechTreeY: 28
+  TechTreeX: 427
+  TechTreeY: 26
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &4999196097550839849
 MonoBehaviour:
@@ -7203,8 +7732,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 38
-  TechTreeY: 7
+  TechTreeX: 39
+  TechTreeY: 5
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5045057942423448952
 MonoBehaviour:
@@ -7250,7 +7779,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 149
+  TechTreeX: 188
   TechTreeY: 10
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5251378524688325323
@@ -7292,7 +7821,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 368
+  TechTreeX: 486
   TechTreeY: 11
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5277162746192132492
@@ -7338,8 +7867,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 159
-  TechTreeY: 5
+  TechTreeX: 198
+  TechTreeY: 6
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5395858090803952244
 MonoBehaviour:
@@ -7381,8 +7910,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 208
-  TechTreeY: 14
+  TechTreeX: 284
+  TechTreeY: 19
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5426518896355565635
 MonoBehaviour:
@@ -7422,8 +7951,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 254
-  TechTreeY: 10
+  TechTreeX: 353
+  TechTreeY: 9
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5429602670684011732
 MonoBehaviour:
@@ -7463,7 +7992,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 297
+  TechTreeX: 370
   TechTreeY: 32
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5502275994994956517
@@ -7504,8 +8033,51 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 16
-  TechTreeY: 6
+  TechTreeX: 19
+  TechTreeY: 5
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &5528244927468479729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era5_MarineEngineering
+  m_EditorClassIdentifier: 
+  Title: Marine Engineering
+  Description: Advances in hull design, propulsion, ballast control, and underwater
+    navigation make larger and more capable submarines possible, including steam-powered
+    designs for extended surface operations.
+  Images:
+  - Value:
+      guid:
+        a: -215344926
+        b: 1143449358
+        c: 772485549
+        d: -715307351
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: -215344926
+        b: 1143449358
+        c: 772485549
+        d: -715307351
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 277
+  TechTreeY: 12
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5734144819878006962
 MonoBehaviour:
@@ -7548,8 +8120,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 79
-  TechTreeY: 10
+  TechTreeX: 77
+  TechTreeY: 8
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5793125621476818053
 MonoBehaviour:
@@ -7589,8 +8161,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 65
-  TechTreeY: 6
+  TechTreeX: 69
+  TechTreeY: 5
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5802789617008370765
 MonoBehaviour:
@@ -7630,8 +8202,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 115
-  TechTreeY: 23
+  TechTreeX: 131
+  TechTreeY: 24
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5920447020722211321
 MonoBehaviour:
@@ -7671,7 +8243,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 45
+  TechTreeX: 49
   TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5946364533980247142
@@ -7715,8 +8287,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 80
-  TechTreeY: 2
+  TechTreeX: 88
+  TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5965777479541178073
 MonoBehaviour:
@@ -7756,8 +8328,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 224
-  TechTreeY: 6
+  TechTreeX: 275
+  TechTreeY: 5
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &5980117124522307542
 MonoBehaviour:
@@ -7800,8 +8372,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 195
-  TechTreeY: 0
+  TechTreeX: 262
+  TechTreeY: 10
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &6384221493094705469
 MonoBehaviour:
@@ -7841,8 +8413,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 297
-  TechTreeY: 23
+  TechTreeX: 379
+  TechTreeY: 18
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &6423841547409049846
 MonoBehaviour:
@@ -7882,8 +8454,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 320
-  TechTreeY: 10
+  TechTreeX: 405
+  TechTreeY: 8
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &6536818050633271301
 MonoBehaviour:
@@ -7925,8 +8497,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 242
-  TechTreeY: 17
+  TechTreeX: 315
+  TechTreeY: 22
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &6816010306050283602
 MonoBehaviour:
@@ -7968,8 +8540,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 154
-  TechTreeY: 32
+  TechTreeX: 191
+  TechTreeY: 28
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7133364459574961318
 MonoBehaviour:
@@ -8014,8 +8586,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 272
-  TechTreeY: 9
+  TechTreeX: 358
+  TechTreeY: 17
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7175647487520825860
 MonoBehaviour:
@@ -8055,8 +8627,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 84
-  TechTreeY: 26
+  TechTreeX: 93
+  TechTreeY: 24
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7239364695115602127
 MonoBehaviour:
@@ -8100,8 +8672,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 248
-  TechTreeY: 14
+  TechTreeX: 306
+  TechTreeY: 13
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7309524622228018667
 MonoBehaviour:
@@ -8141,8 +8713,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 92
-  TechTreeY: 21
+  TechTreeX: 99
+  TechTreeY: 23
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7586108755796981473
 MonoBehaviour:
@@ -8184,7 +8756,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 214
+  TechTreeX: 269
   TechTreeY: 10
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7700949562353307347
@@ -8227,8 +8799,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 102
-  TechTreeY: 30
+  TechTreeX: 113
+  TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7788442687130276736
 MonoBehaviour:
@@ -8268,8 +8840,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 374
-  TechTreeY: 20
+  TechTreeX: 492
+  TechTreeY: 15
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7803541113522912204
 MonoBehaviour:
@@ -8309,8 +8881,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 171
-  TechTreeY: 0
+  TechTreeX: 213
+  TechTreeY: 3
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7848036858965645221
 MonoBehaviour:
@@ -8356,8 +8928,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 205
-  TechTreeY: 0
+  TechTreeX: 241
+  TechTreeY: 12
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7901176061699815024
 MonoBehaviour:
@@ -8397,8 +8969,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 166
-  TechTreeY: 30
+  TechTreeX: 205
+  TechTreeY: 31
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &7969196438937641997
 MonoBehaviour:
@@ -8441,8 +9013,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 133
-  TechTreeY: 9
+  TechTreeX: 162
+  TechTreeY: 5
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &8639157573410591345
 MonoBehaviour:
@@ -8487,7 +9059,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 66
+  TechTreeX: 71
   TechTreeY: 26
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &8647294772441935434
@@ -8530,8 +9102,53 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 137
-  TechTreeY: 1
+  TechTreeX: 178
+  TechTreeY: 3
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &8674123516976426077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era4_ManOfWarDesign
+  m_EditorClassIdentifier: 
+  Title: Man-of-War Design
+  Description: Advances in naval architecture, shipbuilding, and fleet logistics
+    enabled the construction of massive, heavily armed warships. Featuring multiple
+    gun decks, reinforced hulls, and powerful broadsides, these vessels became the
+    backbone of major naval powers, dominating fleet engagements and projecting military
+    strength across the world's oceans.
+  Images:
+  - Value:
+      guid:
+        a: 1996517013
+        b: 1248418901
+        c: 1618945720
+        d: -832149125
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 1996517013
+        b: 1248418901
+        c: 1618945720
+        d: -832149125
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 176
+  TechTreeY: 13
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &8726809190397938915
 MonoBehaviour:
@@ -8545,16 +9162,16 @@ MonoBehaviour:
   m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: Technology_Era6_SlopedArmor
   m_EditorClassIdentifier: 
-  Title: Reactive Armor
+  Title: Sloped Armor
   Description: Reactive armour is a type of vehicle armour that reacts in some way
     to the impact of a weapon to reduce the damage done to the vehicle being protected.
   Images:
   - Value:
       guid:
-        a: 1189733079
-        b: 1198273233
-        c: 213605304
-        d: 2041082717
+        a: 788955150
+        b: 1274909445
+        c: -1941166719
+        d: 1829996189
     serializableKey: TechnologyPopupBackground
   - Value:
       guid:
@@ -8565,15 +9182,15 @@ MonoBehaviour:
     serializableKey: Picto
   - Value:
       guid:
-        a: 1189733079
-        b: 1198273233
-        c: 213605304
-        d: 2041082717
+        a: 788955150
+        b: 1274909445
+        c: -1941166719
+        d: 1829996189
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 332
-  TechTreeY: 0
+  TechTreeX: 345
+  TechTreeY: 1
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &8749411523546183780
 MonoBehaviour:
@@ -8617,8 +9234,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 186
-  TechTreeY: 12
+  TechTreeX: 230
+  TechTreeY: 17
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &8785157718705494893
 MonoBehaviour:
@@ -8658,8 +9275,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 260
-  TechTreeY: 4
+  TechTreeX: 325
+  TechTreeY: 7
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &8810150379159540424
 MonoBehaviour:
@@ -8700,7 +9317,7 @@ MonoBehaviour:
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
   TechTreeX: 39
-  TechTreeY: 23
+  TechTreeY: 24
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &8902621007053007645
 MonoBehaviour:
@@ -8740,8 +9357,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 143
-  TechTreeY: 15
+  TechTreeX: 181
+  TechTreeY: 22
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &8979217565746882839
 MonoBehaviour:
@@ -8781,7 +9398,7 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 23
+  TechTreeX: 26
   TechTreeY: 10
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &8994468559314119868
@@ -8822,8 +9439,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 379
-  TechTreeY: 16
+  TechTreeX: 499
+  TechTreeY: 11
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &9027856011879535683
 MonoBehaviour:
@@ -8865,8 +9482,53 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 30
-  TechTreeY: 20
+  TechTreeX: 36
+  TechTreeY: 14
+  OptionalUnlockTechnologyMovie: 
+--- !u!114 &9031104667711712588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 301062344, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: Technology_Era6_MechanizedOperations
+  m_EditorClassIdentifier: 
+  Title: Mechanized Operations
+  Description: 'As the speed of battle has risen, with the advent of armored vehicles,
+    artillery and of course air power, modern infantry too has had to get faster
+    and more maneuverable. Most modern infantry units are now "mechanized," moving
+    about the battlefield on armored personnel carriers. These vehicles are usually
+    equipped with one or more heavy machine guns and grenade launchers. '
+  Images:
+  - Value:
+      guid:
+        a: -1892566827
+        b: 1233408851
+        c: -1039827787
+        d: 495777721
+    serializableKey: TechnologyPopupBackground
+  - Value:
+      guid:
+        a: 209776758
+        b: 1286721164
+        c: -1264855650
+        d: 577032575
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: -1892566827
+        b: 1233408851
+        c: -1039827787
+        d: 495777721
+    serializableKey: TechnologyScreenItemBackground
+  Color: {r: 0, g: 0, b: 0, a: 0}
+  Symbol: 
+  TechTreeX: 370
+  TechTreeY: 0
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &9082234200170564316
 MonoBehaviour:
@@ -8909,8 +9571,8 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 257
-  TechTreeY: 23
+  TechTreeX: 303
+  TechTreeY: 24
   OptionalUnlockTechnologyMovie: 
 --- !u!114 &9106183682646741632
 MonoBehaviour:
@@ -8953,6 +9615,6 @@ MonoBehaviour:
     serializableKey: TechnologyScreenItemBackground
   Color: {r: 0, g: 0, b: 0, a: 0}
   Symbol: 
-  TechTreeX: 280
+  TechTreeX: 371
   TechTreeY: 23
   OptionalUnlockTechnologyMovie: 
