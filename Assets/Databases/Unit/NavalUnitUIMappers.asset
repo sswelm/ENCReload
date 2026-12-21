@@ -1,5 +1,161 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9215545440356868196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -717291864, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: NavalUnit_Era3_Common_Hulk
+  m_EditorClassIdentifier: 
+  Title: Hulk
+  Description: Originally developed as a merchant vessel, the Hulk's broad hull and
+    high sides make it well suited for medieval naval warfare. Equipped with elevated
+    wooden fighting platforms, it provides archers and crossbowmen with advantageous
+    positions while carrying substantial boarding parties. Its sturdy construction
+    and large carrying capacity make it a formidable opponent to smaller warships.
+  Images:
+  - Value:
+      guid:
+        a: -824710551
+        b: 1338005461
+        c: -1009416831
+        d: 1251461539
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: 698927469
+        b: 1181056416
+        c: -335586145
+        d: -1810619877
+    serializableKey: Default_Small
+  - Value:
+      guid:
+        a: 698927469
+        b: 1181056416
+        c: -335586145
+        d: -1810619877
+    serializableKey: Default_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation1_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation1_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation2_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation2_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation3_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation3_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation4_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation4_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation5_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation5_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation6_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation6_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation7_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation7_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation8_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation8_Tooltip
+  Color: {r: 1, g: 1, b: 1, a: 1}
+  Symbol: 
+  SortPriority: 8600
+  ConstructibleTraits: 
 --- !u!114 &-9002829806924994590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -778,11 +934,13 @@ MonoBehaviour:
   m_Script: {fileID: -717291864, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: NavalUnit_Era4_Common_CarracksHeavy
   m_EditorClassIdentifier: 
-  Title: Gun Carrack
-  Description: Armed with early naval artillery, Gun Carracks mark the transition
-    from boarding-focused warfare to ship-mounted firepower. Though still capable
-    transports and explorers, their cannon batteries allow them to engage enemy vessels
-    and coastal defenses from a distance, heralding a new era of naval combat.
+  Title: War Carrack
+  Description: Large, heavily built sailing vessels with towering forecastles and
+    sterncastles, War Carracks serve as formidable platforms for boarding warfare.
+    Their high sides protect against enemy boarding parties, while elevated fighting
+    positions allow archers and crossbowmen to dominate opposing decks. Their sturdy
+    construction and substantial troop capacity make them powerful warships of the
+    pre-artillery age.
   Images:
   - Value:
       guid:
@@ -1228,6 +1386,176 @@ MonoBehaviour:
   Symbol: 
   SortPriority: 8600
   ConstructibleTraits: 
+--- !u!114 &-6395694544181532931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -717291864, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: NavalUnit_Era3_Common_CogHeavy
+  m_EditorClassIdentifier: 
+  Title: War Cog
+  Description: A large, heavily fortified medieval sailing vessel equipped with substantial
+    fighting castles at the bow and stern. Its elevated defensive platforms accommodate
+    numerous archers and crossbowmen, allowing its crew to dominate smaller vessels
+    during ranged engagements and boarding actions. Its sturdy construction and substantial
+    troop capacity make the War Cog a formidable warship in medieval naval warfare.
+  Images:
+  - Value:
+      guid:
+        a: -824710551
+        b: 1338005461
+        c: -1009416831
+        d: 1251461539
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: -914908301
+        b: 1215645775
+        c: -549944172
+        d: -967057437
+    serializableKey: Default_Small
+  - Value:
+      guid:
+        a: -914908301
+        b: 1215645775
+        c: -549944172
+        d: -967057437
+    serializableKey: Default_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation1_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation1_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation2_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation2_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation3_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation3_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation4_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation4_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation5_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation5_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation6_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation6_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation7_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation7_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation8_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation8_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation9_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation9_Tooltip
+  Color: {r: 1, g: 1, b: 1, a: 1}
+  Symbol: 
+  SortPriority: 8700
+  ConstructibleTraits: 
 --- !u!114 &-6276013928899273634
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1537,6 +1865,176 @@ MonoBehaviour:
   Color: {r: 1, g: 1, b: 1, a: 1}
   Symbol: 
   SortPriority: 8500
+  ConstructibleTraits: 
+--- !u!114 &-5360807308988699573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -717291864, guid: b310e23bee821cb478da05296ba685d0, type: 3}
+  m_Name: NavalUnit_Era3_Common_Cog
+  m_EditorClassIdentifier: 
+  Title: Armed Cog
+  Description: A medieval merchant vessel adapted for naval combat through the addition
+    of wooden fighting platforms and armed crew. Its broad hull and high sides provide
+    a stable platform for archers, crossbowmen and boarding parties. Relatively inexpensive
+    and versatile, the Armed Cog is well suited for coastal patrols, merchant escorts
+    and light naval engagements.
+  Images:
+  - Value:
+      guid:
+        a: -824710551
+        b: 1338005461
+        c: -1009416831
+        d: 1251461539
+    serializableKey: Picto
+  - Value:
+      guid:
+        a: -914908301
+        b: 1215645775
+        c: -549944172
+        d: -967057437
+    serializableKey: Default_Small
+  - Value:
+      guid:
+        a: -914908301
+        b: 1215645775
+        c: -549944172
+        d: -967057437
+    serializableKey: Default_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation1_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation1_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation2_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation2_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation3_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation3_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation4_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation4_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation5_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation5_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation6_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation6_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation7_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation7_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation8_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation8_Tooltip
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation9_Small
+  - Value:
+      guid:
+        a: 0
+        b: 0
+        c: 0
+        d: 0
+    serializableKey: Variation9_Tooltip
+  Color: {r: 1, g: 1, b: 1, a: 1}
+  Symbol: 
+  SortPriority: 8700
   ConstructibleTraits: 
 --- !u!114 &-5271797751158552807
 MonoBehaviour:
@@ -3593,161 +4091,6 @@ MonoBehaviour:
   Color: {r: 1, g: 1, b: 1, a: 1}
   Symbol: 
   SortPriority: 8450
-  ConstructibleTraits: 
---- !u!114 &-1743767188266083910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -717291864, guid: b310e23bee821cb478da05296ba685d0, type: 3}
-  m_Name: NavalUnit_Era4_Common_Galeoncete
-  m_EditorClassIdentifier: 
-  Title: Galeoncete
-  Description: A smaller and more maneuverable variant of the galleon, combining
-    ocean-going capabilities with moderate broadside firepower. Galeoncetes were
-    well suited for escort duties, patrols, and naval engagements where mobility
-    was more valuable than overwhelming firepower.
-  Images:
-  - Value:
-      guid:
-        a: -5622813
-        b: 1249176334
-        c: -1333746273
-        d: 1903272453
-    serializableKey: Picto
-  - Value:
-      guid:
-        a: -1386808100
-        b: 1321650977
-        c: 1364255166
-        d: 416393367
-    serializableKey: Default_Small
-  - Value:
-      guid:
-        a: 376456756
-        b: 1089629669
-        c: -106341499
-        d: -331232330
-    serializableKey: Default_Tooltip
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation1_Small
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation1_Tooltip
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation2_Small
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation2_Tooltip
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation3_Small
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation3_Tooltip
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation4_Small
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation4_Tooltip
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation5_Small
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation5_Tooltip
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation6_Small
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation6_Tooltip
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation7_Small
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation7_Tooltip
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation8_Small
-  - Value:
-      guid:
-        a: 0
-        b: 0
-        c: 0
-        d: 0
-    serializableKey: Variation8_Tooltip
-  Color: {r: 1, g: 1, b: 1, a: 1}
-  Symbol: 
-  SortPriority: 8550
   ConstructibleTraits: 
 --- !u!114 &-1592010856008385903
 MonoBehaviour:
@@ -9895,11 +10238,11 @@ MonoBehaviour:
   m_Script: {fileID: -717291864, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: NavalUnit_Era4_Common_CarracksCannon
   m_EditorClassIdentifier: 
-  Title: Gun Carrack
-  Description: Armed with early naval artillery, Gun Carracks mark the transition
-    from boarding-focused warfare to ship-mounted firepower. Though still capable
-    transports and explorers, their cannon batteries allow them to engage enemy vessels
-    and coastal defenses from a distance, heralding a new era of naval combat.
+  Title: Galeoncete
+  Description: A smaller and more maneuverable variant of the galleon, combining
+    ocean-going capabilities with moderate broadside firepower. Galeoncetes were
+    well suited for escort duties, patrols, and naval engagements where mobility
+    was more valuable than overwhelming firepower.
   Images:
   - Value:
       guid:
@@ -9910,17 +10253,17 @@ MonoBehaviour:
     serializableKey: Picto
   - Value:
       guid:
-        a: -1870140293
-        b: 1099098355
-        c: -276094539
-        d: 171956795
+        a: 2012373280
+        b: 1261080927
+        c: -2142516033
+        d: -388222956
     serializableKey: Default_Small
   - Value:
       guid:
-        a: -1870140293
-        b: 1099098355
-        c: -276094539
-        d: 171956795
+        a: 2012373280
+        b: 1261080927
+        c: -2142516033
+        d: -388222956
     serializableKey: Default_Tooltip
   - Value:
       guid:

@@ -15,6 +15,7 @@ home; this page is the map of the docs themselves.
 | [Unit production cost](Unit-Cost-Formula.md) | The dynamic unit cost: military burden against civilian support and strategic resource access, with worked examples. |
 | [Era6-Armor-Tree-Redesign](Era6-Armor-Tree-Redesign.md) | The Era 6 armour progression and how it was rebalanced. |
 | [GLTF-Import-Pitfalls](GLTF-Import-Pitfalls.md) | Traps when bringing a downloaded model into the pipeline. |
+| [Hanseatic League culture design](Hanseatic-League-Culture-Design.md) | A proposed Medieval Merchant culture: the Hanseatics, with their legacy trait, emblematic Kontor quarter and Hulk unit. *Concept — balancing and implementation pending.* |
 
 ## Related
 
