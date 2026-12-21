@@ -927,11 +927,12 @@ MonoBehaviour:
   m_Script: {fileID: -717291864, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: NavalTransport_Era3_Common_KnarrLongships
   m_EditorClassIdentifier: 
-  Title: Knarr
-  Description: Knarrs are Study by design and they depended mostly on sail-power,
-    only putting oars to use as auxiliaries if there was no wind on the open water.
-    Because of this, the knarr could be used for long voyages, ocean going transports
-    and hazardous trips.
+  Title: Cog Transport
+  Description: A sturdy medieval merchant vessel featuring a broad clinker-built
+    hull, high sides and a single square-rigged mast. Its spacious cargo hold allows
+    the efficient transportation of troops, supplies and equipment across coastal
+    waters and regional seas, while its elevated deck provides limited protection
+    against enemy boarding parties.
   Images:
   - Value:
       guid:
@@ -942,17 +943,17 @@ MonoBehaviour:
     serializableKey: Picto
   - Value:
       guid:
-        a: -1915341110
-        b: 1252724140
-        c: -1402600817
-        d: -994540385
+        a: 1635296063
+        b: 1167647142
+        c: -567317318
+        d: -247561061
     serializableKey: Default_Small
   - Value:
       guid:
-        a: -1915341110
-        b: 1252724140
-        c: -1402600817
-        d: -994540385
+        a: 1635296063
+        b: 1167647142
+        c: -567317318
+        d: -247561061
     serializableKey: Default_Tooltip
   - Value:
       guid:
@@ -1398,8 +1399,12 @@ MonoBehaviour:
   m_Script: {fileID: -717291864, guid: b310e23bee821cb478da05296ba685d0, type: 3}
   m_Name: NavalTransport_Era3_Common_CogTransport
   m_EditorClassIdentifier: 
-  Title: Cog Transport
-  Description: '%NavalUnit_Era3_Common_CogDescription'
+  Title: Great Cog Transport
+  Description: An advanced development of the medieval Cog, featuring a larger hull
+    and two masts to improve sailing performance and maneuverability. Its increased
+    carrying capacity and seaworthiness support larger overseas expeditions, while
+    elevated fighting platforms and improved defensive structures provide greater
+    protection against hostile vessels and boarding attacks.
   Images:
   - Value:
       guid:

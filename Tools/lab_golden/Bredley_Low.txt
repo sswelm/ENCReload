@@ -1,0 +1,30 @@
+# golden captured=2026-12-21T04:00 editor=6fd09dd in.recipe=9c237f1d0bd60d10 in.source=84566e35ad161f20 sum=412a11dd5c3e77a2
+VEHICLE ignored: 8 part(s) deleted from the output
+VEHICLE tread 'Bredley_CaterpillarAnimL' link pitch: 0.182, physical link 0.186 (from 314 bottom-run verts)
+VEHICLE tread 'Bredley_CaterpillarAnimL' subdivided: 1320 -> 7146 verts (edge target 0.089)
+VEHICLE tread 'Bredley_CaterpillarAnimL' wrap bands: sprocket 0.48/0.64 (r=0.39), idler 0.44/0.54 (r=0.25), roadF 0.46/0.68 (r=0.32), roadR 0.44/0.67 (r=0.32)
+VEHICLE *** WARNING: tread 'Bredley_CaterpillarAnimL' has 65 links, the bone wall leaves 54 per track - links are merged (54 bones), the molded pattern will not repeat exactly
+VEHICLE tread 'Bredley_CaterpillarAnimL' rigid template cell 35: 30 face(s) cut from the band at the cell's ends (12 edge(s) cut), slope -0.0269 levelled
+VEHICLE tread 'Bredley_CaterpillarAnimL' RIGID LINKS instanced: 54 link(s) x 1 cell(s), each a copy of link 35; the band as modelled 1320 -> 2484 verts, 924 -> 1620 faces
+VEHICLE tread 'Bredley_CaterpillarAnimL' RIGID LINKS: 54 link bones, one per link, no shuttles (link 0.225, loop 12.16, cut phase 0.056)
+VEHICLE tread 'Bredley_CaterpillarAnimL' RIGID LINKS pace: the wheels' (drive d=0.79 at 360.0 deg: 2.473 per spin cycle)
+VEHICLE tread 'Cube.004' link pitch: 0.182, physical link 0.186 (from 314 bottom-run verts)
+VEHICLE tread 'Cube.004' subdivided: 1320 -> 7146 verts (edge target 0.089)
+VEHICLE tread 'Cube.004' wrap bands: sprocket 0.48/0.64 (r=0.39), idler 0.44/0.54 (r=0.25), roadF 0.46/0.68 (r=0.32), roadR 0.44/0.67 (r=0.32)
+VEHICLE *** WARNING: tread 'Cube.004' has 65 links, the bone wall leaves 54 per track - links are merged (54 bones), the molded pattern will not repeat exactly
+VEHICLE tread 'Cube.004' rigid template cell 48: 31 face(s) cut from the band at the cell's ends (12 edge(s) cut), slope -0.0001 levelled
+VEHICLE tread 'Cube.004' RIGID LINKS instanced: 54 link(s) x 1 cell(s), each a copy of link 48; the band as modelled 1320 -> 2592 verts, 924 -> 1674 faces
+VEHICLE tread 'Cube.004' RIGID LINKS: 54 link bones, one per link, no shuttles (link 0.225, loop 12.16, cut phase 0.047)
+VEHICLE tread 'Cube.004' RIGID LINKS pace: the wheels' (drive d=0.79 at 360.0 deg: 2.473 per spin cycle)
+VEHICLE armature: 126 bones total (budget 126: bone indices break past 127)
+VEHICLE hybrid bones: Track_00_L_ links x54 + shuttles x0, Track_01_R_ links x54 + shuttles x0
+VEHICLE join: 20 mesh(es), one per bone
+VEHICLE idler Wheel_14: symmetry 16-fold (22.5 deg steps), auto pop-free 360.0 deg (target 360.0)
+VEHICLE idler Wheel_15: symmetry 16-fold (22.5 deg steps), auto pop-free 360.0 deg (target 360.0)
+VEHICLE rolling-contact speeds (largest wheel keeps 360 deg): Wheel_02=427.5, Wheel_03=427.5, Wheel_04=427.5, Wheel_05=427.5, Wheel_06=427.5, Wheel_07=427.5, Wheel_08=427.5, Wheel_09=427.5, Wheel_10=427.5, Wheel_11=427.5, Wheel_12=427.5, Wheel_13=427.5
+VEHICLE tread 'Bredley_CaterpillarAnimL' RIGID LINKS circuit: 54 link bones, the whole loop 12.16 in 120 frames (2.432 per spin cycle)
+VEHICLE tread 'Cube.004' RIGID LINKS circuit: 54 link bones, the whole loop 12.16 in 120 frames (2.433 per spin cycle)
+VEHICLE tread conveyor v5: 2 tread(s), tread quantum 120.0 deg (wheels 360.0), advance 0.824/loop (drive d=0.79): wraps ride DEDICATED wrap bones, ramps slide their slope, straights shuttle
+VEHICLE export totals: 11545 verts, 18215 tris across 20 mesh(es)
+VEHICLE RIG DONE: 16 wheel part(s) clustered into 16 wheel(s) {'Wheel_00': (0.0, 1.0, 0.0), 'Wheel_01': (0.0, 1.0, 0.0), 'Wheel_02': (0.0, 1.0, 0.0), 'Wheel_03': (0.0, 1.0, 0.0), 'Wheel_04': (0.0, 1.0, 0.0), 'Wheel_05': (0.0, 1.0, 0.0), 'Wheel_06': (0.0, 1.0, 0.0), 'Wheel_07': (0.0, 1.0, 0.0), 'Wheel_08': (0.0, 1.0, 0.0), 'Wheel_09': (0.0, 1.0, 0.0), 'Wheel_10': (0.0, 1.0, 0.0), 'Wheel_11': (0.0, 1.0, 0.0), 'Wheel_12': (0.0, 1.0, 0.0), 'Wheel_13': (0.0, 1.0, 0.0), 'Wheel_14': (0.0, 1.0, 0.0), 'Wheel_15': (0.0, 1.0, 0.0)}, 4 turret part(s) on one Turret bone, 0 gun part(s) on one Gun bone, 2 track loop(s) on own static bones, Spin 0..120 360 deg, exported 11545 verts / 18215 tris
+GLB skins=1 joints=126 meshes=20 meshNodes=20 rigged=20

@@ -1,0 +1,36 @@
+# golden captured=2026-12-21T04:01 editor=6fd09dd in.recipe=aeb8450597a5349e in.source=bcddd1f3d74dbd90 sum=dd5b3f4c491adf93
+VEHICLE flatten: 267 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE ignored: 1 part(s) deleted from the output
+VEHICLE DEFAULT 'Fused_B_Object_26': 84246 -> 25799 verts (welded from 87498 raw; dial 70% = target 25273)
+VEHICLE DEFAULT 'Fused_K_Object_77_Part_001': 16392 -> 4922 verts (welded from 16416 raw; dial 70% = target 4917)
+VEHICLE DEFAULT 'Fused_M_Object_29': 6152 -> 1850 verts (welded from 7004 raw; dial 70% = target 1845)
+VEHICLE DEFAULT 'Fused_N_Object_76': 6152 -> 1850 verts (welded from 6976 raw; dial 70% = target 1845)
+VEHICLE DEFAULT 'Fused_O_Object_25': 6600 -> 1980 verts (welded from 6600 raw; dial 70% = target 1980)
+VEHICLE DEFAULT 'Fused_P_Object_65': 18883 -> 5745 verts (welded from 27148 raw; dial 70% = target 5664)
+VEHICLE DEFAULT 'Fused_Q_Object_79': 432 -> 140 verts (welded from 848 raw; dial 70% = target 129)
+VEHICLE DEFAULT 'Fused_V_Object_24': 817 -> 277 verts (welded from 817 raw; dial 70% = target 245)
+VEHICLE DEFAULT: 8 part(s) reduced, 139674 -> 42563 verts total (70% cut)
+VEHICLE RAILING 'Fused_R_Object_31': 260078 -> 57133 verts (dissolve pass: 78709; dial 80% = target 52015)
+VEHICLE RAILING: 1 part(s) reduced, 260078 -> 57133 verts total (78% cut)
+VEHICLE STRUCTURE 'Fused_I_Object_15': 108 -> 56 verts (welded from 212 raw; dial 50% = target 54)
+VEHICLE STRUCTURE: 1 part(s) reduced, 108 -> 56 verts total (48% cut)
+VEHICLE SAIL 'Fused_S_Object_14': 625 -> 209 verts (welded from 625 raw; dial 70% = target 187)
+VEHICLE SAIL: 1 part(s) reduced, 625 -> 209 verts total (67% cut)
+VEHICLE RUDDER 'Fused_Z_Object_67_CutB_Part_001': 68 -> 22 verts (welded from 68 raw; dial 70% = target 20)
+VEHICLE RUDDER: 1 part(s) reduced, 68 -> 22 verts total (68% cut)
+VEHICLE DETAIL 'Fused_A_Object_23': 2384 -> 1200 verts (welded from 5178 raw; dial 50% = target 1192)
+VEHICLE DETAIL 'Fused_D_Object_2': 4293 -> 2381 verts (welded from 7021 raw; dial 50% = target 2146)
+VEHICLE DETAIL 'Fused_L_Object_73': 9549 -> 4912 verts (welded from 16693 raw; dial 50% = target 4774)
+VEHICLE DETAIL: 3 part(s) reduced, 16226 -> 8493 verts total (48% cut)
+VEHICLE SAIL: 1 part(s) on one Sail bone (double-sided at export; struck/raised by the 'Furl' clip)
+VEHICLE RUDDER: 1 part(s) — double-sided at export, always visible, authored winding kept
+VEHICLE FLIP: 1 part(s) — winding reversed once at export (XOR with the inside-out fix)
+VEHICLE join: 4 mesh(es), one per bone
+VEHICLE 'Furl' stance: sails FLIPPED below the keel — Idle/reference Furl[0..0] (deployed), Idle stance (override) Furl[1..1] (furled at anchor), Movement Spin, After-move/Pre-move EMPTY, Keep bone translations OFF
+VEHICLE FLIP applied: 1 part(s) winding reversed once
+VEHICLE double-sided 'Mesh_Sail': 209 -> 418 verts (back shell inset 0.0204 local)
+VEHICLE double-sided 'Mesh___rud__Fused_Z_Object_67_CutB_Part_001': 22 -> 44 verts (back shell inset 0.0204 local)
+VEHICLE double-sided: 2 mesh(es) made two-sided at the source (whole-model inset 0.0204 world)
+VEHICLE export totals: 109311 verts, 173535 tris across 4 mesh(es)
+VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 0 turret part(s) on one Turret bone, 0 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 109311 verts / 173535 tris
+GLB skins=1 joints=2 meshes=4 meshNodes=4 rigged=4

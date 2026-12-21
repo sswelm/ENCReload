@@ -1,0 +1,14 @@
+# golden captured=2026-12-21T04:03 editor=6fd09dd in.recipe=c394d8cfb9794ac4 in.source=70edca7686f6c67c sum=76684e40a77203b6
+VEHICLE flatten: 998 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE SAIL: 1 part(s) on one Sail bone (double-sided at export; struck/raised by the 'Furl' clip)
+VEHICLE PRESERVE: 1 part(s) — no winding fix, no doubling; shipped byte-identical (reduce dial 0)
+VEHICLE FLAG: 2 part(s) on one Flag bone — flies at anchor, struck below the keel through Spin (the opposite of sails); double-sided at export
+VEHICLE join: 4 mesh(es), one per bone
+VEHICLE 'Furl' stance: sails FLIPPED below the keel, flags keyed flying — Idle/reference Furl[0..0] (deployed), Idle stance (override) Furl[1..1] (furled at anchor), Movement Spin, After-move/Pre-move EMPTY, Keep bone translations OFF
+VEHICLE FLAG clip: banners held below the keel through Spin 0..15 — visible/deployed at idle only
+VEHICLE double-sided 'Mesh_Flag': 2519 -> 5038 verts (back shell inset 0.3346 local)
+VEHICLE double-sided 'Mesh_Sail': 3704 -> 7408 verts (back shell inset 0.3346 local)
+VEHICLE double-sided: 2 mesh(es) made two-sided at the source (whole-model inset 0.3346 world)
+VEHICLE export totals: 183875 verts, 140528 tris across 4 mesh(es)
+VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 0 turret part(s) on one Turret bone, 0 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 183875 verts / 140528 tris
+GLB skins=1 joints=3 meshes=4 meshNodes=4 rigged=4
