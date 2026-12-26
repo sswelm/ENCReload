@@ -1,7 +1,6 @@
-# golden captured=2026-12-21T04:10 editor=6fd09dd in.recipe=eeff5c6bb5060c95 in.source=33ac5a2bd59003c0 sum=a963e16d32a6e4d9
+# golden captured=2026-12-26T07:07 editor=6800b69 in.recipe=a83faec0ffaff268 in.source=33ac5a2bd59003c0 sum=059187495f67a6f3
 VEHICLE flatten: 5878 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
 VEHICLE DEFAULT 'Fused_A_Material2_2507': 687 -> 195 verts (welded from 2030 raw; dial 70% = target 206)
-VEHICLE DEFAULT 'Fused_B_Material2_2740': 13502 -> 4539 verts (welded from 22711 raw; dial 70% = target 4050)
 VEHICLE DEFAULT 'Fused_D_Material2_3350': 4976 -> 1011 verts (welded from 8388 raw; dial 70% = target 1492)
 VEHICLE DEFAULT 'Fused_G_Material2_567': 35252 -> 10194 verts (welded from 44204 raw; dial 70% = target 10575)
 VEHICLE DEFAULT 'Fused_J_Material2_4534': 2082 -> 517 verts (welded from 4443 raw; dial 70% = target 624)
@@ -11,13 +10,14 @@ VEHICLE DEFAULT 'Fused_P_Material2_608': 1916 -> 652 verts (welded from 5265 raw
 VEHICLE DEFAULT 'Fused_U_Material2_3045': 47537 -> 13551 verts (welded from 93079 raw; dial 70% = target 14261)
 VEHICLE DEFAULT 'Fused_V_Material2_4017': 7274 -> 2388 verts (welded from 20516 raw; dial 70% = target 2182)
 VEHICLE DEFAULT 'Fused_X_Material2_2098': 1936 -> 551 verts (welded from 5456 raw; dial 70% = target 580)
-VEHICLE DEFAULT: 11 part(s) reduced, 128377 -> 37844 verts total (71% cut)
+VEHICLE DEFAULT: 10 part(s) reduced, 114875 -> 33305 verts total (71% cut)
 VEHICLE SHROUD 'Fused_Y_Material2_51': 132706 -> 20392 verts (dissolve pass: 119280; dial 90% = target 13270)
 VEHICLE SHROUD: 1 part(s) reduced, 132706 -> 20392 verts total (85% cut)
-VEHICLE CHAIN 'Fused_C_Material2_2130': 91251 -> 31503 verts (dissolve pass: 84654; dial 70% = target 27375)
-VEHICLE CHAIN: 1 part(s) reduced, 91251 -> 31503 verts total (65% cut)
+VEHICLE CHAIN 'Fused_C_Material2_2130': 91251 -> 23470 verts (dissolve pass: 84654; dial 80% = target 18250)
+VEHICLE CHAIN: 1 part(s) reduced, 91251 -> 23470 verts total (74% cut)
+VEHICLE STRUCTURE 'Fused_B_Material2_2740': 13502 -> 3189 verts (welded from 22711 raw; dial 80% = target 2700)
 VEHICLE STRUCTURE 'Fused_R_Material2_53': 47422 -> 8521 verts (welded from 59195 raw; dial 80% = target 9484)
-VEHICLE STRUCTURE: 1 part(s) reduced, 47422 -> 8521 verts total (82% cut)
+VEHICLE STRUCTURE: 2 part(s) reduced, 60924 -> 11710 verts total (81% cut)
 VEHICLE BODY 'Fused_F_Material2_2760': 6939 -> 3127 verts (welded from 9200 raw; dial 50% = target 3469)
 VEHICLE BODY 'Fused_H_Material2_601': 20937 -> 10716 verts (welded from 31460 raw; dial 50% = target 10468)
 VEHICLE BODY 'Fused_O_Material2_2849': 776 -> 395 verts (welded from 1584 raw; dial 50% = target 388)
@@ -35,9 +35,9 @@ VEHICLE GUNSPAN bone=Gun breech=-1393.651978,23.568359,-0.407578 muzzle=1393.651
 VEHICLE RUDDER: 1 part(s) — double-sided at export, always visible, authored winding kept
 VEHICLE PRESERVE: 3 part(s) — no winding fix, no doubling; shipped byte-identical (reduce dial 0)
 VEHICLE join: 7 mesh(es), one per bone
-VEHICLE inside-out fix: 1639 island(s) reversed (interior-facing), 7591 kept as authored; Sail/Oar meshes untouched
+VEHICLE inside-out fix: 1539 island(s) reversed (interior-facing), 6833 kept as authored; Sail/Oar meshes untouched
 VEHICLE double-sided 'Mesh___rud__Fused_E_Material2_4884': 139 -> 274 verts (back shell inset 8.3632 local)
 VEHICLE double-sided: 1 mesh(es) made two-sided at the source (whole-model inset 8.3632 world)
-VEHICLE export totals: 157943 verts, 198591 tris across 7 mesh(es)
-VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 1 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone (child of Turret), 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 157943 verts / 198591 tris
+VEHICLE export totals: 148560 verts, 187739 tris across 7 mesh(es)
+VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 1 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone (child of Turret), 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 148560 verts / 187739 tris
 GLB skins=1 joints=3 meshes=7 meshNodes=7 rigged=7

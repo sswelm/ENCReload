@@ -1,16 +1,32 @@
-# golden captured=2026-12-21T04:06 editor=6fd09dd in.recipe=536398f6cabf9005 in.source=fd493887f2aa7951 sum=a310c5e251b34bb2
+# golden captured=2026-12-26T07:03 editor=6800b69 in.recipe=1a15ed7ad65fadde in.source=fd493887f2aa7951 sum=d2a22651b3ab8942
 VEHICLE flatten: 145 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
 VEHICLE ignored: 1 part(s) deleted from the output
+VEHICLE DEFAULT 'Fused_A_Object_29': 8538 -> 3453 verts (welded from 11022 raw; dial 60% = target 3415)
+VEHICLE DEFAULT 'Fused_H_Object_3': 13234 -> 5862 verts (welded from 25642 raw; dial 60% = target 5293)
+VEHICLE DEFAULT 'Fused_I_Object_13_Part_013': 9774 -> 3941 verts (welded from 27253 raw; dial 60% = target 3909)
+VEHICLE DEFAULT 'Fused_K_Object_21': 2470 -> 1087 verts (welded from 5306 raw; dial 60% = target 988)
+VEHICLE DEFAULT 'Fused_M_Object_5': 3260 -> 1359 verts (welded from 5313 raw; dial 60% = target 1304)
+VEHICLE DEFAULT 'Fused_O_Object_12': 150 -> 63 verts (welded from 300 raw; dial 60% = target 60)
+VEHICLE DEFAULT 'Fused_T_Object_17': 15338 -> 6268 verts (welded from 20380 raw; dial 60% = target 6135)
+VEHICLE DEFAULT 'Fused_W_Object_2': 3816 -> 1707 verts (welded from 8542 raw; dial 60% = target 1526)
+VEHICLE DEFAULT: 8 part(s) reduced, 56580 -> 23740 verts total (58% cut)
+VEHICLE RAILING 'Fused_L_Object_6': 63355 -> 29582 verts (dissolve pass: 40207; dial 60% = target 25342)
+VEHICLE RAILING: 1 part(s) reduced, 63355 -> 29582 verts total (53% cut)
+VEHICLE BODY 'Fused_B_Object_22': 1690 -> 861 verts (welded from 2350 raw; dial 50% = target 845)
+VEHICLE BODY: 1 part(s) reduced, 1690 -> 861 verts total (49% cut)
+VEHICLE SAIL 'Fused_S_Object_16': 7623 -> 3922 verts (welded from 7623 raw; dial 50% = target 3811)
+VEHICLE SAIL: 1 part(s) reduced, 7623 -> 3922 verts total (49% cut)
 VEHICLE SAIL: 1 part(s) on one Sail bone (double-sided at export; struck/raised by the 'Furl' clip)
-VEHICLE TWO-SIDED: 1 part(s) — a face whose back shows is doubled at export, every other face left
+VEHICLE TWO-SIDED: 2 part(s) — a face whose back shows is doubled at export, every other face left
 VEHICLE FLAG: 1 part(s) on one Flag bone — flies at anchor, struck below the keel through Spin (the opposite of sails); double-sided at export
-VEHICLE join: 4 mesh(es), one per bone
+VEHICLE join: 5 mesh(es), one per bone
 VEHICLE 'Furl' stance: sails FLIPPED below the keel, flags keyed flying — Idle/reference Furl[0..0] (deployed), Idle stance (override) Furl[1..1] (furled at anchor), Movement Spin, After-move/Pre-move EMPTY, Keep bone translations OFF
 VEHICLE FLAG clip: banners held below the keel through Spin 0..15 — visible/deployed at idle only
-VEHICLE two-sided 'Mesh___two__Fused_B_Object_22': 641 face(s) doubled (the back shows), 1989 left; 0 authored twin(s) kept; 2350 -> 3050 verts
-VEHICLE double-sided 'Mesh_Sail': 7623 -> 15246 verts (back shell inset 0.0182 local)
+VEHICLE two-sided 'Mesh___two__Fused_B_Object_22': 402 face(s) doubled (the back shows), 870 left; 0 authored twin(s) kept; 861 -> 1257 verts
+VEHICLE two-sided 'Mesh___two__Fused_L_Object_6': 916 face(s) doubled (the back shows), 33439 left; 138 authored twin(s) kept; 29582 -> 30883 verts
+VEHICLE double-sided 'Mesh_Sail': 3922 -> 7844 verts (back shell inset 0.0182 local)
 VEHICLE double-sided 'Mesh_Flag': 796 -> 1592 verts (back shell inset 0.0182 local)
 VEHICLE double-sided: 2 mesh(es) made two-sided at the source (whole-model inset 0.0182 world)
-VEHICLE export totals: 187001 verts, 239483 tris across 4 mesh(es)
-VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 0 turret part(s) on one Turret bone, 0 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 187001 verts / 239483 tris
-GLB skins=1 joints=3 meshes=4 meshNodes=4 rigged=4
+VEHICLE export totals: 65316 verts, 97150 tris across 5 mesh(es)
+VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 0 turret part(s) on one Turret bone, 0 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 65316 verts / 97150 tris
+GLB skins=1 joints=3 meshes=5 meshNodes=5 rigged=5

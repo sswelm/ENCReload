@@ -1,0 +1,36 @@
+# golden captured=2026-12-26T07:11 editor=6800b69 in.recipe=a2cb7448a206fd8a in.source=1e45e273c669c76e sum=031db4ec675ee648
+VEHICLE flatten: 1319 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE DEFAULT 'Fused_H_Object_10': 54196 -> 32150 verts (welded from 113049 raw; dial 50% = target 27098)
+VEHICLE DEFAULT 'Fused_I_Object_28': 13392 -> 8201 verts (welded from 32725 raw; dial 50% = target 6696)
+VEHICLE DEFAULT 'Fused_K_Object_230': 2135 -> 1265 verts (welded from 5244 raw; dial 50% = target 1067)
+VEHICLE DEFAULT 'Fused_M_Object_158': 1821 -> 1081 verts (welded from 4159 raw; dial 50% = target 910)
+VEHICLE DEFAULT 'Fused_V_Object_94': 1680 -> 937 verts (welded from 3432 raw; dial 50% = target 840)
+VEHICLE DEFAULT: 5 part(s) reduced, 73224 -> 43634 verts total (40% cut)
+VEHICLE RAILING 'Fused_L_Object_26': 63939 -> 53441 verts (dissolve pass: 63857; dial 30% = target 44757)
+VEHICLE RAILING: 1 part(s) reduced, 63939 -> 53441 verts total (16% cut)
+VEHICLE STRUCTURE 'Fused_D_Object_44': 23362 -> 11338 verts (welded from 52387 raw; dial 60% = target 9344)
+VEHICLE STRUCTURE: 1 part(s) reduced, 23362 -> 11338 verts total (51% cut)
+VEHICLE BODY 'Fused_B_Object_6': 25001 -> 15853 verts (welded from 41352 raw; dial 50% = target 12500)
+VEHICLE BODY: 1 part(s) reduced, 25001 -> 15853 verts total (37% cut)
+VEHICLE WHEEL 'Fused_P_Object_46_Part_001': 121 -> 67 verts (welded from 209 raw; dial 50% = target 60)
+VEHICLE WHEEL 'Fused_Q_Object_46_Part_006': 152 -> 84 verts (welded from 256 raw; dial 50% = target 76)
+VEHICLE WHEEL 'Fused_U_Object_46_Part_012': 152 -> 84 verts (welded from 256 raw; dial 50% = target 76)
+VEHICLE WHEEL 'Fused_Y_Object_46_Part_018': 121 -> 67 verts (welded from 208 raw; dial 50% = target 60)
+VEHICLE WHEEL: 4 part(s) reduced, 546 -> 302 verts total (45% cut)
+VEHICLE GUN 'Fused_G_Object_88': 106241 -> 62760 verts (welded from 259010 raw; dial 50% = target 53120)
+VEHICLE GUN: 1 part(s) reduced, 106241 -> 62760 verts total (41% cut)
+VEHICLE DETAIL 'Fused_R_Object_8': 8180 -> 6127 verts (welded from 18075 raw; dial 30% = target 5726)
+VEHICLE DETAIL: 1 part(s) reduced, 8180 -> 6127 verts total (25% cut)
+VEHICLE wheel grouping: every part its own wheel - 4 wheel(s)
+VEHICLE wheel centre: Wheel_00 at its surface centroid (-2.233,77.100,-4.644), 0.050 from the box centre
+VEHICLE wheel centre: Wheel_01 at its surface centroid (2.411,77.099,-4.643), 0.051 from the box centre
+VEHICLE wheel centre: Wheel_02 at its surface centroid (5.801,73.192,-4.088), 0.001 from the box centre
+VEHICLE wheel centre: Wheel_03 at its surface centroid (-5.624,73.192,-4.086), 0.005 from the box centre
+VEHICLE gun pivot 0.50 -> head=(-0.15, 0.32, 8.12) (breech (1.54, -97.33, 9.14) .. muzzle (-1.84, 97.96, 7.10))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): -1.689, 97.646, -1.023
+VEHICLE GUNSPAN bone=Gun breech=1.688849,-97.646172,1.022500 muzzle=-1.688849,97.646172,-1.022500 extent=195.372102
+VEHICLE PRESERVE: 1 part(s) — no winding fix, no doubling; shipped byte-identical (reduce dial 0)
+VEHICLE join: 7 mesh(es), one per bone
+VEHICLE export totals: 225438 verts, 217738 tris across 7 mesh(es)
+VEHICLE RIG DONE: 4 wheel part(s) clustered into 4 wheel(s) {'Wheel_00': (0.0, 1.0, 0.0), 'Wheel_01': (0.0, 1.0, 0.0), 'Wheel_02': (0.0, 1.0, 0.0), 'Wheel_03': (0.0, 1.0, 0.0)}, 0 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 225438 verts / 217738 tris
+GLB skins=1 joints=6 meshes=7 meshNodes=7 rigged=7

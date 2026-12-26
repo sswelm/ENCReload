@@ -1,0 +1,36 @@
+# golden captured=2026-12-26T06:56 editor=6800b69 in.recipe=b5f42df6076319dd in.source=e63b36ca3d04ebae sum=47db7922dc009f31
+VEHICLE flatten: 126 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE DEFAULT 'Fused_B_galliot.001': 14145 -> 5752 verts (welded from 32608 raw; dial 60% = target 5658)
+VEHICLE DEFAULT 'Fused_K_galliot.033': 6408 -> 2569 verts (welded from 10707 raw; dial 60% = target 2563)
+VEHICLE DEFAULT 'Fused_L_galliot.030': 2716 -> 1114 verts (welded from 4584 raw; dial 60% = target 1086)
+VEHICLE DEFAULT 'Fused_P_galliot.004': 168 -> 68 verts (welded from 560 raw; dial 60% = target 67)
+VEHICLE DEFAULT 'Fused_R_galliot.008': 1692 -> 713 verts (welded from 4320 raw; dial 60% = target 676)
+VEHICLE DEFAULT 'Fused_U_galliot.028': 64 -> 34 verts (welded from 192 raw; dial 60% = target 25)
+VEHICLE DEFAULT 'Fused_W_galliot.027': 3952 -> 1611 verts (welded from 6186 raw; dial 60% = target 1580)
+VEHICLE DEFAULT: 7 part(s) reduced, 29145 -> 11861 verts total (59% cut)
+VEHICLE STRUCTURE 'Fused_C_galliot': 91084 -> 18660 verts (welded from 152431 raw; dial 80% = target 18216)
+VEHICLE STRUCTURE 'Fused_D_galliot.012': 7478 -> 1530 verts (welded from 11470 raw; dial 80% = target 1495)
+VEHICLE STRUCTURE 'Fused_M_galliot.014': 11826 -> 2503 verts (welded from 18323 raw; dial 80% = target 2365)
+VEHICLE STRUCTURE 'Fused_S_galliot.019': 41569 -> 8318 verts (welded from 42840 raw; dial 80% = target 8313)
+VEHICLE STRUCTURE 'Fused_X_galliot.020_Part_003': 7728 -> 1545 verts (welded from 10843 raw; dial 80% = target 1545)
+VEHICLE STRUCTURE: 5 part(s) reduced, 159685 -> 32556 verts total (80% cut)
+VEHICLE OAR 'Fused_O_galliot.036': 28270 -> 8820 verts (welded from 42405 raw; dial 70% = target 8481)
+VEHICLE OAR: 1 part(s) reduced, 28270 -> 8820 verts total (69% cut)
+VEHICLE GUN 'Fused_G_galliot.022': 5272 -> 3188 verts (welded from 10522 raw; dial 40% = target 3163)
+VEHICLE GUN: 1 part(s) reduced, 5272 -> 3188 verts total (40% cut)
+VEHICLE DETAIL 'Fused_A_galliot.032': 331 -> 195 verts (welded from 859 raw; dial 40% = target 198)
+VEHICLE DETAIL: 1 part(s) reduced, 331 -> 195 verts total (41% cut)
+VEHICLE gun pivot 0.50 -> head=(-0.36, -0.56, 3.27) (breech (-0.80, 7.06, 2.69) .. muzzle (0.09, -8.19, 3.85))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): 0.443, -7.625, 0.583
+VEHICLE GUNSPAN bone=Gun breech=-0.442546,7.625290,-0.583125 muzzle=0.442546,-7.625290,0.583125 extent=15.320957
+VEHICLE ROWING hull: runs along Y - auto (Y longer: 30.85 vs 4.74) - so the banks are split along X
+VEHICLE ROWING recovery scale: diagonal 14.8647, merge eps 0.11684, min span 0.20617, beam centre X -1.1815
+VEHICLE ROWING side +1: modelled oar rake 0 deg off the perpendicular — Rake ~0 (sign per bow) centres the stroke on the beam line
+VEHICLE ROWING side -1: modelled oar rake 0 deg off the perpendicular — Rake ~0 (sign per bow) centres the stroke on the beam line
+VEHICLE ROWING pivots: chosen beam-distance mean 2.276, range [2.094 .. 2.311] (dial 30%)
+VEHICLE ROWING: recovered 22 oar(s) from 1 part(s) into individual bones
+VEHICLE join: 3 mesh(es), one per bone
+VEHICLE ROWING clip: 22 oars sweep 30 deg total arc (15 each way of centre) + dip 18 deg, lift 0 deg, rake 0 deg, pivot 30%, length 100%, 1 cycle(s) over shared 48-frame 'Spin'
+VEHICLE export totals: 56620 verts, 109473 tris across 3 mesh(es)
+VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 0 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..48 -360 deg, exported 56620 verts / 109473 tris
+GLB skins=1 joints=24 meshes=3 meshNodes=3 rigged=3

@@ -1,0 +1,51 @@
+# golden captured=2026-12-26T07:04 editor=6800b69 in.recipe=ce48888fa3dea170 in.source=e574aa8347586cc7 sum=6e533c263b0b37c9
+VEHICLE flatten: 6 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE ignored: 4 part(s) deleted from the output
+VEHICLE BODY 'Object_2': 176 -> 99 verts (welded from 474 raw; dial 50% = target 88)
+VEHICLE BODY 'Object_3': 128 -> 72 verts (welded from 354 raw; dial 50% = target 64)
+VEHICLE BODY 'Object_4': 128 -> 72 verts (welded from 354 raw; dial 50% = target 64)
+VEHICLE BODY 'Object_5': 3439 -> 1949 verts (welded from 9531 raw; dial 50% = target 1719)
+VEHICLE BODY 'Object_6': 24 -> 15 verts (welded from 72 raw; dial 50% = target 12)
+VEHICLE BODY 'Object_7': 24 -> 15 verts (welded from 72 raw; dial 50% = target 12)
+VEHICLE BODY 'Object_8': 102 -> 56 verts (welded from 280 raw; dial 50% = target 51)
+VEHICLE BODY 'Object_9': 102 -> 56 verts (welded from 274 raw; dial 50% = target 51)
+VEHICLE BODY 'Object_10': 115 -> 56 verts (welded from 382 raw; dial 50% = target 57)
+VEHICLE BODY 'Object_11': 58 -> 32 verts (welded from 201 raw; dial 50% = target 29)
+VEHICLE BODY 'Object_12': 58 -> 32 verts (welded from 198 raw; dial 50% = target 29)
+VEHICLE BODY 'Object_18': 8 -> 8 verts (welded from 24 raw; dial 50% = target 8)
+VEHICLE BODY 'Object_19': 8 -> 8 verts (welded from 24 raw; dial 50% = target 8)
+VEHICLE BODY: 13 part(s) reduced, 4370 -> 2470 verts total (43% cut)
+VEHICLE wheel grouping: every part its own wheel - 18 wheel(s)
+VEHICLE secondary wheels: 2 of 18 wheel(s) spin but carry no tread: Object_24, Object_33
+VEHICLE MUZZLE 1 part(s) -> tip=(-54.00, -0.00, 45.75) (welded to the Gun bone: a brake elevates and recoils with the tube)
+VEHICLE gun pivot 0.50 -> head=(-34.45, -0.00, 49.06) (breech (-14.91, -0.00, 52.36) .. muzzle (-54.00, -0.00, 45.75))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): -19.542, -0.000, -3.304
+VEHICLE GUNSPAN bone=Gun breech=19.541645,0.000000,3.304306 muzzle=-19.541649,-0.000000,-3.304310 extent=69.670825
+VEHICLE tread 'Fused_L_Object_22' link pitch: 0.000, physical link 0.000 (from 21 bottom-run verts)
+VEHICLE tread 'Fused_L_Object_22' subdivided: 609 -> 3149 verts (edge target 2.566)
+VEHICLE tread 'Fused_L_Object_22' wrap bands: sprocket 10.46/13.74 (r=8.20), idler 10.66/13.59 (r=7.33), roadF 10.52/15.65 (r=7.33), roadR 10.46/15.55 (r=7.27)
+VEHICLE tread 'Fused_L_Object_22' RIGID LINKS count: 48 link(s) asked by 'Links per track'; the measured link was not found
+VEHICLE tread 'Fused_L_Object_22' rigid template cell 37: 26 face(s) cut from the band at the cell's ends (84 edge(s) cut), slope -0.0024 levelled
+VEHICLE tread 'Fused_L_Object_22' RIGID LINKS instanced: 48 link(s) x 1 cell(s), each a copy of link 37; the band as modelled 609 -> 4032 verts, 468 -> 1248 faces
+VEHICLE tread 'Fused_L_Object_22' RIGID LINKS: 48 link bones, one per link, no shuttles (link 4.021, loop 192.99, cut phase 0.000)
+VEHICLE tread 'Fused_L_Object_22' RIGID LINKS pace: the wheels' (drive d=16.40 at 360.0 deg: 51.531 per spin cycle)
+VEHICLE tread 'Fused_R_Object_20' link pitch: 0.000, physical link 0.000 (from 21 bottom-run verts)
+VEHICLE tread 'Fused_R_Object_20' subdivided: 607 -> 3140 verts (edge target 2.566)
+VEHICLE tread 'Fused_R_Object_20' wrap bands: sprocket 9.98/13.26 (r=8.20), idler 10.86/13.79 (r=7.33), roadF 10.48/15.61 (r=7.33), roadR 10.40/15.50 (r=7.27)
+VEHICLE tread 'Fused_R_Object_20' RIGID LINKS count: 48 link(s) asked by 'Links per track'; the measured link was not found
+VEHICLE tread 'Fused_R_Object_20' rigid template cell 37: 26 face(s) cut from the band at the cell's ends (84 edge(s) cut), slope -0.0031 levelled
+VEHICLE tread 'Fused_R_Object_20' RIGID LINKS instanced: 48 link(s) x 1 cell(s), each a copy of link 37; the band as modelled 607 -> 4032 verts, 468 -> 1248 faces
+VEHICLE tread 'Fused_R_Object_20' RIGID LINKS: 48 link bones, one per link, no shuttles (link 4.012, loop 192.58, cut phase 0.836)
+VEHICLE tread 'Fused_R_Object_20' RIGID LINKS pace: the wheels' (drive d=16.40 at 360.0 deg: 51.531 per spin cycle)
+VEHICLE armature: 117 bones total (budget 126: bone indices break past 127)
+VEHICLE hybrid bones: Track_00_R_ links x48 + shuttles x0, Track_01_L_ links x48 + shuttles x0
+VEHICLE join: 23 mesh(es), one per bone
+VEHICLE idler Wheel_04: symmetry 14-fold (25.7 deg steps), auto pop-free 360.0 deg (target 360.0)
+VEHICLE idler Wheel_10: symmetry 14-fold (25.7 deg steps), auto pop-free 360.0 deg (target 360.0)
+VEHICLE rolling-contact speeds (largest wheel keeps 360 deg): Wheel_00=288.0, Wheel_01=288.0, Wheel_05=385.7, Wheel_06=385.7, Wheel_07=385.7, Wheel_08=385.7, Wheel_09=385.7, Wheel_11=385.7, Wheel_12=385.7, Wheel_13=385.7, Wheel_14=385.7, Wheel_15=385.7, Wheel_16=385.7, Wheel_17=385.7
+VEHICLE tread 'Fused_L_Object_22' RIGID LINKS circuit: 48 link bones, the whole loop 192.99 in 96 frames (48.246 per spin cycle)
+VEHICLE tread 'Fused_R_Object_20' RIGID LINKS circuit: 48 link bones, the whole loop 192.58 in 96 frames (48.144 per spin cycle)
+VEHICLE tread conveyor v5: 2 tread(s), tread quantum 120.0 deg (wheels 360.0), advance 17.177/loop (drive d=16.40): wraps ride DEDICATED wrap bones, ramps slide their slope, straights shuttle
+VEHICLE export totals: 27218 verts, 19301 tris across 23 mesh(es)
+VEHICLE RIG DONE: 18 wheel part(s) clustered into 18 wheel(s) {'Wheel_00': (0.0, 1.0, 0.0), 'Wheel_01': (0.0, 1.0, 0.0), 'Wheel_02': (0.0, 1.0, 0.0), 'Wheel_03': (0.0, 1.0, 0.0), 'Wheel_04': (0.0, 1.0, 0.0), 'Wheel_05': (0.0, 1.0, 0.0), 'Wheel_06': (0.0, 1.0, 0.0), 'Wheel_07': (0.0, 1.0, 0.0), 'Wheel_08': (0.0, 1.0, 0.0), 'Wheel_09': (0.0, 1.0, 0.0), 'Wheel_10': (0.0, 1.0, 0.0), 'Wheel_11': (0.0, 1.0, 0.0), 'Wheel_12': (0.0, 1.0, 0.0), 'Wheel_13': (0.0, 1.0, 0.0), 'Wheel_14': (0.0, 1.0, 0.0), 'Wheel_15': (0.0, 1.0, 0.0), 'Wheel_16': (0.0, 1.0, 0.0), 'Wheel_17': (0.0, 1.0, 0.0)}, 1 turret part(s) on one Turret bone, 2 gun part(s) on one Gun bone (child of Turret), 2 track loop(s) on own static bones, Spin 0..96 360 deg, exported 27218 verts / 19301 tris
+GLB skins=1 joints=117 meshes=23 meshNodes=23 rigged=23

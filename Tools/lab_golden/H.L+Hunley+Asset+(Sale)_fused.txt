@@ -1,16 +1,22 @@
-# golden captured=2026-12-09T10:26 editor=0cd083b in.recipe=b2326dcd4e482a5f in.source=2e81098a70ab1a99 sum=72bde7413427659a
+# golden captured=2026-12-26T06:58 editor=6800b69 in.recipe=34c17827944c502d in.source=2e81098a70ab1a99 sum=4e694f644a9dcdfa
 VEHICLE flatten: 36 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
-VEHICLE BODY 'Fused_H_Elevator': 116610 -> 48399 verts (welded from 163468 raw; dial 60% = target 46644)
-VEHICLE BODY: 1 part(s) reduced, 116610 -> 48399 verts total (58% cut)
+VEHICLE BODY 'Fused_H_Elevator': 116610 -> 25664 verts (welded from 163468 raw; dial 80% = target 23321)
+VEHICLE BODY: 1 part(s) reduced, 116610 -> 25664 verts total (78% cut)
+VEHICLE WHEEL 'Fused_P_Propellor shaft': 2838 -> 1430 verts (welded from 3547 raw; dial 50% = target 1419)
+VEHICLE WHEEL: 1 part(s) reduced, 2838 -> 1430 verts total (50% cut)
+VEHICLE TURRET 'Fused_V_Cannon': 7000 -> 3536 verts (welded from 7504 raw; dial 50% = target 3500)
+VEHICLE TURRET: 1 part(s) reduced, 7000 -> 3536 verts total (49% cut)
+VEHICLE GUN 'Fused_T_Blade': 2401 -> 1209 verts (welded from 3492 raw; dial 50% = target 1200)
+VEHICLE GUN: 1 part(s) reduced, 2401 -> 1209 verts total (50% cut)
 VEHICLE wheel centre: Wheel_00 at its surface centroid (0.005,6.006,0.312), 0.071 from the box centre
-VEHICLE gun pivot 0.50 -> head=(0.00, -8.04, 1.01) (breech (0.00, -5.66, 1.01) .. muzzle (0.00, -10.42, 1.01))
-VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): 0.000, -2.381, 0.001
-VEHICLE GUNSPAN bone=Gun breech=-0.000000,2.380558,-0.000687 muzzle=0.000000,-2.380558,0.000687 extent=4.761117
+VEHICLE gun pivot 0.50 -> head=(-0.00, -8.04, 1.01) (breech (0.00, -5.66, 1.01) .. muzzle (-0.00, -10.42, 1.01))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): -0.000, -2.381, 0.001
+VEHICLE GUNSPAN bone=Gun breech=0.000048,2.380553,-0.000731 muzzle=-0.000048,-2.380553,0.000731 extent=4.761106
 VEHICLE RUDDER: 1 part(s) — double-sided at export, always visible, authored winding kept
 VEHICLE join: 5 mesh(es), one per bone
 VEHICLE rolling-contact: 1 wheel(s) above the ground band keep the dialed -360 deg (propellers/fans do not roll): Wheel_00
 VEHICLE double-sided 'Mesh___rud__Fused_D_Rudder control final attachment': 2993 -> 5951 verts (back shell inset 0.0257 local)
 VEHICLE double-sided: 1 mesh(es) made two-sided at the source (whole-model inset 0.0257 world)
-VEHICLE export totals: 71607 verts, 127717 tris across 5 mesh(es)
-VEHICLE RIG DONE: 1 wheel part(s) clustered into 1 wheel(s) {'Wheel_00': (0.0, 1.0, 0.0)}, 1 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone (child of Turret), 0 track loop(s) on own static bones, Spin 0..20 -360 deg, exported 71607 verts / 127717 tris
+VEHICLE export totals: 40504 verts, 67800 tris across 5 mesh(es)
+VEHICLE RIG DONE: 1 wheel part(s) clustered into 1 wheel(s) {'Wheel_00': (0.0, 1.0, 0.0)}, 1 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone (child of Turret), 0 track loop(s) on own static bones, Spin 0..20 -360 deg, exported 40504 verts / 67800 tris
 GLB skins=1 joints=4 meshes=5 meshNodes=5 rigged=5

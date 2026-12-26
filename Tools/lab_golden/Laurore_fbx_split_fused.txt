@@ -1,4 +1,4 @@
-# golden captured=2026-12-21T04:05 editor=6fd09dd in.recipe=7299e021fb89da7a in.source=457eb43128e2389d in.source2=275da935f844f8b9 sum=e362f12ed946e2ad
+# golden captured=2026-12-26T09:21 editor=unknown in.recipe=7299e021fb89da7a in.source=457eb43128e2389d in.source2=275da935f844f8b9 sum=2f79d746fb9cebe7
 VEHICLE brightness x0.40 (second model): 0 base-color image(s) copied+adjusted, 4 material(s) adjusted
 VEHICLE MERGE: 2596 helper object(s) of the second model dropped (empties/armatures — placement baked into the meshes)
 VEHICLE MERGE: second model '1861_us_convederate_navy_ship _dek_split_fused.glb' -> 1 part(s) prefixed B_ | offset (50,-87,15.5) rot (0,0,90) scale (4, 4, 4)
@@ -6,8 +6,8 @@ VEHICLE MERGE: B bbox min (-5.71, -4.40, 19.23) max (5.73, 29.19, 22.91)
 VEHICLE flatten: 148 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
 VEHICLE ignored: 2 part(s) deleted from the output
 VEHICLE SAIL: 1 part(s) on one Sail bone (double-sided at export; struck/raised by the 'Furl' clip)
-VEHICLE FLAG: 2 part(s) on one Flag bone — flies at anchor, struck below the keel through Spin (the opposite of sails); double-sided at export
-VEHICLE BANNER: 1 of them on the Banner bone, a child of the Flag bone — the same motion, a mesh of its own
+VEHICLE FLAG: 1 part(s) on one Flag bone — flies at anchor, struck below the keel through Spin (the opposite of sails); double-sided at export
+VEHICLE BANNER: 1 part(s) on the Banner bone, a child of the body bone — always shown, keyed in no clip (bannerhide=on strikes or folds them with the flags); a mesh of its own, double-sided at export
 VEHICLE join: 4 mesh(es), one per bone
 VEHICLE 'Furl' stance: sails FLIPPED below the keel, flags keyed flying — Idle/reference Furl[0..0] (deployed), Idle stance (override) Furl[1..1] (furled at anchor), Movement Spin, After-move/Pre-move EMPTY, Keep bone translations OFF
 VEHICLE FLAG clip: banners held below the keel through Spin 0..15 — visible/deployed at idle only

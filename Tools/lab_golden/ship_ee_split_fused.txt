@@ -1,33 +1,34 @@
-# golden captured=2026-12-09T10:54 editor=0cd083b in.recipe=d8f3cc2f1826c480 in.source=50b274530a6df88f sum=2d7892f84bccc6e5
+# golden captured=2026-12-26T09:21 editor=unknown in.recipe=ee75028634d72037 in.source=50b274530a6df88f in.source2=caf7292282769627 sum=d059e08cdb6a60dd
 VEHICLE MERGE: 2 helper object(s) of the second model dropped (empties/armatures — placement baked into the meshes)
 VEHICLE MERGE: second model 'mortar_fire__cannon.glb' -> 2 part(s) prefixed B_ | offset (0,-7,5) rot (0,0,-90) scale (0.2, 0.2, 0.2)
 VEHICLE MERGE: B bbox min (-0.94, -8.24, 5.00) max (0.94, -5.76, 7.57)
 VEHICLE flatten: 95 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
 VEHICLE ignored: 2 part(s) deleted from the output
 VEHICLE DEFAULT 'Fused_A_Object_2': 1806 -> 730 verts (welded from 3716 raw; dial 60% = target 722)
-VEHICLE DEFAULT 'Fused_M_Object_9': 46160 -> 19480 verts (welded from 52260 raw; dial 60% = target 18464)
 VEHICLE DEFAULT 'Fused_P_Object_3': 1000 -> 391 verts (welded from 1902 raw; dial 60% = target 400)
 VEHICLE DEFAULT 'Fused_R_Object_27_Part_002': 1694 -> 688 verts (welded from 3353 raw; dial 60% = target 677)
-VEHICLE DEFAULT 'Fused_T_Object_32': 7900 -> 2724 verts (welded from 18332 raw; dial 60% = target 3160)
-VEHICLE DEFAULT: 5 part(s) reduced, 58560 -> 24013 verts total (59% cut)
-VEHICLE STRUCTURE 'Fused_L_Object_26': 32546 -> 16144 verts (welded from 47690 raw; dial 50% = target 16273)
-VEHICLE STRUCTURE: 1 part(s) reduced, 32546 -> 16144 verts total (50% cut)
-VEHICLE BODY 'Fused_D_Object_5': 156052 -> 63024 verts (welded from 157604 raw; dial 60% = target 62420)
-VEHICLE BODY 'Fused_H_Object_11': 9969 -> 4196 verts (welded from 10308 raw; dial 60% = target 3987)
-VEHICLE BODY: 2 part(s) reduced, 166021 -> 67220 verts total (60% cut)
+VEHICLE DEFAULT 'Fused_U_Object_17': 7496 -> 3207 verts (welded from 7774 raw; dial 60% = target 2998)
+VEHICLE DEFAULT: 4 part(s) reduced, 11996 -> 5016 verts total (58% cut)
+VEHICLE STRUCTURE 'Fused_M_Object_9': 46160 -> 12660 verts (welded from 52260 raw; dial 75% = target 11540)
+VEHICLE STRUCTURE: 1 part(s) reduced, 46160 -> 12660 verts total (73% cut)
+VEHICLE BODY 'Fused_D_Object_5': 156052 -> 24168 verts (welded from 157604 raw; dial 85% = target 23407)
+VEHICLE BODY 'Fused_H_Object_11': 9969 -> 1809 verts (welded from 10308 raw; dial 85% = target 1495)
+VEHICLE BODY: 2 part(s) reduced, 166021 -> 25977 verts total (84% cut)
 VEHICLE SAIL 'Fused_S_Object_35_Part_001': 9418 -> 3905 verts (welded from 9423 raw; dial 60% = target 3767)
 VEHICLE SAIL: 1 part(s) reduced, 9418 -> 3905 verts total (59% cut)
+VEHICLE DETAIL 'Fused_L_Object_26': 32546 -> 16144 verts (welded from 47690 raw; dial 50% = target 16273)
+VEHICLE DETAIL 'Fused_T_Object_32': 7900 -> 3508 verts (welded from 18332 raw; dial 50% = target 3950)
+VEHICLE DETAIL: 2 part(s) reduced, 40446 -> 19652 verts total (51% cut)
 VEHICLE gun pivot 0.50 -> head=(0.06, -7.00, 5.28) (breech (0.13, -5.76, 5.28) .. muzzle (-0.00, -8.24, 5.28))
 VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): -0.066, -1.236, -0.002
 VEHICLE GUNSPAN bone=Gun breech=0.065900,1.236497,0.002488 muzzle=-0.065900,-1.236497,-0.002488 extent=2.476569
 VEHICLE SAIL: 1 part(s) on one Sail bone (double-sided at export; struck/raised by the 'Furl' clip)
-VEHICLE FLAG: 1 part(s) on one Flag bone — flies at anchor, struck below the keel through Spin (the opposite of sails); double-sided at export
+VEHICLE BANNER: 1 part(s) on the Banner bone, a child of the body bone — always shown, keyed in no clip (bannerhide=on strikes or folds them with the flags); a mesh of its own, double-sided at export
 VEHICLE join: 5 mesh(es), one per bone
-VEHICLE 'Furl' stance: sails FLIPPED below the keel, flags keyed flying — Idle/reference Furl[0..0] (deployed), Idle stance (override) Furl[1..1] (furled at anchor), Movement Spin, After-move/Pre-move EMPTY, Keep bone translations OFF
-VEHICLE FLAG clip: banners held below the keel through Spin 0..15 — visible/deployed at idle only
-VEHICLE double-sided 'Mesh_Flag': 1443 -> 2886 verts (back shell inset 0.0608 local)
+VEHICLE 'Furl' stance: sails FLIPPED below the keel — Idle/reference Furl[0..0] (deployed), Idle stance (override) Furl[1..1] (furled at anchor), Movement Spin, After-move/Pre-move EMPTY, Keep bone translations OFF
+VEHICLE double-sided 'Mesh_Banner': 1443 -> 2886 verts (back shell inset 0.0608 local)
 VEHICLE double-sided 'Mesh_Sail': 3905 -> 7810 verts (back shell inset 0.0608 local)
 VEHICLE double-sided: 2 mesh(es) made two-sided at the source (whole-model inset 0.0608 world)
-VEHICLE export totals: 132761 verts, 242962 tris across 5 mesh(es)
-VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 1 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone (child of Turret), 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 132761 verts / 242962 tris
+VEHICLE export totals: 80915 verts, 141296 tris across 5 mesh(es)
+VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 1 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone (child of Turret), 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 80915 verts / 141296 tris
 GLB skins=1 joints=5 meshes=5 meshNodes=5 rigged=5
