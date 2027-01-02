@@ -1,4 +1,4 @@
-# golden captured=2026-12-21T04:02 editor=6fd09dd in.recipe=f1dcffdc01c20adb in.source=cabcc7707f3d52a6 sum=1d411e0221a01f9e
+# golden captured=2026-12-26T06:58 editor=6800b69 in.recipe=0faaa583d1c42cfc in.source=cabcc7707f3d52a6 sum=5af037b73f7ba347
 VEHICLE flatten: 1960 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
 VEHICLE DEFAULT 'wood_base_sd_Part_057': 16 -> 9 verts (welded from 20 raw; dial 60% = target 8)
 VEHICLE DEFAULT 'wood_base_sd_Part_065': 112 -> 47 verts (welded from 160 raw; dial 60% = target 44)
@@ -73,8 +73,8 @@ VEHICLE DEFAULT 'Fused_P_props_sd': 10554 -> 4342 verts (welded from 20132 raw; 
 VEHICLE DEFAULT 'Fused_W_wood_base_sd_Part_003': 2141 -> 1153 verts (welded from 4145 raw; dial 60% = target 856)
 VEHICLE DEFAULT 'Fused_X_boat_sd': 3740 -> 1513 verts (welded from 5224 raw; dial 60% = target 1496)
 VEHICLE DEFAULT: 72 part(s) reduced, 29167 -> 12601 verts total (57% cut)
-VEHICLE RIGGING 'Fused_R_rope_sd': 89733 -> 54041 verts (dissolve pass: 81811; dial 50% = target 44866)
-VEHICLE RIGGING: 1 part(s) reduced, 89733 -> 54041 verts total (40% cut)
+VEHICLE RIGGING 'Fused_R_rope_sd': 89733 -> 47797 verts (dissolve pass: 81811; dial 60% = target 35893)
+VEHICLE RIGGING: 1 part(s) reduced, 89733 -> 47797 verts total (47% cut)
 VEHICLE STRUCTURE 'Fused_D_sails1_sd_Part_002': 77980 -> 25025 verts (welded from 123892 raw; dial 70% = target 23394)
 VEHICLE STRUCTURE 'Fused_I_carcass_sd': 6108 -> 1873 verts (welded from 8285 raw; dial 70% = target 1832)
 VEHICLE STRUCTURE: 2 part(s) reduced, 84088 -> 26898 verts total (68% cut)
@@ -82,8 +82,8 @@ VEHICLE BODY 'Fused_B_wood_base_sd_Part_052': 31919 -> 18969 verts (welded from 
 VEHICLE BODY: 1 part(s) reduced, 31919 -> 18969 verts total (41% cut)
 VEHICLE SAIL 'Fused_S_sails1_sd_Part_003': 1098 -> 1372 verts (welded from 1556 raw; dial -25% = target 1372; vertices added)
 VEHICLE SAIL: 1 part(s) smoothed, 1098 -> 1372 verts total (25% added)
-VEHICLE GUN 'Fused_G_gun_sd': 86904 -> 44150 verts (welded from 152010 raw; dial 50% = target 43452)
-VEHICLE GUN: 1 part(s) reduced, 86904 -> 44150 verts total (49% cut)
+VEHICLE GUN 'Fused_G_gun_sd': 86904 -> 35643 verts (welded from 152010 raw; dial 60% = target 34761)
+VEHICLE GUN: 1 part(s) reduced, 86904 -> 35643 verts total (59% cut)
 VEHICLE gun pivot 0.50 -> head=(-1.12, -0.22, 1.60) (breech (1.75, -0.86, 1.89) .. muzzle (-3.98, 0.41, 1.31))
 VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): -2.868, 0.634, -0.289
 VEHICLE GUNSPAN bone=Gun breech=2.867915,-0.634497,0.289317 muzzle=-2.867915,0.634497,-0.289317 extent=5.908767
@@ -92,6 +92,6 @@ VEHICLE RIGGING: 1 part(s) ride the Sail bone — struck/raised with the canvas,
 VEHICLE join: 4 mesh(es), one per bone
 VEHICLE 'Furl' stance: sails FLIPPED below the keel — Idle/reference Furl[0..0] (deployed), Idle stance (override) Furl[1..1] (furled at anchor), Movement Spin, After-move/Pre-move EMPTY, Keep bone translations OFF
 VEHICLE not doubled: 1 mesh(es) skipped - the role's doubling is switched off (saildouble=off)
-VEHICLE export totals: 158031 verts, 235170 tris across 4 mesh(es)
-VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 0 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 158031 verts / 235170 tris
+VEHICLE export totals: 143280 verts, 208889 tris across 4 mesh(es)
+VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 0 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 143280 verts / 208889 tris
 GLB skins=1 joints=3 meshes=4 meshNodes=4 rigged=4

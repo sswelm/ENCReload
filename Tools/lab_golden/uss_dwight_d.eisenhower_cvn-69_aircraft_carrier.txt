@@ -1,0 +1,28 @@
+# golden captured=2027-01-02T01:54 editor=2859970 in.recipe=6e969018a3cc4544 in.source=4c7d20ce57d6c781 sum=2896a840a8eaefb7
+VEHICLE flatten: 39 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE ignored: 1 part(s) deleted from the output
+VEHICLE RIGGING 'Object_2_Part_029': 420 -> 240 verts (dissolve pass: 409; dial 75% = target 105)
+VEHICLE RIGGING: 1 part(s) reduced, 420 -> 240 verts total (43% cut)
+VEHICLE PRESERVE 'Fused_D_Object_2_Part_002': 934 -> 1863 verts (welded from 1682 raw; dial -100% = target 1868; vertices added)
+VEHICLE PRESERVE: 1 part(s) smoothed, 934 -> 1863 verts total (99% added)
+VEHICLE DETAIL 'Object_2_Part_001': 22 -> 43 verts (welded from 60 raw; dial -100% = target 44; vertices added)
+VEHICLE DETAIL 'Object_3_Part_007': 18 -> 34 verts (welded from 22 raw; dial -100% = target 36; vertices added)
+VEHICLE DETAIL 'Object_3_Part_013': 11 -> 21 verts (welded from 11 raw; dial -100% = target 22; vertices added)
+VEHICLE DETAIL 'Object_3_Part_051': 40 -> 76 verts (welded from 40 raw; dial -100% = target 80; vertices added)
+VEHICLE DETAIL 'Object_3_Part_065': 106 -> 190 verts (welded from 275 raw; dial -100% = target 212; vertices added)
+VEHICLE DETAIL 'Object_3_Part_074': 18 -> 34 verts (welded from 18 raw; dial -100% = target 36; vertices added)
+VEHICLE DETAIL 'Object_3_Part_097': 21 -> 37 verts (welded from 21 raw; dial -100% = target 42; vertices added)
+VEHICLE DETAIL 'Fused_H_Object_2_Part_003': 1595 -> 3190 verts (welded from 4071 raw; dial -100% = target 3190; vertices added)
+VEHICLE DETAIL: 8 part(s) smoothed, 1831 -> 3625 verts total (98% added)
+VEHICLE main rotor: 1 part(s), pivot (89.72,-182.16,168.84), axle (0.000,0.000,1.000) [forced Z]
+VEHICLE rotor hub: 1 part(s) -> bone at hub (89.72,-182.16,168.84), axle=(0.0, 0.0, 1.0) (least-spread of centres)
+VEHICLE TWO-SIDED: 4 part(s) — a face whose back shows is doubled at export, every other face left
+VEHICLE PRESERVE: 1 part(s) — no winding fix, no doubling; through the ADD pass at dial -100%
+VEHICLE join: 7 mesh(es), one per bone
+VEHICLE two-sided 'Mesh___two__Object_3_Part_038': 9 face(s) doubled (the back shows), 230 left; 0 authored twin(s) kept; 490 -> 509 verts
+VEHICLE two-sided 'Mesh___two__Object_3_Part_079': 4 face(s) doubled (the back shows), 0 left; 0 authored twin(s) kept; 8 -> 16 verts
+VEHICLE two-sided 'Mesh___two__Object_3_Part_088': 4 face(s) doubled (the back shows), 0 left; 0 authored twin(s) kept; 8 -> 16 verts
+VEHICLE two-sided 'Mesh___two__Fused_S_Object_2_Part_006': 25 face(s) doubled (the back shows), 34 left; 0 authored twin(s) kept; 123 -> 178 verts
+VEHICLE export totals: 11651 verts, 12921 tris across 7 mesh(es)
+VEHICLE RIG DONE: 0 wheel part(s) clustered into 1 wheel(s) {'Wheel_00': (0.0, 0.0, 1.0)}, 0 turret part(s) on one Turret bone, 0 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 11651 verts / 12921 tris
+GLB skins=1 joints=2 meshes=7 meshNodes=7 rigged=7

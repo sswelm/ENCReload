@@ -1,4 +1,4 @@
-# golden captured=2026-12-21T04:04 editor=6fd09dd in.recipe=46ec2bcfee2ec25d in.source=e19dd5fa9ca684f2 sum=86184daf0cfb7b02
+# golden captured=2026-12-26T09:21 editor=unknown in.recipe=46ec2bcfee2ec25d in.source=e19dd5fa9ca684f2 sum=b252b76371a75963
 VEHICLE flatten: 137 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
 VEHICLE DEFAULT 'Fused_A_Object_5': 28622 -> 7180 verts (welded from 34358 raw; dial 75% = target 7155)
 VEHICLE DEFAULT 'Fused_B_Object_10': 163111 -> 42339 verts (welded from 168453 raw; dial 75% = target 40777)
@@ -17,11 +17,9 @@ VEHICLE SAIL: 1 part(s) reduced, 12975 -> 2665 verts total (79% cut)
 VEHICLE SAIL: 1 part(s) on one Sail bone (double-sided at export; struck/raised by the 'Furl' clip)
 VEHICLE TWO-SIDED: 1 part(s) — a face whose back shows is doubled at export, every other face left
 VEHICLE RUDDER: 1 part(s) — double-sided at export, always visible, authored winding kept
-VEHICLE FLAG: 1 part(s) on one Flag bone — flies at anchor, struck below the keel through Spin (the opposite of sails); double-sided at export
-VEHICLE BANNER: 1 of them on the Banner bone, a child of the Flag bone — the same motion, a mesh of its own
+VEHICLE BANNER: 1 part(s) on the Banner bone, a child of the body bone — always shown, keyed in no clip (bannerhide=on strikes or folds them with the flags); a mesh of its own, double-sided at export
 VEHICLE join: 5 mesh(es), one per bone
-VEHICLE 'Furl' stance: sails FLIPPED below the keel, flags keyed flying — Idle/reference Furl[0..0] (deployed), Idle stance (override) Furl[1..1] (furled at anchor), Movement Spin, After-move/Pre-move EMPTY, Keep bone translations OFF
-VEHICLE FLAG clip: banners held below the keel through Spin 0..15 — visible/deployed at idle only
+VEHICLE 'Furl' stance: sails FLIPPED below the keel — Idle/reference Furl[0..0] (deployed), Idle stance (override) Furl[1..1] (furled at anchor), Movement Spin, After-move/Pre-move EMPTY, Keep bone translations OFF
 VEHICLE two-sided 'Mesh___two__Fused_E_Object_4': 867 face(s) doubled (the back shows), 4514 left; 0 authored twin(s) kept; 3981 -> 4878 verts
 VEHICLE double-sided 'Mesh___rud__Fused_K_Object_11': 214 -> 428 verts (back shell inset 0.0202 local)
 VEHICLE double-sided 'Mesh_Sail': 2665 -> 5330 verts (back shell inset 0.0202 local)
@@ -29,4 +27,4 @@ VEHICLE double-sided 'Mesh_Banner': 937 -> 1874 verts (back shell inset 0.0202 l
 VEHICLE double-sided: 3 mesh(es) made two-sided at the source (whole-model inset 0.0202 world)
 VEHICLE export totals: 119555 verts, 230322 tris across 5 mesh(es)
 VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 0 turret part(s) on one Turret bone, 0 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..15 -360 deg, exported 119555 verts / 230322 tris
-GLB skins=1 joints=4 meshes=5 meshNodes=5 rigged=5
+GLB skins=1 joints=3 meshes=5 meshNodes=5 rigged=5

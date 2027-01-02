@@ -1,0 +1,12 @@
+# golden captured=2027-01-02T02:23 editor=2859970 in.recipe=3d02d752c780b3c2 in.source=c7439bed82f30429 sum=35cd24cecaaceb64
+VEHICLE purged glTF importer bone-shape artifact: Icosphere
+VEHICLE flatten: 1708 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE MUZZLE 1 part(s) -> tip=(-0.44, 10.98, 15.27) (welded to the Gun bone: a brake elevates and recoils with the tube)
+VEHICLE gun pivot 0.50 -> head=(0.34, -1.78, 9.83) (breech (1.11, -14.55, 4.39) .. muzzle (-0.44, 10.98, 15.27))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): -0.779, 12.766, 5.440
+VEHICLE GUNSPAN bone=Gun breech=0.778734,-12.766148,-5.439611 muzzle=-0.778734,12.766147,5.439611 extent=40.697365
+VEHICLE join: 4 mesh(es), one per bone
+VEHICLE purged leftover source clip 'Take 001' (only 'Spin'/'Deploy'/'Recoil'/'Furl' are authored here)
+VEHICLE export totals: 40995 verts, 47564 tris across 4 mesh(es)
+VEHICLE RIG DONE: 2 wheel part(s) clustered into 2 wheel(s) {'Wheel_00': (1.0, 0.0, 0.0), 'Wheel_01': (1.0, 0.0, 0.0)}, 0 turret part(s) on one Turret bone, 2 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..24 -360 deg, exported 40995 verts / 47564 tris
+GLB skins=1 joints=4 meshes=4 meshNodes=4 rigged=4

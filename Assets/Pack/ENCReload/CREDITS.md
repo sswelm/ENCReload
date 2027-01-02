@@ -53,5 +53,11 @@ Status: ✅ clear (credit as noted) · ⚠ needs its source/license found · ❌
 | Retex_Era6_Common_LightAssaultMech_01.png | ⚠ | ⚠ | ⚠ |
 | LightAssaultMech.png | ⚠ | ⚠ | ⚠ |
 
+## Images
+
+| Image | Credit | License | Status |
+|---|---|---|---|
+| Nuclear explosion mushroom cloud | <a href='https://pngtree.com/freepng/nuclear-explosion-mushroom-cloud-atomic-bomb-blast_21144370.html'>png image from pngtree.com/</a> | ⚠ Pngtree terms to confirm | ⚠ (credit recorded) |
+
 ---
 **⚠ ACTION BEFORE RELEASE:** (1) **VolleyGun is CC‑BY‑NC‑ND — remove it or get permission; it can't ship baked.** (2) Find the license for the 7 Blender‑stripped models + the 2 SFX. (3) All CC‑BY/BY‑SA models above must be credited (author, license, link, "modified") in the mod's public credits.

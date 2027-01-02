@@ -1,0 +1,42 @@
+# golden captured=2026-12-28T11:36 editor=6408957 in.recipe=8d1c92d87b8445de in.source=c5a1f9b0d4500803 sum=4f993a8f4068ca48
+VEHICLE flatten: 458 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE DEFAULT 'Fused_A_ShipAnchorWood_LOD0_ShipElements_0': 804 -> 427 verts (welded from 1087 raw; dial 50% = target 402)
+VEHICLE DEFAULT 'Fused_I_Door1_LOD0_ShipElements_0': 1184 -> 724 verts (welded from 2888 raw; dial 50% = target 592)
+VEHICLE DEFAULT: 2 part(s) reduced, 1988 -> 1151 verts total (42% cut)
+VEHICLE RAILING 'Fused_R_GalleyBoards_LOD0_GalleyCorps_0': 9316 -> 6665 verts (dissolve pass: 9161; dial 30% = target 6521)
+VEHICLE RAILING: 1 part(s) reduced, 9316 -> 6665 verts total (28% cut)
+VEHICLE STRUCTURE 'Fused_B_Boat_LOD0_ShipElements_0': 524 -> 204 verts (welded from 1272 raw; dial 65% = target 183)
+VEHICLE STRUCTURE 'Fused_D_BrigLampGlass_LOD0_ShipGlass_0': 969 -> 380 verts (welded from 1504 raw; dial 65% = target 339)
+VEHICLE STRUCTURE 'Fused_L_GalleyShrouds_LOD0_ShipShroudsRope_0': 50235 -> 18516 verts (welded from 61606 raw; dial 65% = target 17582)
+VEHICLE STRUCTURE 'Fused_M_GalleyMasts_LOD0_ShipMasts_0': 6692 -> 2867 verts (welded from 13896 raw; dial 65% = target 2342)
+VEHICLE STRUCTURE 'Fused_P_Barrel_001_Cargo_0': 1392 -> 507 verts (welded from 3220 raw; dial 65% = target 487)
+VEHICLE STRUCTURE 'Fused_X_ShipSteeringWellRope_LOD0_ShipVantsRope_0': 904 -> 349 verts (welded from 1058 raw; dial 65% = target 316)
+VEHICLE STRUCTURE 'Fused_Y_ShipBellFix_LOD0_ShipElements_0': 194 -> 74 verts (welded from 428 raw; dial 65% = target 67)
+VEHICLE STRUCTURE: 7 part(s) reduced, 60910 -> 22897 verts total (62% cut)
+VEHICLE BODY 'Fused_H_GalleyCorps_LOD0_GalleyCorps_0': 3922 -> 2503 verts (welded from 6827 raw; dial 40% = target 2353)
+VEHICLE BODY: 1 part(s) reduced, 3922 -> 2503 verts total (36% cut)
+VEHICLE OAR 'Fused_O_Paddle001_ShipElements_0': 2816 -> 1504 verts (welded from 7168 raw; dial 50% = target 1408)
+VEHICLE OAR: 1 part(s) reduced, 2816 -> 1504 verts total (47% cut)
+VEHICLE GUN 'Fused_G_CannonShip01_LOD0_CannonBarrelLoge_0': 32736 -> 15484 verts (welded from 44880 raw; dial 60% = target 13094)
+VEHICLE GUN: 1 part(s) reduced, 32736 -> 15484 verts total (53% cut)
+VEHICLE gun pivot 0.50 -> head=(24.48, -4.81, 16.04) (breech (26.34, 114.43, 15.34) .. muzzle (22.63, -124.04, 16.74))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): -1.858, -119.234, 0.700
+VEHICLE GUNSPAN bone=Gun breech=1.858351,119.233696,-0.700058 muzzle=-1.858351,-119.233696,0.700058 extent=239.214219
+VEHICLE SAIL: 1 part(s) on one Sail bone (not doubled (saildouble=off) at export; struck/raised by the 'Furl' clip)
+VEHICLE PRESERVE: 1 part(s) — no winding fix, no doubling; shipped byte-identical (reduce dial 0)
+VEHICLE BANNER: 1 part(s) on the Banner bone, a child of the body bone — always shown, keyed in no clip (bannerhide=on strikes or folds them with the flags); a mesh of its own, double-sided at export
+VEHICLE ROWING hull: runs along Y - auto (Y longer: 467.63 vs 110.54) - so the banks are split along X
+VEHICLE ROWING recovery scale: diagonal 213.3703, merge eps 1.67709, min span 2.95945, beam centre X 0.0623
+VEHICLE ROWING side +1: modelled oar rake 0 deg off the perpendicular — Rake ~0 (sign per bow) centres the stroke on the beam line
+VEHICLE ROWING side -1: modelled oar rake 0 deg off the perpendicular — Rake ~0 (sign per bow) centres the stroke on the beam line
+VEHICLE ROWING pivots: chosen beam-distance mean 32.378, range [29.206 .. 33.280] (dial 30%)
+VEHICLE ROWING: recovered 32 oar(s) from 1 part(s) into individual bones
+VEHICLE join: 6 mesh(es), one per bone
+VEHICLE ROWING clip: 32 oars sweep 30 deg total arc (15 each way of centre) + dip 18 deg, lift -12 deg, rake 0 deg, pivot 30%, length 100%, 1 cycle(s) over shared 36-frame 'Spin'
+VEHICLE 'Furl' stance: sails FLIPPED below the keel — Idle/reference Furl[0..0] (deployed), Idle stance (override) Furl[1..1] (furled at anchor), Movement Spin, After-move/Pre-move EMPTY, Keep bone translations OFF
+VEHICLE not doubled: 1 mesh(es) skipped - the role's doubling is switched off (saildouble=off)
+VEHICLE double-sided 'Mesh_Banner': 260 -> 520 verts (back shell inset 0.7015 local)
+VEHICLE double-sided: 1 mesh(es) made two-sided at the source (whole-model inset 0.7015 world)
+VEHICLE export totals: 54024 verts, 78774 tris across 6 mesh(es)
+VEHICLE RIG DONE: 0 wheel part(s) clustered into 0 wheel(s) {}, 0 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone, 0 track loop(s) on own static bones, Spin 0..36 -360 deg, exported 54024 verts / 78774 tris
+GLB skins=1 joints=36 meshes=6 meshNodes=6 rigged=6
