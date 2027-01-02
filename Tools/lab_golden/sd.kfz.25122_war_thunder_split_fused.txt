@@ -1,0 +1,68 @@
+# golden captured=2026-12-28T11:36 editor=6408957 in.recipe=13e5c32cdf21f69e in.source=cad2dd65d5934e48 sum=8f4a29a93dc152bc
+VEHICLE flatten: 153 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE orientation: straightened by (0.0, 0.0, 90.0) deg before rigging
+VEHICLE DEFAULT 'Object_9': 73 -> 42 verts (welded from 73 raw; dial 50% = target 36)
+VEHICLE DEFAULT 'Fused_M_Object_12_Part_001': 57 -> 29 verts (welded from 124 raw; dial 50% = target 28)
+VEHICLE DEFAULT: 2 part(s) reduced, 130 -> 71 verts total (45% cut)
+VEHICLE BODY 'Fused_H_Object_15': 33706 -> 18569 verts (welded from 74662 raw; dial 50% = target 16853)
+VEHICLE BODY: 1 part(s) reduced, 33706 -> 18569 verts total (45% cut)
+VEHICLE WHEEL 'Object_17_Part_005': 1688 -> 894 verts (welded from 3854 raw; dial 50% = target 844)
+VEHICLE WHEEL 'Object_19_Part_003': 1688 -> 895 verts (welded from 3854 raw; dial 50% = target 844)
+VEHICLE WHEEL 'Fused_A_Object_18_Part_011': 1444 -> 715 verts (welded from 2529 raw; dial 50% = target 722)
+VEHICLE WHEEL 'Fused_B_Object_18_Part_001': 1538 -> 765 verts (welded from 2900 raw; dial 50% = target 769)
+VEHICLE WHEEL 'Fused_C_Object_18_Part_002': 1538 -> 765 verts (welded from 2900 raw; dial 50% = target 769)
+VEHICLE WHEEL 'Fused_D_Object_18_Part_003': 1538 -> 765 verts (welded from 2900 raw; dial 50% = target 769)
+VEHICLE WHEEL 'Fused_E_Object_13_Part_004': 1538 -> 765 verts (welded from 2899 raw; dial 50% = target 769)
+VEHICLE WHEEL 'Fused_F_Object_14_Part_001': 1444 -> 715 verts (welded from 2529 raw; dial 50% = target 722)
+VEHICLE WHEEL 'Fused_I_Object_14_Part_006': 1444 -> 715 verts (welded from 2529 raw; dial 50% = target 722)
+VEHICLE WHEEL 'Fused_J_Object_17_Part_001': 1538 -> 765 verts (welded from 2900 raw; dial 50% = target 769)
+VEHICLE WHEEL 'Fused_K_Object_17_Part_003': 1444 -> 715 verts (welded from 2529 raw; dial 50% = target 722)
+VEHICLE WHEEL 'Fused_N_Object_20_Part_001': 1538 -> 765 verts (welded from 2899 raw; dial 50% = target 769)
+VEHICLE WHEEL 'Fused_O_Object_20_Part_003': 1444 -> 715 verts (welded from 2529 raw; dial 50% = target 722)
+VEHICLE WHEEL 'Fused_P_Object_20_Part_004': 1444 -> 715 verts (welded from 2529 raw; dial 50% = target 722)
+VEHICLE WHEEL 'Fused_Q_Object_20_Part_002': 1538 -> 765 verts (welded from 2899 raw; dial 50% = target 769)
+VEHICLE WHEEL 'Fused_U_Object_21_Part_027': 1538 -> 765 verts (welded from 2899 raw; dial 50% = target 769)
+VEHICLE WHEEL 'Fused_L_Object_19_Part_001': 3321 -> 1743 verts (welded from 7111 raw; dial 50% = target 1660)
+VEHICLE WHEEL 'Fused_R_Object_13_Part_005': 3321 -> 1741 verts (welded from 7109 raw; dial 50% = target 1660)
+VEHICLE WHEEL: 18 part(s) reduced, 30986 -> 15683 verts total (49% cut)
+VEHICLE TURRET 'Fused_T_Object_11': 4426 -> 2423 verts (welded from 9788 raw; dial 50% = target 2213)
+VEHICLE TURRET: 1 part(s) reduced, 4426 -> 2423 verts total (45% cut)
+VEHICLE GUN 'Fused_G_Object_6': 5489 -> 2973 verts (welded from 11836 raw; dial 50% = target 2744)
+VEHICLE GUN: 1 part(s) reduced, 5489 -> 2973 verts total (46% cut)
+VEHICLE SECONDARIES 'Fused_S_Object_2': 2603 -> 1396 verts (welded from 5155 raw; dial 50% = target 1301)
+VEHICLE SECONDARIES: 1 part(s) reduced, 2603 -> 1396 verts total (46% cut)
+VEHICLE wheel grouping: every part its own wheel - 18 wheel(s)
+VEHICLE secondary wheels: 2 of 18 wheel(s) spin but carry no tread: Fused_R_Object_13_Part_005, Fused_L_Object_19_Part_001
+VEHICLE gun pivot 0.50 -> head=(0.36, -0.06, 1.96) (breech (-1.81, -0.12, 1.83) .. muzzle (2.53, -0.01, 2.08))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): 2.167, 0.054, 0.126
+VEHICLE GUNSPAN bone=Gun breech=-2.166533,-0.053996,-0.125961 muzzle=2.166533,0.053996,0.125961 extent=4.341803
+VEHICLE tread 'Object_3' link pitch: 0.060, physical link 0.388 (from 522 bottom-run verts)
+VEHICLE tread 'Object_3' subdivided: 5796 -> 17066 verts (edge target 0.101)
+VEHICLE tread 'Object_3' wrap bands: sprocket 0.40/0.53 (r=0.32), idler 0.41/0.53 (r=0.29), roadF 0.41/0.61 (r=0.29), roadR 0.41/0.61 (r=0.29)
+VEHICLE tread 'Object_3' rigid template cell 36: 444 face(s) cut from the band at the cell's ends (400 edge(s) cut), slope 0.1049 levelled
+VEHICLE CATERPILLAR 'Object_3' link cell 36: 500 -> 263 verts (welded from 652 raw; dial 50% = target 250)
+VEHICLE tread 'Object_3' rigid template cell 37: 148 face(s) cut from the band at the cell's ends (200 edge(s) cut), slope 0.0214 levelled
+VEHICLE CATERPILLAR 'Object_3' link cell 37: 324 -> 176 verts (welded from 400 raw; dial 50% = target 162)
+VEHICLE tread 'Object_3' RIGID LINKS instanced: 20 link(s) x 2 cell(s), each a copy of link 18; the band as modelled 5796 -> 8780 verts, 6660 -> 8880 faces
+VEHICLE tread 'Object_3' RIGID LINKS: 40 link bones, one per link, no shuttles (link 0.195, loop 7.80, cut phase 0.057)
+VEHICLE tread 'Object_3' RIGID LINKS pace: the wheels' (drive d=0.65 at 360.0 deg: 2.029 per spin cycle)
+VEHICLE tread 'Object_7' link pitch: 0.060, physical link 0.388 (from 522 bottom-run verts)
+VEHICLE tread 'Object_7' subdivided: 5796 -> 18265 verts (edge target 0.101)
+VEHICLE tread 'Object_7' wrap bands: sprocket 0.40/0.53 (r=0.32), idler 0.41/0.53 (r=0.29), roadF 0.41/0.61 (r=0.29), roadR 0.41/0.61 (r=0.29)
+VEHICLE tread 'Object_7' rigid template cell 38: 148 face(s) cut from the band at the cell's ends (400 edge(s) cut), slope 0.0481 levelled
+VEHICLE CATERPILLAR 'Object_7' link cell 38: 320 -> 172 verts (welded from 400 raw; dial 50% = target 160)
+VEHICLE tread 'Object_7' rigid template cell 39: 296 face(s) cut from the band at the cell's ends (200 edge(s) cut), slope 0.1216 levelled
+VEHICLE CATERPILLAR 'Object_7' link cell 39: 406 -> 211 verts (welded from 526 raw; dial 50% = target 203)
+VEHICLE tread 'Object_7' RIGID LINKS instanced: 20 link(s) x 2 cell(s), each a copy of link 19; the band as modelled 5796 -> 7660 verts, 6660 -> 7400 faces
+VEHICLE tread 'Object_7' RIGID LINKS: 40 link bones, one per link, no shuttles (link 0.194, loop 7.78, cut phase 0.105)
+VEHICLE tread 'Object_7' RIGID LINKS pace: the wheels' (drive d=0.64 at 360.0 deg: 2.024 per spin cycle)
+VEHICLE armature: 101 bones total (budget 126: bone indices break past 127)
+VEHICLE hybrid bones: Track_00_R_ links x40 + shuttles x0, Track_01_L_ links x40 + shuttles x0
+VEHICLE join: 23 mesh(es), one per bone
+VEHICLE rolling-contact speeds (largest wheel keeps 360 deg): Wheel_00=263.7, Wheel_01=263.7, Wheel_04=384.9, Wheel_06=384.9, Wheel_07=384.9, Wheel_08=385.8, Wheel_09=385.8, Wheel_11=385.8, Wheel_12=387.5, Wheel_13=387.5, Wheel_14=386.6, Wheel_15=386.6, Wheel_16=386.6, Wheel_17=387.5
+VEHICLE tread 'Object_3' RIGID LINKS circuit: 40 link bones, the whole loop 7.80 in 96 frames (1.949 per spin cycle)
+VEHICLE tread 'Object_7' RIGID LINKS circuit: 40 link bones, the whole loop 7.78 in 96 frames (1.945 per spin cycle)
+VEHICLE tread conveyor v5: 2 tread(s), tread quantum 120.0 deg (wheels 360.0), advance 0.676/loop (drive d=0.65): wraps ride DEDICATED wrap bones, ramps slide their slope, straights shuttle
+VEHICLE export totals: 57555 verts, 84885 tris across 23 mesh(es)
+VEHICLE RIG DONE: 18 wheel part(s) clustered into 18 wheel(s) {'Wheel_00': (0.0, 1.0, 0.0), 'Wheel_01': (0.0, 1.0, 0.0), 'Wheel_02': (0.0, 1.0, 0.0), 'Wheel_03': (0.0, 1.0, 0.0), 'Wheel_04': (0.0, 1.0, 0.0), 'Wheel_05': (0.0, 1.0, 0.0), 'Wheel_06': (0.0, 1.0, 0.0), 'Wheel_07': (0.0, 1.0, 0.0), 'Wheel_08': (0.0, 1.0, 0.0), 'Wheel_09': (0.0, 1.0, 0.0), 'Wheel_10': (0.0, 1.0, 0.0), 'Wheel_11': (0.0, 1.0, 0.0), 'Wheel_12': (0.0, 1.0, 0.0), 'Wheel_13': (0.0, 1.0, 0.0), 'Wheel_14': (0.0, 1.0, 0.0), 'Wheel_15': (0.0, 1.0, 0.0), 'Wheel_16': (0.0, 1.0, 0.0), 'Wheel_17': (0.0, 1.0, 0.0)}, 1 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone (child of Turret), 2 track loop(s) on own static bones, Spin 0..96 360 deg, exported 57555 verts / 84885 tris
+GLB skins=1 joints=101 meshes=23 meshNodes=23 rigged=23

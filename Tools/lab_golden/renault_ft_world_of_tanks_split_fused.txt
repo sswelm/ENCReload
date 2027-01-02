@@ -1,0 +1,37 @@
+# golden captured=2027-01-02T01:42 editor=2859970 in.recipe=9441ff22841d0ab7 in.source=a0e1182dac278509 sum=e998c79bf4876e26
+VEHICLE flatten: 100 non-mesh helper(s) dropped (empties/armatures/lights — placement baked into the meshes)
+VEHICLE orientation: straightened by (0.0, 0.0, 90.0) deg before rigging
+VEHICLE STRUCTURE 'Fused_S_Object_7_Part_002': 3488 -> 1856 verts (welded from 7210 raw; dial 50% = target 1744)
+VEHICLE STRUCTURE: 1 part(s) reduced, 3488 -> 1856 verts total (47% cut)
+VEHICLE BODY 'Fused_H_Object_5': 14131 -> 8510 verts (welded from 25792 raw; dial 50% = target 7065)
+VEHICLE BODY: 1 part(s) reduced, 14131 -> 8510 verts total (40% cut)
+VEHICLE TURRET 'Fused_T_Object_3': 1831 -> 1116 verts (welded from 2900 raw; dial 50% = target 915)
+VEHICLE TURRET: 1 part(s) reduced, 1831 -> 1116 verts total (39% cut)
+VEHICLE gun pivot 0.50 -> head=(0.85, -0.08, 1.64) (breech (0.61, -0.11, 1.58) .. muzzle (1.08, -0.05, 1.70))
+VEHICLE MUZZLE fire origin (gun-local, SOURCE units — scale by the bake's size): 0.235, 0.030, 0.062
+VEHICLE GUNSPAN bone=Gun breech=-0.234600,-0.030250,-0.061700 muzzle=0.234600,0.030250,0.061700 extent=0.509149
+VEHICLE tread 'Fused_L_Object_4' link pitch: 0.084, physical link 0.128 (from 360 bottom-run verts)
+VEHICLE tread 'Fused_L_Object_4' subdivided: 1774 -> 4747 verts (edge target 0.115)
+VEHICLE tread 'Fused_L_Object_4' wrap bands: sprocket 0.51/0.69 (r=0.43), idler 0.42/0.55 (r=0.33), roadF 0.00/0.00 (r=0.00), roadR 0.00/0.00 (r=0.00)
+VEHICLE *** WARNING: tread 'Fused_L_Object_4' has 65 links, the bone wall leaves 59 per track - links are merged (59 bones), the molded pattern will not repeat exactly
+VEHICLE tread 'Fused_L_Object_4' rigid template cell 25: 48 face(s) cut from the band at the cell's ends (72 edge(s) cut), slope -0.0724 levelled
+VEHICLE tread 'Fused_L_Object_4' RIGID LINKS instanced: 59 link(s) x 1 cell(s), each a copy of link 25; the band as modelled 1774 -> 5664 verts, 1752 -> 2832 faces
+VEHICLE tread 'Fused_L_Object_4' RIGID LINKS: 59 link bones, one per link, no shuttles (link 0.140, loop 8.26, cut phase 0.041)
+VEHICLE tread 'Fused_L_Object_4' RIGID LINKS pace: the wheels' (drive d=0.86 at 360.0 deg: 2.702 per spin cycle)
+VEHICLE tread 'Fused_R_Object_6' link pitch: 0.084, physical link 0.128 (from 360 bottom-run verts)
+VEHICLE tread 'Fused_R_Object_6' subdivided: 1776 -> 4746 verts (edge target 0.115)
+VEHICLE tread 'Fused_R_Object_6' wrap bands: sprocket 0.51/0.69 (r=0.43), idler 0.42/0.55 (r=0.33), roadF 0.00/0.00 (r=0.00), roadR 0.00/0.00 (r=0.00)
+VEHICLE *** WARNING: tread 'Fused_R_Object_6' has 65 links, the bone wall leaves 59 per track - links are merged (59 bones), the molded pattern will not repeat exactly
+VEHICLE tread 'Fused_R_Object_6' rigid template cell 23: 48 face(s) cut from the band at the cell's ends (72 edge(s) cut), slope -0.1130 levelled
+VEHICLE tread 'Fused_R_Object_6' RIGID LINKS instanced: 59 link(s) x 1 cell(s), each a copy of link 23; the band as modelled 1776 -> 5664 verts, 1752 -> 2832 faces
+VEHICLE tread 'Fused_R_Object_6' RIGID LINKS: 59 link bones, one per link, no shuttles (link 0.140, loop 8.27, cut phase 0.099)
+VEHICLE tread 'Fused_R_Object_6' RIGID LINKS pace: the wheels' (drive d=0.86 at 360.0 deg: 2.702 per spin cycle)
+VEHICLE armature: 125 bones total (budget 126: bone indices break past 127)
+VEHICLE hybrid bones: Track_00_R_ links x59 + shuttles x0, Track_01_L_ links x59 + shuttles x0
+VEHICLE join: 9 mesh(es), one per bone
+VEHICLE tread 'Fused_L_Object_4' RIGID LINKS circuit: 59 link bones, the whole loop 8.26 in 72 frames (2.755 per spin cycle)
+VEHICLE tread 'Fused_R_Object_6' RIGID LINKS circuit: 59 link bones, the whole loop 8.27 in 72 frames (2.756 per spin cycle)
+VEHICLE tread conveyor v5: 2 tread(s), tread quantum 120.0 deg (wheels 360.0), advance 0.901/loop (drive d=0.86): wraps ride DEDICATED wrap bones, ramps slide their slope, straights shuttle
+VEHICLE export totals: 25302 verts, 25793 tris across 9 mesh(es)
+VEHICLE RIG DONE: 4 wheel part(s) clustered into 4 wheel(s) {'Wheel_00': (0.0, 1.0, 0.0), 'Wheel_01': (0.0, 1.0, 0.0), 'Wheel_02': (0.0, 1.0, 0.0), 'Wheel_03': (0.0, 1.0, 0.0)}, 1 turret part(s) on one Turret bone, 1 gun part(s) on one Gun bone (child of Turret), 2 track loop(s) on own static bones, Spin 0..72 360 deg, exported 25302 verts / 25793 tris
+GLB skins=1 joints=125 meshes=9 meshNodes=9 rigged=9
